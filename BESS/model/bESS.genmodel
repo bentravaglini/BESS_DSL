@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel"
+    modelDirectory="/BESS/src-gen" creationIcons="false" editDirectory="/BESS.edit/src-gen"
+    editorDirectory="/BESS.editor/src-gen" modelPluginID="BESS" modelName="BESS" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
+    codeFormatting="true" importerID="org.eclipse.emf.importer.ecore" complianceLevel="25.0"
+    copyrightFields="false" operationReflection="true" importOrganizing="true">
+  <foreignModel>bESS.ecore</foreignModel>
+  <testsDirectory xsi:nil="true"/>
+  <genPackages prefix="BESS" disposableProviderFactory="true" ecorePackage="bESS.ecore#/">
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="bESS.ecore#//BatteryChemistry">
+      <genEnumLiterals ecoreEnumLiteral="bESS.ecore#//BatteryChemistry/LFP"/>
+      <genEnumLiterals ecoreEnumLiteral="bESS.ecore#//BatteryChemistry/NMC"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="bESS.ecore#//CoolingType">
+      <genEnumLiterals ecoreEnumLiteral="bESS.ecore#//CoolingType/AIR"/>
+      <genEnumLiterals ecoreEnumLiteral="bESS.ecore#//CoolingType/LIQUID"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="bESS.ecore#//ConnectionType">
+      <genEnumLiterals ecoreEnumLiteral="bESS.ecore#//ConnectionType/DC"/>
+      <genEnumLiterals ecoreEnumLiteral="bESS.ecore#//ConnectionType/AC"/>
+      <genEnumLiterals ecoreEnumLiteral="bESS.ecore#//ConnectionType/COMMUNICATION"/>
+      <genEnumLiterals ecoreEnumLiteral="bESS.ecore#//ConnectionType/CONTROL"/>
+    </genEnums>
+    <genClasses ecoreClass="bESS.ecore#//BESSContainer">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//BESSContainer/name"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference bESS.ecore#//BESSContainer/equipment"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference bESS.ecore#//BESSContainer/connections"/>
+    </genClasses>
+    <genClasses ecoreClass="bESS.ecore#//Equipment">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//Equipment/id"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//Equipment/manufacturer"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//Equipment/model"/>
+    </genClasses>
+    <genClasses ecoreClass="bESS.ecore#//BatteryRack">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//BatteryRack/capacityKWh"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//BatteryRack/minVoltage"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//BatteryRack/chemistry"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference bESS.ecore#//BatteryRack/bms"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//BatteryRack/maxVoltage"/>
+    </genClasses>
+    <genClasses ecoreClass="bESS.ecore#//BMS">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//BMS/protocol"/>
+    </genClasses>
+    <genClasses ecoreClass="bESS.ecore#//Inverter">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//Inverter/ratedPowerKW"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//Inverter/minDCVoltage"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//Inverter/maxDCVoltage"/>
+    </genClasses>
+    <genClasses ecoreClass="bESS.ecore#//HVAC">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//HVAC/coolingCapacityKW"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//HVAC/coolingType"/>
+    </genClasses>
+    <genClasses ecoreClass="bESS.ecore#//Connection">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//Connection/id"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference bESS.ecore#//Connection/source"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference bESS.ecore#//Connection/target"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//Connection/connectionType"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>
