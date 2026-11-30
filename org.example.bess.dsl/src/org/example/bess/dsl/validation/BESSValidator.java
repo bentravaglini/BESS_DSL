@@ -3,7 +3,18 @@
  */
 package org.example.bess.dsl.validation;
 
+import org.eclipse.xtext.validation.Check;
 
+import BESS_DSL.BESSContainer;
+import java.util.HashSet;
+import java.util.Set;
+import BESS_DSL.BatteryRack;
+import BESS_DSL.BESSPackage;
+import BESS_DSL.Inverter;
+import BESS_DSL.HVAC;
+import BESS_DSL.Connection;
+import BESS_DSL.ConnectionType;
+import BESS_DSL.Equipment;
 /**
  * This class contains custom validation rules. 
  *
@@ -11,15 +22,164 @@ package org.example.bess.dsl.validation;
  */
 public class BESSValidator extends AbstractBESSValidator {
 	
-//	public static final String INVALID_NAME = "invalidName";
-//
-//	@Check
-//	public void checkGreetingStartsWithCapital(Greeting greeting) {
-//		if (!Character.isUpperCase(greeting.getName().charAt(0))) {
-//			warning("Name should start with a capital",
-//					BESSPackage.Literals.GREETING__NAME,
-//					INVALID_NAME);
-//		}
-//	}
-	
+	// Battery rack capacity must be positive
+	@Check
+	public void checkBatteryCapacity(BatteryRack rack) {
+	    if (rack.getCapacityKWh() <= 0) {
+	        error(
+	            "Battery rack capacity must be greater than zero.",
+	            BESSPackage.Literals.BATTERY_RACK__CAPACITY_KWH
+	        );
+	    }
+	}
+
+	// Battery rack voltage range must be valid
+	@Check
+	public void checkBatteryVoltage(BatteryRack rack) {
+	    if (rack.getMinVoltage() >= rack.getMaxVoltage()) {
+	        error(
+	            "Minimum voltage must be less than maximum voltage.",
+	            BESSPackage.Literals.BATTERY_RACK__MIN_VOLTAGE
+	        );
+	    }
+	}
+	// Inverter rated power must be positive
+	@Check
+	public void checkInverterPower(Inverter inverter) {
+	    if (inverter.getRatedPowerKW() <= 0) {
+	        error(
+	            "Inverter rated power must be greater than zero.",
+	            BESSPackage.Literals.INVERTER__RATED_POWER_KW
+	        );
+	    }
+	}
+
+	// Inverter voltage range must be valid
+	@Check
+	public void checkInverterVoltage(Inverter inverter) {
+	    if (inverter.getMinDCVoltage() >= inverter.getMaxDCVoltage()) {
+	        error(
+	            "Minimum DC voltage must be less than maximum DC voltage.",
+	            BESSPackage.Literals.INVERTER__MIN_DC_VOLTAGE
+	        );
+	    }
+	}
+
+	// HVAC cooling capacity must be positive
+	@Check
+	public void checkHVACCapacity(HVAC hvac) {
+	    if (hvac.getCoolingCapacityKW() <= 0) {
+	        error(
+	            "HVAC cooling capacity must be greater than zero.",
+	            BESSPackage.Literals.HVAC__COOLING_CAPACITY_KW
+	        );
+	    }
+	}
+	// Equipment cannot be connected to itself
+	@Check
+	public void checkSelfConnection(Connection connection) {
+	    if (connection.getSource() != null &&
+	        connection.getSource() == connection.getTarget()) {
+	        error(
+	            "Equipment cannot be connected to itself.",
+	            BESSPackage.Literals.CONNECTION__TARGET
+	        );
+	    }
+	}
+	// DC-connected battery racks and inverters must be voltage compatible
+	@Check
+	public void checkDCCompatibility(Connection connection) {
+
+	    if (connection.getConnectionType() != ConnectionType.DC) {
+	        return;
+	    }
+
+	    Equipment source = connection.getSource();
+	    Equipment target = connection.getTarget();
+
+	    if (source instanceof BatteryRack && target instanceof Inverter) {
+	        checkVoltageCompatibility(
+	            (BatteryRack) source,
+	            (Inverter) target
+	        );
+	    }
+
+	    if (source instanceof Inverter && target instanceof BatteryRack) {
+	        checkVoltageCompatibility(
+	            (BatteryRack) target,
+	            (Inverter) source
+	        );
+	    }
+	}
+
+	// Compare battery and inverter voltage ranges
+	private void checkVoltageCompatibility(BatteryRack rack, Inverter inverter) {
+
+	    if (rack.getMinVoltage() < inverter.getMinDCVoltage() ||
+	        rack.getMaxVoltage() > inverter.getMaxDCVoltage()) {
+
+	        error(
+	            "Battery rack voltage range is incompatible with inverter "
+	                + inverter.getId() + ".",
+	            BESSPackage.Literals.CONNECTION__CONNECTION_TYPE
+	        );
+	    }
+	}
+	// Equipment IDs must be unique within a container
+	@Check
+	public void checkUniqueEquipmentIDs(BESSContainer container) {
+	    Set<String> ids = new HashSet<>();
+
+	    for (Equipment equipment : container.getEquipment()) {
+	        if (!ids.add(equipment.getId())) {
+	            error(
+	                "Duplicate equipment ID: " + equipment.getId(),
+	                equipment,
+	                BESSPackage.Literals.EQUIPMENT__ID
+	            );
+	        }
+	    }
+	}
+	// Container should contain all essential equipment types
+	@Check
+	public void checkRequiredEquipment(BESSContainer container) {
+	    boolean hasBatteryRack = false;
+	    boolean hasInverter = false;
+	    boolean hasHVAC = false;
+
+	    for (Equipment equipment : container.getEquipment()) {
+	        if (equipment instanceof BatteryRack) {
+	            hasBatteryRack = true;
+	        }
+
+	        if (equipment instanceof Inverter) {
+	            hasInverter = true;
+	        }
+
+	        if (equipment instanceof HVAC) {
+	            hasHVAC = true;
+	        }
+	    }
+
+	    if (!hasBatteryRack) {
+	        warning(
+	            "Container should contain at least one battery rack.",
+	            BESSPackage.Literals.BESS_CONTAINER__NAME
+	        );
+	    }
+
+	    if (!hasInverter) {
+	        warning(
+	            "Container should contain at least one inverter.",
+	            BESSPackage.Literals.BESS_CONTAINER__NAME
+	        );
+	    }
+
+	    if (!hasHVAC) {
+	        warning(
+	            "Container should contain at least one HVAC unit.",
+	            BESSPackage.Literals.BESS_CONTAINER__NAME
+	        );
+	    }
+	}
 }
