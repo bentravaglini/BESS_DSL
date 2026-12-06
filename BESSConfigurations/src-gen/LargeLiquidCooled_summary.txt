@@ -1,0 +1,128 @@
+BESS Container Summary
+======================
+
+Container: LargeLiquidCooled
+
+Total Equipment: 11
+Battery Racks: 6
+BMS Units: 2
+Inverters: 1
+HVAC Units: 2
+Total Connections: 10
+
+Total Battery Capacity: 2232.0 kWh
+Total Inverter Power: 2500.0 kW
+Total Cooling Capacity: 120.0 kW
+
+Equipment
+=========
+
+ID: L_BMS1
+Type: BMS
+Manufacturer: Example Manufacturer
+Model: BMS-M200
+
+ID: L_BMS2
+Type: BMS
+Manufacturer: Example Manufacturer
+Model: BMS-M200
+
+ID: L_Rack1
+Type: BatteryRack
+Manufacturer: Example Manufacturer
+Model: BR-LFP-372
+
+ID: L_Rack2
+Type: BatteryRack
+Manufacturer: Example Manufacturer
+Model: BR-LFP-372
+
+ID: L_Rack3
+Type: BatteryRack
+Manufacturer: Example Manufacturer
+Model: BR-LFP-372
+
+ID: L_Rack4
+Type: BatteryRack
+Manufacturer: Example Manufacturer
+Model: BR-LFP-372
+
+ID: L_Rack5
+Type: BatteryRack
+Manufacturer: Example Manufacturer
+Model: BR-LFP-372
+
+ID: L_Rack6
+Type: BatteryRack
+Manufacturer: Example Manufacturer
+Model: BR-LFP-372
+
+ID: L_INV1
+Type: Inverter
+Manufacturer: Example Manufacturer
+Model: PCS-2500
+
+ID: L_HVAC1
+Type: HVAC
+Manufacturer: Example Manufacturer
+Model: LC-60
+
+ID: L_HVAC2
+Type: HVAC
+Manufacturer: Example Manufacturer
+Model: LC-60
+
+
+Connections
+===========
+
+ID: L_DC1
+Type: DC
+Source: L_Rack1
+Target: L_INV1
+
+ID: L_DC2
+Type: DC
+Source: L_Rack2
+Target: L_INV1
+
+ID: L_DC3
+Type: DC
+Source: L_Rack3
+Target: L_INV1
+
+ID: L_DC4
+Type: DC
+Source: L_Rack4
+Target: L_INV1
+
+ID: L_DC5
+Type: DC
+Source: L_Rack5
+Target: L_INV1
+
+ID: L_DC6
+Type: DC
+Source: L_Rack6
+Target: L_INV1
+
+ID: L_COM1
+Type: COMMUNICATION
+Source: L_BMS1
+Target: L_INV1
+
+ID: L_COM2
+Type: COMMUNICATION
+Source: L_BMS2
+Target: L_INV1
+
+ID: L_CTRL1
+Type: CONTROL
+Source: L_INV1
+Target: L_HVAC1
+
+ID: L_CTRL2
+Type: CONTROL
+Source: L_INV1
+Target: L_HVAC2
+

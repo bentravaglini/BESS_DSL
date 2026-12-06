@@ -1,0 +1,161 @@
+// Example configuration 2: large liquid-cooled container
+// 6 x LFP 1500 V racks (2232 kWh), 1 x 2500 kW inverter, 2 liquid-cooled chillers.
+// Two BMS units, each managing three racks.
+// Built from: LIB_BMS_MODBUS, LIB_RACK_LFP_1500V, LIB_INV_2500KW, LIB_HVAC_LIQUID_60KW
+
+container LargeLiquidCooled {
+
+    bms L_BMS1 {
+        manufacturer "Example Manufacturer"
+        model "BMS-M200"
+        protocol "Modbus TCP"
+    }
+
+    bms L_BMS2 {
+        manufacturer "Example Manufacturer"
+        model "BMS-M200"
+        protocol "Modbus TCP"
+    }
+
+    batteryRack L_Rack1 {
+        manufacturer "Example Manufacturer"
+        model "BR-LFP-372"
+        capacityKWh 372.0
+        minVoltage 1100.0
+        chemistry LFP
+        maxVoltage 1450.0
+        bms L_BMS1
+    }
+
+    batteryRack L_Rack2 {
+        manufacturer "Example Manufacturer"
+        model "BR-LFP-372"
+        capacityKWh 372.0
+        minVoltage 1100.0
+        chemistry LFP
+        maxVoltage 1450.0
+        bms L_BMS1
+    }
+
+    batteryRack L_Rack3 {
+        manufacturer "Example Manufacturer"
+        model "BR-LFP-372"
+        capacityKWh 372.0
+        minVoltage 1100.0
+        chemistry LFP
+        maxVoltage 1450.0
+        bms L_BMS1
+    }
+
+    batteryRack L_Rack4 {
+        manufacturer "Example Manufacturer"
+        model "BR-LFP-372"
+        capacityKWh 372.0
+        minVoltage 1100.0
+        chemistry LFP
+        maxVoltage 1450.0
+        bms L_BMS2
+    }
+
+    batteryRack L_Rack5 {
+        manufacturer "Example Manufacturer"
+        model "BR-LFP-372"
+        capacityKWh 372.0
+        minVoltage 1100.0
+        chemistry LFP
+        maxVoltage 1450.0
+        bms L_BMS2
+    }
+
+    batteryRack L_Rack6 {
+        manufacturer "Example Manufacturer"
+        model "BR-LFP-372"
+        capacityKWh 372.0
+        minVoltage 1100.0
+        chemistry LFP
+        maxVoltage 1450.0
+        bms L_BMS2
+    }
+
+    inverter L_INV1 {
+        manufacturer "Example Manufacturer"
+        model "PCS-2500"
+        ratedPowerKW 2500.0
+        minDCVoltage 1000.0
+        maxDCVoltage 1500.0
+    }
+
+    hvac L_HVAC1 {
+        manufacturer "Example Manufacturer"
+        model "LC-60"
+        coolingCapacityKW 60.0
+        coolingType LIQUID
+    }
+
+    hvac L_HVAC2 {
+        manufacturer "Example Manufacturer"
+        model "LC-60"
+        coolingCapacityKW 60.0
+        coolingType LIQUID
+    }
+
+    connection L_DC1 {
+        connectionType DC
+        source L_Rack1
+        target L_INV1
+    }
+
+    connection L_DC2 {
+        connectionType DC
+        source L_Rack2
+        target L_INV1
+    }
+
+    connection L_DC3 {
+        connectionType DC
+        source L_Rack3
+        target L_INV1
+    }
+
+    connection L_DC4 {
+        connectionType DC
+        source L_Rack4
+        target L_INV1
+    }
+
+    connection L_DC5 {
+        connectionType DC
+        source L_Rack5
+        target L_INV1
+    }
+
+    connection L_DC6 {
+        connectionType DC
+        source L_Rack6
+        target L_INV1
+    }
+
+    connection L_COM1 {
+        connectionType COMMUNICATION
+        source L_BMS1
+        target L_INV1
+    }
+
+    connection L_COM2 {
+        connectionType COMMUNICATION
+        source L_BMS2
+        target L_INV1
+    }
+
+    connection L_CTRL1 {
+        connectionType CONTROL
+        source L_INV1
+        target L_HVAC1
+    }
+
+    connection L_CTRL2 {
+        connectionType CONTROL
+        source L_INV1
+        target L_HVAC2
+    }
+}

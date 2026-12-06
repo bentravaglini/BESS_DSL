@@ -1,0 +1,53 @@
+BESS Container Summary
+======================
+
+Container: Voyager2
+
+Total Equipment: 4
+Battery Racks: 1
+BMS Units: 1
+Inverters: 1
+HVAC Units: 1
+Total Connections: 2
+
+Total Battery Capacity: 100.0 kWh
+Total Inverter Power: 500.0 kW
+Total Cooling Capacity: 20.0 kW
+
+Equipment
+=========
+
+ID: BMS1
+Type: BMS
+Manufacturer: Example Manufacturer
+Model: BMS100
+
+ID: Rack1
+Type: BatteryRack
+Manufacturer: Example Manufacturer
+Model: BR100
+
+ID: INV1
+Type: Inverter
+Manufacturer: EPC Power
+Model: PD500
+
+ID: HVAC1
+Type: HVAC
+Manufacturer: Example Manufacturer
+Model: AC20
+
+
+Connections
+===========
+
+ID: DC1
+Type: DC
+Source: Rack1
+Target: INV1
+
+ID: COM1
+Type: COMMUNICATION
+Source: BMS1
+Target: INV1
+

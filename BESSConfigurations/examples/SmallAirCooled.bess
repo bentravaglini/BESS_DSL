@@ -1,0 +1,71 @@
+// Example configuration 1: small air-cooled container
+// 2 x LFP 1000 V racks (430 kWh), 1 x 250 kW inverter, 1 air-cooled HVAC unit.
+// Built from: LIB_BMS_CAN, LIB_RACK_LFP_1000V, LIB_INV_250KW, LIB_HVAC_AIR_20KW
+
+container SmallAirCooled {
+
+    bms S_BMS1 {
+        manufacturer "Example Manufacturer"
+        model "BMS-C100"
+        protocol "CAN"
+    }
+
+    batteryRack S_Rack1 {
+        manufacturer "Example Manufacturer"
+        model "BR-LFP-215"
+        capacityKWh 215.0
+        minVoltage 600.0
+        chemistry LFP
+        maxVoltage 850.0
+        bms S_BMS1
+    }
+
+    batteryRack S_Rack2 {
+        manufacturer "Example Manufacturer"
+        model "BR-LFP-215"
+        capacityKWh 215.0
+        minVoltage 600.0
+        chemistry LFP
+        maxVoltage 850.0
+        bms S_BMS1
+    }
+
+    inverter S_INV1 {
+        manufacturer "Example Manufacturer"
+        model "PCS-250"
+        ratedPowerKW 250.0
+        minDCVoltage 550.0
+        maxDCVoltage 1000.0
+    }
+
+    hvac S_HVAC1 {
+        manufacturer "Example Manufacturer"
+        model "AC-20"
+        coolingCapacityKW 20.0
+        coolingType AIR
+    }
+
+    connection S_DC1 {
+        connectionType DC
+        source S_Rack1
+        target S_INV1
+    }
+
+    connection S_DC2 {
+        connectionType DC
+        source S_Rack2
+        target S_INV1
+    }
+
+    connection S_COM1 {
+        connectionType COMMUNICATION
+        source S_BMS1
+        target S_INV1
+    }
+
+    connection S_CTRL1 {
+        connectionType CONTROL
+        source S_INV1
+        target S_HVAC1
+    }
+}

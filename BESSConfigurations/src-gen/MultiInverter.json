@@ -1,0 +1,147 @@
+{
+    "container": "MultiInverter",
+    "equipment": [
+        {
+            "id": "M_BMS1",
+            "manufacturer": "Example Manufacturer",
+            "model": "BMS-C100",
+            "type": "BMS",
+            "protocol": "CAN"
+        },
+        {
+            "id": "M_BMS2",
+            "manufacturer": "Example Manufacturer",
+            "model": "BMS-C100",
+            "type": "BMS",
+            "protocol": "CAN"
+        },
+        {
+            "id": "M_Rack1",
+            "manufacturer": "Example Manufacturer",
+            "model": "BR-NMC-250",
+            "type": "BatteryRack",
+            "capacityKWh": 250.0,
+            "minVoltage": 650.0,
+            "maxVoltage": 950.0,
+            "chemistry": "NMC",
+            "bms": "M_BMS1"
+        },
+        {
+            "id": "M_Rack2",
+            "manufacturer": "Example Manufacturer",
+            "model": "BR-NMC-250",
+            "type": "BatteryRack",
+            "capacityKWh": 250.0,
+            "minVoltage": 650.0,
+            "maxVoltage": 950.0,
+            "chemistry": "NMC",
+            "bms": "M_BMS1"
+        },
+        {
+            "id": "M_Rack3",
+            "manufacturer": "Example Manufacturer",
+            "model": "BR-NMC-250",
+            "type": "BatteryRack",
+            "capacityKWh": 250.0,
+            "minVoltage": 650.0,
+            "maxVoltage": 950.0,
+            "chemistry": "NMC",
+            "bms": "M_BMS2"
+        },
+        {
+            "id": "M_Rack4",
+            "manufacturer": "Example Manufacturer",
+            "model": "BR-NMC-250",
+            "type": "BatteryRack",
+            "capacityKWh": 250.0,
+            "minVoltage": 650.0,
+            "maxVoltage": 950.0,
+            "chemistry": "NMC",
+            "bms": "M_BMS2"
+        },
+        {
+            "id": "M_INV1",
+            "manufacturer": "Example Manufacturer",
+            "model": "PCS-250",
+            "type": "Inverter",
+            "ratedPowerKW": 250.0,
+            "minDCVoltage": 550.0,
+            "maxDCVoltage": 1000.0
+        },
+        {
+            "id": "M_INV2",
+            "manufacturer": "Example Manufacturer",
+            "model": "PCS-250",
+            "type": "Inverter",
+            "ratedPowerKW": 250.0,
+            "minDCVoltage": 550.0,
+            "maxDCVoltage": 1000.0
+        },
+        {
+            "id": "M_HVAC1",
+            "manufacturer": "Example Manufacturer",
+            "model": "AC-20",
+            "type": "HVAC",
+            "coolingCapacityKW": 20.0,
+            "coolingType": "AIR"
+        },
+        {
+            "id": "M_HVAC2",
+            "manufacturer": "Example Manufacturer",
+            "model": "AC-20",
+            "type": "HVAC",
+            "coolingCapacityKW": 20.0,
+            "coolingType": "AIR"
+        }
+    ],
+    "connections": [
+        {
+            "id": "M_DC1",
+            "connectionType": "DC",
+            "source": "M_Rack1",
+            "target": "M_INV1"
+        },
+        {
+            "id": "M_DC2",
+            "connectionType": "DC",
+            "source": "M_Rack2",
+            "target": "M_INV1"
+        },
+        {
+            "id": "M_DC3",
+            "connectionType": "DC",
+            "source": "M_Rack3",
+            "target": "M_INV2"
+        },
+        {
+            "id": "M_DC4",
+            "connectionType": "DC",
+            "source": "M_Rack4",
+            "target": "M_INV2"
+        },
+        {
+            "id": "M_COM1",
+            "connectionType": "COMMUNICATION",
+            "source": "M_BMS1",
+            "target": "M_INV1"
+        },
+        {
+            "id": "M_COM2",
+            "connectionType": "COMMUNICATION",
+            "source": "M_BMS2",
+            "target": "M_INV2"
+        },
+        {
+            "id": "M_CTRL1",
+            "connectionType": "CONTROL",
+            "source": "M_INV1",
+            "target": "M_HVAC1"
+        },
+        {
+            "id": "M_CTRL2",
+            "connectionType": "CONTROL",
+            "source": "M_INV2",
+            "target": "M_HVAC2"
+        }
+    ]
+}

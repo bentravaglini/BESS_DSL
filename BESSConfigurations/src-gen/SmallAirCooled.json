@@ -1,0 +1,77 @@
+{
+    "container": "SmallAirCooled",
+    "equipment": [
+        {
+            "id": "S_BMS1",
+            "manufacturer": "Example Manufacturer",
+            "model": "BMS-C100",
+            "type": "BMS",
+            "protocol": "CAN"
+        },
+        {
+            "id": "S_Rack1",
+            "manufacturer": "Example Manufacturer",
+            "model": "BR-LFP-215",
+            "type": "BatteryRack",
+            "capacityKWh": 215.0,
+            "minVoltage": 600.0,
+            "maxVoltage": 850.0,
+            "chemistry": "LFP",
+            "bms": "S_BMS1"
+        },
+        {
+            "id": "S_Rack2",
+            "manufacturer": "Example Manufacturer",
+            "model": "BR-LFP-215",
+            "type": "BatteryRack",
+            "capacityKWh": 215.0,
+            "minVoltage": 600.0,
+            "maxVoltage": 850.0,
+            "chemistry": "LFP",
+            "bms": "S_BMS1"
+        },
+        {
+            "id": "S_INV1",
+            "manufacturer": "Example Manufacturer",
+            "model": "PCS-250",
+            "type": "Inverter",
+            "ratedPowerKW": 250.0,
+            "minDCVoltage": 550.0,
+            "maxDCVoltage": 1000.0
+        },
+        {
+            "id": "S_HVAC1",
+            "manufacturer": "Example Manufacturer",
+            "model": "AC-20",
+            "type": "HVAC",
+            "coolingCapacityKW": 20.0,
+            "coolingType": "AIR"
+        }
+    ],
+    "connections": [
+        {
+            "id": "S_DC1",
+            "connectionType": "DC",
+            "source": "S_Rack1",
+            "target": "S_INV1"
+        },
+        {
+            "id": "S_DC2",
+            "connectionType": "DC",
+            "source": "S_Rack2",
+            "target": "S_INV1"
+        },
+        {
+            "id": "S_COM1",
+            "connectionType": "COMMUNICATION",
+            "source": "S_BMS1",
+            "target": "S_INV1"
+        },
+        {
+            "id": "S_CTRL1",
+            "connectionType": "CONTROL",
+            "source": "S_INV1",
+            "target": "S_HVAC1"
+        }
+    ]
+}

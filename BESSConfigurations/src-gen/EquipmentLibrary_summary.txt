@@ -1,0 +1,73 @@
+BESS Container Summary
+======================
+
+Container: EquipmentLibrary
+
+Total Equipment: 10
+Battery Racks: 3
+BMS Units: 2
+Inverters: 3
+HVAC Units: 2
+Total Connections: 0
+
+Total Battery Capacity: 837.0 kWh
+Total Inverter Power: 3750.0 kW
+Total Cooling Capacity: 80.0 kW
+
+Equipment
+=========
+
+ID: LIB_BMS_CAN
+Type: BMS
+Manufacturer: Example Manufacturer
+Model: BMS-C100
+
+ID: LIB_BMS_MODBUS
+Type: BMS
+Manufacturer: Example Manufacturer
+Model: BMS-M200
+
+ID: LIB_RACK_LFP_1000V
+Type: BatteryRack
+Manufacturer: Example Manufacturer
+Model: BR-LFP-215
+
+ID: LIB_RACK_NMC_1000V
+Type: BatteryRack
+Manufacturer: Example Manufacturer
+Model: BR-NMC-250
+
+ID: LIB_RACK_LFP_1500V
+Type: BatteryRack
+Manufacturer: Example Manufacturer
+Model: BR-LFP-372
+
+ID: LIB_INV_250KW
+Type: Inverter
+Manufacturer: Example Manufacturer
+Model: PCS-250
+
+ID: LIB_INV_1000KW
+Type: Inverter
+Manufacturer: Example Manufacturer
+Model: PCS-1000
+
+ID: LIB_INV_2500KW
+Type: Inverter
+Manufacturer: Example Manufacturer
+Model: PCS-2500
+
+ID: LIB_HVAC_AIR_20KW
+Type: HVAC
+Manufacturer: Example Manufacturer
+Model: AC-20
+
+ID: LIB_HVAC_LIQUID_60KW
+Type: HVAC
+Manufacturer: Example Manufacturer
+Model: LC-60
+
+
+Connections
+===========
+

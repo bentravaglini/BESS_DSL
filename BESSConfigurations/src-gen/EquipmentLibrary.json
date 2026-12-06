@@ -1,0 +1,97 @@
+{
+    "container": "EquipmentLibrary",
+    "equipment": [
+        {
+            "id": "LIB_BMS_CAN",
+            "manufacturer": "Example Manufacturer",
+            "model": "BMS-C100",
+            "type": "BMS",
+            "protocol": "CAN"
+        },
+        {
+            "id": "LIB_BMS_MODBUS",
+            "manufacturer": "Example Manufacturer",
+            "model": "BMS-M200",
+            "type": "BMS",
+            "protocol": "Modbus TCP"
+        },
+        {
+            "id": "LIB_RACK_LFP_1000V",
+            "manufacturer": "Example Manufacturer",
+            "model": "BR-LFP-215",
+            "type": "BatteryRack",
+            "capacityKWh": 215.0,
+            "minVoltage": 600.0,
+            "maxVoltage": 850.0,
+            "chemistry": "LFP",
+            "bms": "LIB_BMS_CAN"
+        },
+        {
+            "id": "LIB_RACK_NMC_1000V",
+            "manufacturer": "Example Manufacturer",
+            "model": "BR-NMC-250",
+            "type": "BatteryRack",
+            "capacityKWh": 250.0,
+            "minVoltage": 650.0,
+            "maxVoltage": 950.0,
+            "chemistry": "NMC",
+            "bms": "LIB_BMS_CAN"
+        },
+        {
+            "id": "LIB_RACK_LFP_1500V",
+            "manufacturer": "Example Manufacturer",
+            "model": "BR-LFP-372",
+            "type": "BatteryRack",
+            "capacityKWh": 372.0,
+            "minVoltage": 1100.0,
+            "maxVoltage": 1450.0,
+            "chemistry": "LFP",
+            "bms": "LIB_BMS_MODBUS"
+        },
+        {
+            "id": "LIB_INV_250KW",
+            "manufacturer": "Example Manufacturer",
+            "model": "PCS-250",
+            "type": "Inverter",
+            "ratedPowerKW": 250.0,
+            "minDCVoltage": 550.0,
+            "maxDCVoltage": 1000.0
+        },
+        {
+            "id": "LIB_INV_1000KW",
+            "manufacturer": "Example Manufacturer",
+            "model": "PCS-1000",
+            "type": "Inverter",
+            "ratedPowerKW": 1000.0,
+            "minDCVoltage": 550.0,
+            "maxDCVoltage": 1000.0
+        },
+        {
+            "id": "LIB_INV_2500KW",
+            "manufacturer": "Example Manufacturer",
+            "model": "PCS-2500",
+            "type": "Inverter",
+            "ratedPowerKW": 2500.0,
+            "minDCVoltage": 1000.0,
+            "maxDCVoltage": 1500.0
+        },
+        {
+            "id": "LIB_HVAC_AIR_20KW",
+            "manufacturer": "Example Manufacturer",
+            "model": "AC-20",
+            "type": "HVAC",
+            "coolingCapacityKW": 20.0,
+            "coolingType": "AIR"
+        },
+        {
+            "id": "LIB_HVAC_LIQUID_60KW",
+            "manufacturer": "Example Manufacturer",
+            "model": "LC-60",
+            "type": "HVAC",
+            "coolingCapacityKW": 60.0,
+            "coolingType": "LIQUID"
+        }
+    ],
+    "connections": [
+    ]
+}

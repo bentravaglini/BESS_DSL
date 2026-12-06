@@ -1,0 +1,54 @@
+{
+    "container": "Voyager2",
+    "equipment": [
+        {
+            "id": "BMS1",
+            "manufacturer": "Example Manufacturer",
+            "model": "BMS100",
+            "type": "BMS",
+            "protocol": "CAN"
+        },
+        {
+            "id": "Rack1",
+            "manufacturer": "Example Manufacturer",
+            "model": "BR100",
+            "type": "BatteryRack",
+            "capacityKWh": 100.0,
+            "minVoltage": 600.0,
+            "maxVoltage": 850.0,
+            "chemistry": "LFP",
+            "bms": "BMS1"
+        },
+        {
+            "id": "INV1",
+            "manufacturer": "EPC Power",
+            "model": "PD500",
+            "type": "Inverter",
+            "ratedPowerKW": 500.0,
+            "minDCVoltage": 500.0,
+            "maxDCVoltage": 900.0
+        },
+        {
+            "id": "HVAC1",
+            "manufacturer": "Example Manufacturer",
+            "model": "AC20",
+            "type": "HVAC",
+            "coolingCapacityKW": 20.0,
+            "coolingType": "AIR"
+        }
+    ],
+    "connections": [
+        {
+            "id": "DC1",
+            "connectionType": "DC",
+            "source": "Rack1",
+            "target": "INV1"
+        },
+        {
+            "id": "COM1",
+            "connectionType": "COMMUNICATION",
+            "source": "BMS1",
+            "target": "INV1"
+        }
+    ]
+}

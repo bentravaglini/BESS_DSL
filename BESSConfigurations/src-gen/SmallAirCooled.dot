@@ -1,0 +1,80 @@
+digraph BESS {
+    graph [
+        label="SmallAirCooled",
+        labelloc="t",
+        fontsize=22,
+        fontname="Arial",
+        rankdir=LR,
+        bgcolor="white",
+        pad=0.4
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="Arial",
+        fontsize=12,
+        margin=0.2
+    ];
+
+    edge [
+        fontname="Arial",
+        fontsize=10,
+        penwidth=2
+    ];
+
+    "S_BMS1" [
+        label="S_BMS1\nBMS\nCAN",
+        fillcolor="#E9D5FF"
+    ];
+    "S_Rack1" [
+        label="S_Rack1\nBattery Rack\n215.0 kWh\nLFP\n600.0 - 850.0 V",
+        fillcolor="#BBF7D0"
+    ];
+    "S_Rack2" [
+        label="S_Rack2\nBattery Rack\n215.0 kWh\nLFP\n600.0 - 850.0 V",
+        fillcolor="#BBF7D0"
+    ];
+    "S_INV1" [
+        label="S_INV1\nInverter\nExample Manufacturer PCS-250\n250.0 kW",
+        fillcolor="#BFDBFE"
+    ];
+    "S_HVAC1" [
+        label="S_HVAC1\nHVAC\n20.0 kW\nAIR",
+        fillcolor="#CFFAFE"
+    ];
+
+    "S_Rack1" -> "S_INV1" [
+        label="DC",
+        color="#DC2626",
+        dir=none
+    ];
+    "S_Rack2" -> "S_INV1" [
+        label="DC",
+        color="#DC2626",
+        dir=none
+    ];
+    "S_BMS1" -> "S_INV1" [
+        label="COMMUNICATION",
+        color="#9333EA",
+        dir=none
+    ];
+    "S_INV1" -> "S_HVAC1" [
+        label="CONTROL",
+        color="#EA580C",
+        dir=none
+    ];
+
+    "S_Rack1" -> "S_BMS1" [
+        label="BMS",
+        style=dashed,
+        color="gray",
+        dir=none
+    ];
+    "S_Rack2" -> "S_BMS1" [
+        label="BMS",
+        style=dashed,
+        color="gray",
+        dir=none
+    ];
+}

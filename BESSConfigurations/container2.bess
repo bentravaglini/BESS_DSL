@@ -1,0 +1,45 @@
+container Voyager2 {
+
+    bms BMS1 {
+        manufacturer "Example Manufacturer"
+        model "BMS100"
+        protocol "CAN"
+    }
+
+    batteryRack Rack1 {
+        manufacturer "Example Manufacturer"
+        model "BR100"
+        capacityKWh 100.0
+        minVoltage 600.0
+        chemistry LFP
+        maxVoltage 850.0
+        bms BMS1
+    }
+
+    inverter INV1 {
+        manufacturer "EPC Power"
+        model "PD500"
+        ratedPowerKW 500.0
+        minDCVoltage 500.0
+        maxDCVoltage 900.0
+    }
+
+    hvac HVAC1 {
+        manufacturer "Example Manufacturer"
+        model "AC20"
+        coolingCapacityKW 20.0
+        coolingType AIR
+    }
+
+    connection DC1 {
+        connectionType DC
+        source Rack1
+        target INV1
+    }
+
+    connection COM1 {
+        connectionType COMMUNICATION
+        source BMS1
+        target INV1
+    }
+}

@@ -1,0 +1,172 @@
+{
+    "container": "LargeLiquidCooled",
+    "equipment": [
+        {
+            "id": "L_BMS1",
+            "manufacturer": "Example Manufacturer",
+            "model": "BMS-M200",
+            "type": "BMS",
+            "protocol": "Modbus TCP"
+        },
+        {
+            "id": "L_BMS2",
+            "manufacturer": "Example Manufacturer",
+            "model": "BMS-M200",
+            "type": "BMS",
+            "protocol": "Modbus TCP"
+        },
+        {
+            "id": "L_Rack1",
+            "manufacturer": "Example Manufacturer",
+            "model": "BR-LFP-372",
+            "type": "BatteryRack",
+            "capacityKWh": 372.0,
+            "minVoltage": 1100.0,
+            "maxVoltage": 1450.0,
+            "chemistry": "LFP",
+            "bms": "L_BMS1"
+        },
+        {
+            "id": "L_Rack2",
+            "manufacturer": "Example Manufacturer",
+            "model": "BR-LFP-372",
+            "type": "BatteryRack",
+            "capacityKWh": 372.0,
+            "minVoltage": 1100.0,
+            "maxVoltage": 1450.0,
+            "chemistry": "LFP",
+            "bms": "L_BMS1"
+        },
+        {
+            "id": "L_Rack3",
+            "manufacturer": "Example Manufacturer",
+            "model": "BR-LFP-372",
+            "type": "BatteryRack",
+            "capacityKWh": 372.0,
+            "minVoltage": 1100.0,
+            "maxVoltage": 1450.0,
+            "chemistry": "LFP",
+            "bms": "L_BMS1"
+        },
+        {
+            "id": "L_Rack4",
+            "manufacturer": "Example Manufacturer",
+            "model": "BR-LFP-372",
+            "type": "BatteryRack",
+            "capacityKWh": 372.0,
+            "minVoltage": 1100.0,
+            "maxVoltage": 1450.0,
+            "chemistry": "LFP",
+            "bms": "L_BMS2"
+        },
+        {
+            "id": "L_Rack5",
+            "manufacturer": "Example Manufacturer",
+            "model": "BR-LFP-372",
+            "type": "BatteryRack",
+            "capacityKWh": 372.0,
+            "minVoltage": 1100.0,
+            "maxVoltage": 1450.0,
+            "chemistry": "LFP",
+            "bms": "L_BMS2"
+        },
+        {
+            "id": "L_Rack6",
+            "manufacturer": "Example Manufacturer",
+            "model": "BR-LFP-372",
+            "type": "BatteryRack",
+            "capacityKWh": 372.0,
+            "minVoltage": 1100.0,
+            "maxVoltage": 1450.0,
+            "chemistry": "LFP",
+            "bms": "L_BMS2"
+        },
+        {
+            "id": "L_INV1",
+            "manufacturer": "Example Manufacturer",
+            "model": "PCS-2500",
+            "type": "Inverter",
+            "ratedPowerKW": 2500.0,
+            "minDCVoltage": 1000.0,
+            "maxDCVoltage": 1500.0
+        },
+        {
+            "id": "L_HVAC1",
+            "manufacturer": "Example Manufacturer",
+            "model": "LC-60",
+            "type": "HVAC",
+            "coolingCapacityKW": 60.0,
+            "coolingType": "LIQUID"
+        },
+        {
+            "id": "L_HVAC2",
+            "manufacturer": "Example Manufacturer",
+            "model": "LC-60",
+            "type": "HVAC",
+            "coolingCapacityKW": 60.0,
+            "coolingType": "LIQUID"
+        }
+    ],
+    "connections": [
+        {
+            "id": "L_DC1",
+            "connectionType": "DC",
+            "source": "L_Rack1",
+            "target": "L_INV1"
+        },
+        {
+            "id": "L_DC2",
+            "connectionType": "DC",
+            "source": "L_Rack2",
+            "target": "L_INV1"
+        },
+        {
+            "id": "L_DC3",
+            "connectionType": "DC",
+            "source": "L_Rack3",
+            "target": "L_INV1"
+        },
+        {
+            "id": "L_DC4",
+            "connectionType": "DC",
+            "source": "L_Rack4",
+            "target": "L_INV1"
+        },
+        {
+            "id": "L_DC5",
+            "connectionType": "DC",
+            "source": "L_Rack5",
+            "target": "L_INV1"
+        },
+        {
+            "id": "L_DC6",
+            "connectionType": "DC",
+            "source": "L_Rack6",
+            "target": "L_INV1"
+        },
+        {
+            "id": "L_COM1",
+            "connectionType": "COMMUNICATION",
+            "source": "L_BMS1",
+            "target": "L_INV1"
+        },
+        {
+            "id": "L_COM2",
+            "connectionType": "COMMUNICATION",
+            "source": "L_BMS2",
+            "target": "L_INV1"
+        },
+        {
+            "id": "L_CTRL1",
+            "connectionType": "CONTROL",
+            "source": "L_INV1",
+            "target": "L_HVAC1"
+        },
+        {
+            "id": "L_CTRL2",
+            "connectionType": "CONTROL",
+            "source": "L_INV1",
+            "target": "L_HVAC2"
+        }
+    ]
+}
