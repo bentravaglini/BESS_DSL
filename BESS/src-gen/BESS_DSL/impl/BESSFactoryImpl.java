@@ -68,6 +68,16 @@ public class BESSFactoryImpl extends EFactoryImpl implements BESSFactory {
 			return createHVAC();
 		case BESSPackage.CONNECTION:
 			return createConnection();
+		case BESSPackage.BATTERY_RACK_TYPE:
+			return createBatteryRackType();
+		case BESSPackage.BMS_TYPE:
+			return createBMSType();
+		case BESSPackage.INVERTER_TYPE:
+			return createInverterType();
+		case BESSPackage.HVAC_TYPE:
+			return createHVACType();
+		case BESSPackage.EQUIPMENT_LIBRARY:
+			return createEquipmentLibrary();
 		default:
 			throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
 		}
@@ -175,6 +185,61 @@ public class BESSFactoryImpl extends EFactoryImpl implements BESSFactory {
 	public Connection createConnection() {
 		ConnectionImpl connection = new ConnectionImpl();
 		return connection;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public BatteryRackType createBatteryRackType() {
+		BatteryRackTypeImpl batteryRackType = new BatteryRackTypeImpl();
+		return batteryRackType;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public BMSType createBMSType() {
+		BMSTypeImpl bmsType = new BMSTypeImpl();
+		return bmsType;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public InverterType createInverterType() {
+		InverterTypeImpl inverterType = new InverterTypeImpl();
+		return inverterType;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public HVACType createHVACType() {
+		HVACTypeImpl hvacType = new HVACTypeImpl();
+		return hvacType;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EquipmentLibrary createEquipmentLibrary() {
+		EquipmentLibraryImpl equipmentLibrary = new EquipmentLibraryImpl();
+		return equipmentLibrary;
 	}
 
 	/**

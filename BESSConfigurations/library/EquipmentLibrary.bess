@@ -1,83 +1,96 @@
-// =====================================================================
+//
 // BESS Equipment Library
-// ---------------------------------------------------------------------
-// Ready-made equipment definitions to copy into a container file.
+// Reusable equipment specifications for BESS container configurations.
 //
 // How to use an item:
-//   1. Copy the whole block (from the keyword to its closing brace).
-//   2. Paste it inside your own container { ... }.
-//   3. Give it a new ID that is unique in your container (e.g. Rack1).
-//   4. For battery racks, change the "bms" line to a BMS in your container.
+//
+//   bms BMS1 type LIB_BMS_CAN
+//
+//   batteryRack Rack1 type LIB_RACK_LFP_1000V bms BMS1
+//   batteryRack Rack2 type LIB_RACK_LFP_1000V bms BMS1
+//
+//   inverter INV1 type LIB_INV_250KW
+//
+//   hvac HVAC1 type LIB_HVAC_AIR_20KW
+//
+// Each equipment instance must have a unique ID within its container.
+//
+// Battery rack BMS assignments are defined in the container.
 //
 // Rules from the grammar:
 //   - Every number needs a decimal point: write 250.0, not 250.
 //   - Keep the properties in the same order as shown here.
 //
 // Voltage compatibility (checked on DC connections):
-//   LIB_RACK_LFP_1000V  (600-850 V)   -> LIB_INV_250KW, LIB_INV_1000KW
-//   LIB_RACK_NMC_1000V  (650-950 V)   -> LIB_INV_250KW, LIB_INV_1000KW
-//   LIB_RACK_LFP_1500V  (1100-1450 V) -> LIB_INV_2500KW
+//
+//   LIB_RACK_LFP_1000V  (600-850 V)
+//       -> LIB_INV_250KW, LIB_INV_1000KW
+//
+//   LIB_RACK_NMC_1000V  (650-950 V)
+//       -> LIB_INV_250KW, LIB_INV_1000KW
+//
+//   LIB_RACK_LFP_1500V  (1100-1450 V)
+//       -> LIB_INV_2500KW
 //
 // Values are realistic examples, not specifications of real products.
 // =====================================================================
 
-container EquipmentLibrary {
+library EquipmentLibrary {
 
     // ----------------------------- BMS -------------------------------
 
-    // BMS that talks to the inverter over CAN bus (common on smaller systems)
-    bms LIB_BMS_CAN {
+    // CAN bus BMS for smaller systems
+    bmsType LIB_BMS_CAN {
         manufacturer "Example Manufacturer"
         model "BMS-C100"
         protocol "CAN"
     }
 
-    // BMS that talks over Modbus TCP (common on larger, networked systems)
-    bms LIB_BMS_MODBUS {
+    // Modbus TCP BMS for larger, networked systems
+    bmsType LIB_BMS_MODBUS {
         manufacturer "Example Manufacturer"
         model "BMS-M200"
         protocol "Modbus TCP"
     }
 
+
     // ------------------------- Battery racks -------------------------
 
     // LFP rack for 1000 V-class systems
-    batteryRack LIB_RACK_LFP_1000V {
+    batteryRackType LIB_RACK_LFP_1000V {
         manufacturer "Example Manufacturer"
         model "BR-LFP-215"
         capacityKWh 215.0
         minVoltage 600.0
         chemistry LFP
         maxVoltage 850.0
-        bms LIB_BMS_CAN
     }
 
-    // NMC rack for 1000 V-class systems (higher energy density than LFP)
-    batteryRack LIB_RACK_NMC_1000V {
+    // NMC rack for 1000 V-class systems
+    batteryRackType LIB_RACK_NMC_1000V {
         manufacturer "Example Manufacturer"
         model "BR-NMC-250"
         capacityKWh 250.0
         minVoltage 650.0
         chemistry NMC
         maxVoltage 950.0
-        bms LIB_BMS_CAN
     }
 
-    // LFP rack for 1500 V-class systems (used in larger containers)
-    batteryRack LIB_RACK_LFP_1500V {
+    // LFP rack for 1500 V-class systems
+    batteryRackType LIB_RACK_LFP_1500V {
         manufacturer "Example Manufacturer"
         model "BR-LFP-372"
         capacityKWh 372.0
         minVoltage 1100.0
         chemistry LFP
         maxVoltage 1450.0
-        bms LIB_BMS_MODBUS
     }
+
 
     // --------------------------- Inverters ---------------------------
 
     // Small inverter, 1000 V DC input
-    inverter LIB_INV_250KW {
+    inverterType LIB_INV_250KW {
         manufacturer "Example Manufacturer"
         model "PCS-250"
         ratedPowerKW 250.0
@@ -86,7 +99,7 @@ container EquipmentLibrary {
     }
 
     // Medium inverter, 1000 V DC input
-    inverter LIB_INV_1000KW {
+    inverterType LIB_INV_1000KW {
         manufacturer "Example Manufacturer"
         model "PCS-1000"
         ratedPowerKW 1000.0
@@ -95,7 +108,7 @@ container EquipmentLibrary {
     }
 
     // Large inverter, 1500 V DC input
-    inverter LIB_INV_2500KW {
+    inverterType LIB_INV_2500KW {
         manufacturer "Example Manufacturer"
         model "PCS-2500"
         ratedPowerKW 2500.0
@@ -103,21 +116,23 @@ container EquipmentLibrary {
         maxDCVoltage 1500.0
     }
 
+
     // ----------------------------- HVAC ------------------------------
 
     // Air-cooled unit for small containers
-    hvac LIB_HVAC_AIR_20KW {
+    hvacType LIB_HVAC_AIR_20KW {
         manufacturer "Example Manufacturer"
         model "AC-20"
         coolingCapacityKW 20.0
         coolingType AIR
     }
 
-    // Liquid-cooled chiller for large, high-density containers
-    hvac LIB_HVAC_LIQUID_60KW {
+    // Liquid-cooled chiller for large containers
+    hvacType LIB_HVAC_LIQUID_60KW {
         manufacturer "Example Manufacturer"
         model "LC-60"
         coolingCapacityKW 60.0
         coolingType LIQUID
     }
+
 }

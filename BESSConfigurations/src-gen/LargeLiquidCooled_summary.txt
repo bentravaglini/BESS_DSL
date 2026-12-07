@@ -21,56 +21,67 @@ ID: L_BMS1
 Type: BMS
 Manufacturer: Example Manufacturer
 Model: BMS-M200
+Library Specification: LIB_BMS_MODBUS
 
 ID: L_BMS2
 Type: BMS
 Manufacturer: Example Manufacturer
 Model: BMS-M200
+Library Specification: LIB_BMS_MODBUS
 
 ID: L_Rack1
 Type: BatteryRack
 Manufacturer: Example Manufacturer
 Model: BR-LFP-372
+Library Specification: LIB_RACK_LFP_1500V
 
 ID: L_Rack2
 Type: BatteryRack
 Manufacturer: Example Manufacturer
 Model: BR-LFP-372
+Library Specification: LIB_RACK_LFP_1500V
 
 ID: L_Rack3
 Type: BatteryRack
 Manufacturer: Example Manufacturer
 Model: BR-LFP-372
+Library Specification: LIB_RACK_LFP_1500V
 
 ID: L_Rack4
 Type: BatteryRack
 Manufacturer: Example Manufacturer
 Model: BR-LFP-372
+Library Specification: LIB_RACK_LFP_1500V
 
 ID: L_Rack5
 Type: BatteryRack
 Manufacturer: Example Manufacturer
 Model: BR-LFP-372
+Library Specification: LIB_RACK_LFP_1500V
 
 ID: L_Rack6
 Type: BatteryRack
 Manufacturer: Example Manufacturer
 Model: BR-LFP-372
+Library Specification: LIB_RACK_LFP_1500V
 
 ID: L_INV1
 Type: Inverter
 Manufacturer: Example Manufacturer
 Model: PCS-2500
+Library Specification: LIB_INV_2500KW
 
 ID: L_HVAC1
 Type: HVAC
 Manufacturer: Example Manufacturer
 Model: LC-60
+Library Specification: LIB_HVAC_LIQUID_60KW
 
 ID: L_HVAC2
 Type: HVAC
 Manufacturer: Example Manufacturer
 Model: LC-60
+Library Specification: LIB_HVAC_LIQUID_60KW
 
 
 Connections

@@ -5,10 +5,12 @@ package BESS_DSL.impl;
 import BESS_DSL.BESSPackage;
 import BESS_DSL.Inverter;
 
+import BESS_DSL.InverterType;
 import org.eclipse.emf.common.notify.Notification;
 
 import org.eclipse.emf.ecore.EClass;
 
+import org.eclipse.emf.ecore.InternalEObject;
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 
 /**
@@ -22,6 +24,7 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  *   <li>{@link BESS_DSL.impl.InverterImpl#getRatedPowerKW <em>Rated Power KW</em>}</li>
  *   <li>{@link BESS_DSL.impl.InverterImpl#getMinDCVoltage <em>Min DC Voltage</em>}</li>
  *   <li>{@link BESS_DSL.impl.InverterImpl#getMaxDCVoltage <em>Max DC Voltage</em>}</li>
+ *   <li>{@link BESS_DSL.impl.InverterImpl#getType <em>Type</em>}</li>
  * </ul>
  *
  * @generated
@@ -86,6 +89,16 @@ public class InverterImpl extends EquipmentImpl implements Inverter {
 	 * @ordered
 	 */
 	protected double maxDCVoltage = MAX_DC_VOLTAGE_EDEFAULT;
+
+	/**
+	 * The cached value of the '{@link #getType() <em>Type</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getType()
+	 * @generated
+	 * @ordered
+	 */
+	protected InverterType type;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -184,6 +197,47 @@ public class InverterImpl extends EquipmentImpl implements Inverter {
 	 * @generated
 	 */
 	@Override
+	public InverterType getType() {
+		if (type != null && type.eIsProxy()) {
+			InternalEObject oldType = (InternalEObject) type;
+			type = (InverterType) eResolveProxy(oldType);
+			if (type != oldType) {
+				if (eNotificationRequired())
+					eNotify(new ENotificationImpl(this, Notification.RESOLVE, BESSPackage.INVERTER__TYPE, oldType,
+							type));
+			}
+		}
+		return type;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public InverterType basicGetType() {
+		return type;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setType(InverterType newType) {
+		InverterType oldType = type;
+		type = newType;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, BESSPackage.INVERTER__TYPE, oldType, type));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 		case BESSPackage.INVERTER__RATED_POWER_KW:
@@ -192,6 +246,10 @@ public class InverterImpl extends EquipmentImpl implements Inverter {
 			return getMinDCVoltage();
 		case BESSPackage.INVERTER__MAX_DC_VOLTAGE:
 			return getMaxDCVoltage();
+		case BESSPackage.INVERTER__TYPE:
+			if (resolve)
+				return getType();
+			return basicGetType();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -212,6 +270,9 @@ public class InverterImpl extends EquipmentImpl implements Inverter {
 			return;
 		case BESSPackage.INVERTER__MAX_DC_VOLTAGE:
 			setMaxDCVoltage((Double) newValue);
+			return;
+		case BESSPackage.INVERTER__TYPE:
+			setType((InverterType) newValue);
 			return;
 		}
 		super.eSet(featureID, newValue);
@@ -234,6 +295,9 @@ public class InverterImpl extends EquipmentImpl implements Inverter {
 		case BESSPackage.INVERTER__MAX_DC_VOLTAGE:
 			setMaxDCVoltage(MAX_DC_VOLTAGE_EDEFAULT);
 			return;
+		case BESSPackage.INVERTER__TYPE:
+			setType((InverterType) null);
+			return;
 		}
 		super.eUnset(featureID);
 	}
@@ -252,6 +316,8 @@ public class InverterImpl extends EquipmentImpl implements Inverter {
 			return minDCVoltage != MIN_DC_VOLTAGE_EDEFAULT;
 		case BESSPackage.INVERTER__MAX_DC_VOLTAGE:
 			return maxDCVoltage != MAX_DC_VOLTAGE_EDEFAULT;
+		case BESSPackage.INVERTER__TYPE:
+			return type != null;
 		}
 		return super.eIsSet(featureID);
 	}

@@ -52,7 +52,7 @@ public interface Equipment extends EObject {
 	 * @return the value of the '<em>Manufacturer</em>' attribute.
 	 * @see #setManufacturer(String)
 	 * @see BESS_DSL.BESSPackage#getEquipment_Manufacturer()
-	 * @model required="true"
+	 * @model
 	 * @generated
 	 */
 	String getManufacturer();
@@ -74,7 +74,7 @@ public interface Equipment extends EObject {
 	 * @return the value of the '<em>Model</em>' attribute.
 	 * @see #setModel(String)
 	 * @see BESS_DSL.BESSPackage#getEquipment_Model()
-	 * @model required="true"
+	 * @model
 	 * @generated
 	 */
 	String getModel();

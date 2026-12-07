@@ -21,21 +21,25 @@ ID: BMS1
 Type: BMS
 Manufacturer: Example Manufacturer
 Model: BMS100
+Library Specification: Manually defined
 
 ID: Rack1
 Type: BatteryRack
 Manufacturer: Example Manufacturer
 Model: BR100
+Library Specification: Manually defined
 
 ID: INV1
 Type: Inverter
 Manufacturer: EPC Power
 Model: PD500
+Library Specification: Manually defined
 
 ID: HVAC1
 Type: HVAC
 Manufacturer: Example Manufacturer
 Model: AC20
+Library Specification: Manually defined
 
 
 Connections

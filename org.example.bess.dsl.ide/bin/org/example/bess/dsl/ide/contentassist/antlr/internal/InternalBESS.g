@@ -49,6 +49,31 @@ import org.example.bess.dsl.services.BESSGrammarAccess;
 	}
 }
 
+// Entry rule entryRuleModel
+entryRuleModel
+:
+{ before(grammarAccess.getModelRule()); }
+	 ruleModel
+{ after(grammarAccess.getModelRule()); } 
+	 EOF 
+;
+
+// Rule Model
+ruleModel 
+	@init {
+		int stackSize = keepStackSize();
+	}
+	:
+	(
+		{ before(grammarAccess.getModelAccess().getAlternatives()); }
+		(rule__Model__Alternatives)
+		{ after(grammarAccess.getModelAccess().getAlternatives()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
 // Entry rule entryRuleBESSContainer
 entryRuleBESSContainer
 :
@@ -74,6 +99,156 @@ finally {
 	restoreStackSize(stackSize);
 }
 
+// Entry rule entryRuleEquipmentLibrary
+entryRuleEquipmentLibrary
+:
+{ before(grammarAccess.getEquipmentLibraryRule()); }
+	 ruleEquipmentLibrary
+{ after(grammarAccess.getEquipmentLibraryRule()); } 
+	 EOF 
+;
+
+// Rule EquipmentLibrary
+ruleEquipmentLibrary 
+	@init {
+		int stackSize = keepStackSize();
+	}
+	:
+	(
+		{ before(grammarAccess.getEquipmentLibraryAccess().getGroup()); }
+		(rule__EquipmentLibrary__Group__0)
+		{ after(grammarAccess.getEquipmentLibraryAccess().getGroup()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+// Entry rule entryRuleEquipmentType
+entryRuleEquipmentType
+:
+{ before(grammarAccess.getEquipmentTypeRule()); }
+	 ruleEquipmentType
+{ after(grammarAccess.getEquipmentTypeRule()); } 
+	 EOF 
+;
+
+// Rule EquipmentType
+ruleEquipmentType 
+	@init {
+		int stackSize = keepStackSize();
+	}
+	:
+	(
+		{ before(grammarAccess.getEquipmentTypeAccess().getAlternatives()); }
+		(rule__EquipmentType__Alternatives)
+		{ after(grammarAccess.getEquipmentTypeAccess().getAlternatives()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+// Entry rule entryRuleBatteryRackType
+entryRuleBatteryRackType
+:
+{ before(grammarAccess.getBatteryRackTypeRule()); }
+	 ruleBatteryRackType
+{ after(grammarAccess.getBatteryRackTypeRule()); } 
+	 EOF 
+;
+
+// Rule BatteryRackType
+ruleBatteryRackType 
+	@init {
+		int stackSize = keepStackSize();
+	}
+	:
+	(
+		{ before(grammarAccess.getBatteryRackTypeAccess().getGroup()); }
+		(rule__BatteryRackType__Group__0)
+		{ after(grammarAccess.getBatteryRackTypeAccess().getGroup()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+// Entry rule entryRuleBMSType
+entryRuleBMSType
+:
+{ before(grammarAccess.getBMSTypeRule()); }
+	 ruleBMSType
+{ after(grammarAccess.getBMSTypeRule()); } 
+	 EOF 
+;
+
+// Rule BMSType
+ruleBMSType 
+	@init {
+		int stackSize = keepStackSize();
+	}
+	:
+	(
+		{ before(grammarAccess.getBMSTypeAccess().getGroup()); }
+		(rule__BMSType__Group__0)
+		{ after(grammarAccess.getBMSTypeAccess().getGroup()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+// Entry rule entryRuleInverterType
+entryRuleInverterType
+:
+{ before(grammarAccess.getInverterTypeRule()); }
+	 ruleInverterType
+{ after(grammarAccess.getInverterTypeRule()); } 
+	 EOF 
+;
+
+// Rule InverterType
+ruleInverterType 
+	@init {
+		int stackSize = keepStackSize();
+	}
+	:
+	(
+		{ before(grammarAccess.getInverterTypeAccess().getGroup()); }
+		(rule__InverterType__Group__0)
+		{ after(grammarAccess.getInverterTypeAccess().getGroup()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+// Entry rule entryRuleHVACType
+entryRuleHVACType
+:
+{ before(grammarAccess.getHVACTypeRule()); }
+	 ruleHVACType
+{ after(grammarAccess.getHVACTypeRule()); } 
+	 EOF 
+;
+
+// Rule HVACType
+ruleHVACType 
+	@init {
+		int stackSize = keepStackSize();
+	}
+	:
+	(
+		{ before(grammarAccess.getHVACTypeAccess().getGroup()); }
+		(rule__HVACType__Group__0)
+		{ after(grammarAccess.getHVACTypeAccess().getGroup()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
 // Entry rule entryRuleEquipment
 entryRuleEquipment
 :
@@ -93,56 +268,6 @@ ruleEquipment
 		{ before(grammarAccess.getEquipmentAccess().getAlternatives()); }
 		(rule__Equipment__Alternatives)
 		{ after(grammarAccess.getEquipmentAccess().getAlternatives()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-// Entry rule entryRuleEString
-entryRuleEString
-:
-{ before(grammarAccess.getEStringRule()); }
-	 ruleEString
-{ after(grammarAccess.getEStringRule()); } 
-	 EOF 
-;
-
-// Rule EString
-ruleEString 
-	@init {
-		int stackSize = keepStackSize();
-	}
-	:
-	(
-		{ before(grammarAccess.getEStringAccess().getAlternatives()); }
-		(rule__EString__Alternatives)
-		{ after(grammarAccess.getEStringAccess().getAlternatives()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-// Entry rule entryRuleConnection
-entryRuleConnection
-:
-{ before(grammarAccess.getConnectionRule()); }
-	 ruleConnection
-{ after(grammarAccess.getConnectionRule()); } 
-	 EOF 
-;
-
-// Rule Connection
-ruleConnection 
-	@init {
-		int stackSize = keepStackSize();
-	}
-	:
-	(
-		{ before(grammarAccess.getConnectionAccess().getGroup()); }
-		(rule__Connection__Group__0)
-		{ after(grammarAccess.getConnectionAccess().getGroup()); }
 	)
 ;
 finally {
@@ -249,6 +374,56 @@ finally {
 	restoreStackSize(stackSize);
 }
 
+// Entry rule entryRuleConnection
+entryRuleConnection
+:
+{ before(grammarAccess.getConnectionRule()); }
+	 ruleConnection
+{ after(grammarAccess.getConnectionRule()); } 
+	 EOF 
+;
+
+// Rule Connection
+ruleConnection 
+	@init {
+		int stackSize = keepStackSize();
+	}
+	:
+	(
+		{ before(grammarAccess.getConnectionAccess().getGroup()); }
+		(rule__Connection__Group__0)
+		{ after(grammarAccess.getConnectionAccess().getGroup()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+// Entry rule entryRuleEString
+entryRuleEString
+:
+{ before(grammarAccess.getEStringRule()); }
+	 ruleEString
+{ after(grammarAccess.getEStringRule()); } 
+	 EOF 
+;
+
+// Rule EString
+ruleEString 
+	@init {
+		int stackSize = keepStackSize();
+	}
+	:
+	(
+		{ before(grammarAccess.getEStringAccess().getAlternatives()); }
+		(rule__EString__Alternatives)
+		{ after(grammarAccess.getEStringAccess().getAlternatives()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
 // Entry rule entryRuleEDouble
 entryRuleEDouble
 :
@@ -322,6 +497,27 @@ finally {
 	restoreStackSize(stackSize);
 }
 
+rule__Model__Alternatives
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getModelAccess().getBESSContainerParserRuleCall_0()); }
+		ruleBESSContainer
+		{ after(grammarAccess.getModelAccess().getBESSContainerParserRuleCall_0()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getModelAccess().getEquipmentLibraryParserRuleCall_1()); }
+		ruleEquipmentLibrary
+		{ after(grammarAccess.getModelAccess().getEquipmentLibraryParserRuleCall_1()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
 rule__BESSContainer__Alternatives_4
 	@init {
 		int stackSize = keepStackSize();
@@ -337,6 +533,39 @@ rule__BESSContainer__Alternatives_4
 		{ before(grammarAccess.getBESSContainerAccess().getConnectionsAssignment_4_1()); }
 		(rule__BESSContainer__ConnectionsAssignment_4_1)
 		{ after(grammarAccess.getBESSContainerAccess().getConnectionsAssignment_4_1()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__EquipmentType__Alternatives
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getEquipmentTypeAccess().getBatteryRackTypeParserRuleCall_0()); }
+		ruleBatteryRackType
+		{ after(grammarAccess.getEquipmentTypeAccess().getBatteryRackTypeParserRuleCall_0()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getEquipmentTypeAccess().getBMSTypeParserRuleCall_1()); }
+		ruleBMSType
+		{ after(grammarAccess.getEquipmentTypeAccess().getBMSTypeParserRuleCall_1()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getEquipmentTypeAccess().getInverterTypeParserRuleCall_2()); }
+		ruleInverterType
+		{ after(grammarAccess.getEquipmentTypeAccess().getInverterTypeParserRuleCall_2()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getEquipmentTypeAccess().getHVACTypeParserRuleCall_3()); }
+		ruleHVACType
+		{ after(grammarAccess.getEquipmentTypeAccess().getHVACTypeParserRuleCall_3()); }
 	)
 ;
 finally {
@@ -370,6 +599,90 @@ rule__Equipment__Alternatives
 		{ before(grammarAccess.getEquipmentAccess().getHVACParserRuleCall_3()); }
 		ruleHVAC
 		{ after(grammarAccess.getEquipmentAccess().getHVACParserRuleCall_3()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Alternatives_2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackAccess().getGroup_2_0()); }
+		(rule__BatteryRack__Group_2_0__0)
+		{ after(grammarAccess.getBatteryRackAccess().getGroup_2_0()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getBatteryRackAccess().getGroup_2_1()); }
+		(rule__BatteryRack__Group_2_1__0)
+		{ after(grammarAccess.getBatteryRackAccess().getGroup_2_1()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Alternatives_2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBMSAccess().getGroup_2_0()); }
+		(rule__BMS__Group_2_0__0)
+		{ after(grammarAccess.getBMSAccess().getGroup_2_0()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getBMSAccess().getGroup_2_1()); }
+		(rule__BMS__Group_2_1__0)
+		{ after(grammarAccess.getBMSAccess().getGroup_2_1()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Alternatives_2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getInverterAccess().getGroup_2_0()); }
+		(rule__Inverter__Group_2_0__0)
+		{ after(grammarAccess.getInverterAccess().getGroup_2_0()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getInverterAccess().getGroup_2_1()); }
+		(rule__Inverter__Group_2_1__0)
+		{ after(grammarAccess.getInverterAccess().getGroup_2_1()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Alternatives_2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getHVACAccess().getGroup_2_0()); }
+		(rule__HVAC__Group_2_0__0)
+		{ after(grammarAccess.getHVACAccess().getGroup_2_0()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getHVACAccess().getGroup_2_1()); }
+		(rule__HVAC__Group_2_1__0)
+		{ after(grammarAccess.getHVACAccess().getGroup_2_1()); }
 	)
 ;
 finally {
@@ -655,6 +968,3408 @@ finally {
 }
 
 
+rule__EquipmentLibrary__Group__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__EquipmentLibrary__Group__0__Impl
+	rule__EquipmentLibrary__Group__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__EquipmentLibrary__Group__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getEquipmentLibraryAccess().getEquipmentLibraryAction_0()); }
+	()
+	{ after(grammarAccess.getEquipmentLibraryAccess().getEquipmentLibraryAction_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__EquipmentLibrary__Group__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__EquipmentLibrary__Group__1__Impl
+	rule__EquipmentLibrary__Group__2
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__EquipmentLibrary__Group__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getEquipmentLibraryAccess().getLibraryKeyword_1()); }
+	'library'
+	{ after(grammarAccess.getEquipmentLibraryAccess().getLibraryKeyword_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__EquipmentLibrary__Group__2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__EquipmentLibrary__Group__2__Impl
+	rule__EquipmentLibrary__Group__3
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__EquipmentLibrary__Group__2__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getEquipmentLibraryAccess().getNameAssignment_2()); }
+	(rule__EquipmentLibrary__NameAssignment_2)
+	{ after(grammarAccess.getEquipmentLibraryAccess().getNameAssignment_2()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__EquipmentLibrary__Group__3
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__EquipmentLibrary__Group__3__Impl
+	rule__EquipmentLibrary__Group__4
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__EquipmentLibrary__Group__3__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getEquipmentLibraryAccess().getLeftCurlyBracketKeyword_3()); }
+	'{'
+	{ after(grammarAccess.getEquipmentLibraryAccess().getLeftCurlyBracketKeyword_3()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__EquipmentLibrary__Group__4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__EquipmentLibrary__Group__4__Impl
+	rule__EquipmentLibrary__Group__5
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__EquipmentLibrary__Group__4__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getEquipmentLibraryAccess().getTypesAssignment_4()); }
+	(rule__EquipmentLibrary__TypesAssignment_4)*
+	{ after(grammarAccess.getEquipmentLibraryAccess().getTypesAssignment_4()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__EquipmentLibrary__Group__5
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__EquipmentLibrary__Group__5__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__EquipmentLibrary__Group__5__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getEquipmentLibraryAccess().getRightCurlyBracketKeyword_5()); }
+	'}'
+	{ after(grammarAccess.getEquipmentLibraryAccess().getRightCurlyBracketKeyword_5()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__BatteryRackType__Group__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRackType__Group__0__Impl
+	rule__BatteryRackType__Group__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackTypeAccess().getBatteryRackTypeKeyword_0()); }
+	'batteryRackType'
+	{ after(grammarAccess.getBatteryRackTypeAccess().getBatteryRackTypeKeyword_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRackType__Group__1__Impl
+	rule__BatteryRackType__Group__2
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackTypeAccess().getNameAssignment_1()); }
+	(rule__BatteryRackType__NameAssignment_1)
+	{ after(grammarAccess.getBatteryRackTypeAccess().getNameAssignment_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRackType__Group__2__Impl
+	rule__BatteryRackType__Group__3
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__2__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackTypeAccess().getLeftCurlyBracketKeyword_2()); }
+	'{'
+	{ after(grammarAccess.getBatteryRackTypeAccess().getLeftCurlyBracketKeyword_2()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__3
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRackType__Group__3__Impl
+	rule__BatteryRackType__Group__4
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__3__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackTypeAccess().getManufacturerKeyword_3()); }
+	'manufacturer'
+	{ after(grammarAccess.getBatteryRackTypeAccess().getManufacturerKeyword_3()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRackType__Group__4__Impl
+	rule__BatteryRackType__Group__5
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__4__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackTypeAccess().getManufacturerAssignment_4()); }
+	(rule__BatteryRackType__ManufacturerAssignment_4)
+	{ after(grammarAccess.getBatteryRackTypeAccess().getManufacturerAssignment_4()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__5
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRackType__Group__5__Impl
+	rule__BatteryRackType__Group__6
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__5__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackTypeAccess().getModelKeyword_5()); }
+	'model'
+	{ after(grammarAccess.getBatteryRackTypeAccess().getModelKeyword_5()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__6
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRackType__Group__6__Impl
+	rule__BatteryRackType__Group__7
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__6__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackTypeAccess().getModelAssignment_6()); }
+	(rule__BatteryRackType__ModelAssignment_6)
+	{ after(grammarAccess.getBatteryRackTypeAccess().getModelAssignment_6()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__7
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRackType__Group__7__Impl
+	rule__BatteryRackType__Group__8
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__7__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackTypeAccess().getCapacityKWhKeyword_7()); }
+	'capacityKWh'
+	{ after(grammarAccess.getBatteryRackTypeAccess().getCapacityKWhKeyword_7()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__8
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRackType__Group__8__Impl
+	rule__BatteryRackType__Group__9
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__8__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackTypeAccess().getCapacityKWhAssignment_8()); }
+	(rule__BatteryRackType__CapacityKWhAssignment_8)
+	{ after(grammarAccess.getBatteryRackTypeAccess().getCapacityKWhAssignment_8()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__9
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRackType__Group__9__Impl
+	rule__BatteryRackType__Group__10
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__9__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackTypeAccess().getMinVoltageKeyword_9()); }
+	'minVoltage'
+	{ after(grammarAccess.getBatteryRackTypeAccess().getMinVoltageKeyword_9()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__10
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRackType__Group__10__Impl
+	rule__BatteryRackType__Group__11
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__10__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackTypeAccess().getMinVoltageAssignment_10()); }
+	(rule__BatteryRackType__MinVoltageAssignment_10)
+	{ after(grammarAccess.getBatteryRackTypeAccess().getMinVoltageAssignment_10()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__11
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRackType__Group__11__Impl
+	rule__BatteryRackType__Group__12
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__11__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackTypeAccess().getChemistryKeyword_11()); }
+	'chemistry'
+	{ after(grammarAccess.getBatteryRackTypeAccess().getChemistryKeyword_11()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__12
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRackType__Group__12__Impl
+	rule__BatteryRackType__Group__13
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__12__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackTypeAccess().getChemistryAssignment_12()); }
+	(rule__BatteryRackType__ChemistryAssignment_12)
+	{ after(grammarAccess.getBatteryRackTypeAccess().getChemistryAssignment_12()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__13
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRackType__Group__13__Impl
+	rule__BatteryRackType__Group__14
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__13__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackTypeAccess().getMaxVoltageKeyword_13()); }
+	'maxVoltage'
+	{ after(grammarAccess.getBatteryRackTypeAccess().getMaxVoltageKeyword_13()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__14
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRackType__Group__14__Impl
+	rule__BatteryRackType__Group__15
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__14__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackTypeAccess().getMaxVoltageAssignment_14()); }
+	(rule__BatteryRackType__MaxVoltageAssignment_14)
+	{ after(grammarAccess.getBatteryRackTypeAccess().getMaxVoltageAssignment_14()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__15
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRackType__Group__15__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__Group__15__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackTypeAccess().getRightCurlyBracketKeyword_15()); }
+	'}'
+	{ after(grammarAccess.getBatteryRackTypeAccess().getRightCurlyBracketKeyword_15()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__BMSType__Group__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMSType__Group__0__Impl
+	rule__BMSType__Group__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSTypeAccess().getBmsTypeKeyword_0()); }
+	'bmsType'
+	{ after(grammarAccess.getBMSTypeAccess().getBmsTypeKeyword_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMSType__Group__1__Impl
+	rule__BMSType__Group__2
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSTypeAccess().getNameAssignment_1()); }
+	(rule__BMSType__NameAssignment_1)
+	{ after(grammarAccess.getBMSTypeAccess().getNameAssignment_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMSType__Group__2__Impl
+	rule__BMSType__Group__3
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__2__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSTypeAccess().getLeftCurlyBracketKeyword_2()); }
+	'{'
+	{ after(grammarAccess.getBMSTypeAccess().getLeftCurlyBracketKeyword_2()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__3
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMSType__Group__3__Impl
+	rule__BMSType__Group__4
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__3__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSTypeAccess().getManufacturerKeyword_3()); }
+	'manufacturer'
+	{ after(grammarAccess.getBMSTypeAccess().getManufacturerKeyword_3()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMSType__Group__4__Impl
+	rule__BMSType__Group__5
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__4__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSTypeAccess().getManufacturerAssignment_4()); }
+	(rule__BMSType__ManufacturerAssignment_4)
+	{ after(grammarAccess.getBMSTypeAccess().getManufacturerAssignment_4()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__5
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMSType__Group__5__Impl
+	rule__BMSType__Group__6
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__5__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSTypeAccess().getModelKeyword_5()); }
+	'model'
+	{ after(grammarAccess.getBMSTypeAccess().getModelKeyword_5()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__6
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMSType__Group__6__Impl
+	rule__BMSType__Group__7
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__6__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSTypeAccess().getModelAssignment_6()); }
+	(rule__BMSType__ModelAssignment_6)
+	{ after(grammarAccess.getBMSTypeAccess().getModelAssignment_6()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__7
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMSType__Group__7__Impl
+	rule__BMSType__Group__8
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__7__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSTypeAccess().getProtocolKeyword_7()); }
+	'protocol'
+	{ after(grammarAccess.getBMSTypeAccess().getProtocolKeyword_7()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__8
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMSType__Group__8__Impl
+	rule__BMSType__Group__9
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__8__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSTypeAccess().getProtocolAssignment_8()); }
+	(rule__BMSType__ProtocolAssignment_8)
+	{ after(grammarAccess.getBMSTypeAccess().getProtocolAssignment_8()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__9
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMSType__Group__9__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__Group__9__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSTypeAccess().getRightCurlyBracketKeyword_9()); }
+	'}'
+	{ after(grammarAccess.getBMSTypeAccess().getRightCurlyBracketKeyword_9()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__InverterType__Group__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__InverterType__Group__0__Impl
+	rule__InverterType__Group__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterTypeAccess().getInverterTypeKeyword_0()); }
+	'inverterType'
+	{ after(grammarAccess.getInverterTypeAccess().getInverterTypeKeyword_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__InverterType__Group__1__Impl
+	rule__InverterType__Group__2
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterTypeAccess().getNameAssignment_1()); }
+	(rule__InverterType__NameAssignment_1)
+	{ after(grammarAccess.getInverterTypeAccess().getNameAssignment_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__InverterType__Group__2__Impl
+	rule__InverterType__Group__3
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__2__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterTypeAccess().getLeftCurlyBracketKeyword_2()); }
+	'{'
+	{ after(grammarAccess.getInverterTypeAccess().getLeftCurlyBracketKeyword_2()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__3
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__InverterType__Group__3__Impl
+	rule__InverterType__Group__4
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__3__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterTypeAccess().getManufacturerKeyword_3()); }
+	'manufacturer'
+	{ after(grammarAccess.getInverterTypeAccess().getManufacturerKeyword_3()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__InverterType__Group__4__Impl
+	rule__InverterType__Group__5
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__4__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterTypeAccess().getManufacturerAssignment_4()); }
+	(rule__InverterType__ManufacturerAssignment_4)
+	{ after(grammarAccess.getInverterTypeAccess().getManufacturerAssignment_4()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__5
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__InverterType__Group__5__Impl
+	rule__InverterType__Group__6
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__5__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterTypeAccess().getModelKeyword_5()); }
+	'model'
+	{ after(grammarAccess.getInverterTypeAccess().getModelKeyword_5()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__6
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__InverterType__Group__6__Impl
+	rule__InverterType__Group__7
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__6__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterTypeAccess().getModelAssignment_6()); }
+	(rule__InverterType__ModelAssignment_6)
+	{ after(grammarAccess.getInverterTypeAccess().getModelAssignment_6()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__7
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__InverterType__Group__7__Impl
+	rule__InverterType__Group__8
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__7__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterTypeAccess().getRatedPowerKWKeyword_7()); }
+	'ratedPowerKW'
+	{ after(grammarAccess.getInverterTypeAccess().getRatedPowerKWKeyword_7()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__8
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__InverterType__Group__8__Impl
+	rule__InverterType__Group__9
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__8__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterTypeAccess().getRatedPowerKWAssignment_8()); }
+	(rule__InverterType__RatedPowerKWAssignment_8)
+	{ after(grammarAccess.getInverterTypeAccess().getRatedPowerKWAssignment_8()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__9
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__InverterType__Group__9__Impl
+	rule__InverterType__Group__10
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__9__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterTypeAccess().getMinDCVoltageKeyword_9()); }
+	'minDCVoltage'
+	{ after(grammarAccess.getInverterTypeAccess().getMinDCVoltageKeyword_9()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__10
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__InverterType__Group__10__Impl
+	rule__InverterType__Group__11
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__10__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterTypeAccess().getMinDCVoltageAssignment_10()); }
+	(rule__InverterType__MinDCVoltageAssignment_10)
+	{ after(grammarAccess.getInverterTypeAccess().getMinDCVoltageAssignment_10()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__11
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__InverterType__Group__11__Impl
+	rule__InverterType__Group__12
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__11__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterTypeAccess().getMaxDCVoltageKeyword_11()); }
+	'maxDCVoltage'
+	{ after(grammarAccess.getInverterTypeAccess().getMaxDCVoltageKeyword_11()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__12
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__InverterType__Group__12__Impl
+	rule__InverterType__Group__13
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__12__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterTypeAccess().getMaxDCVoltageAssignment_12()); }
+	(rule__InverterType__MaxDCVoltageAssignment_12)
+	{ after(grammarAccess.getInverterTypeAccess().getMaxDCVoltageAssignment_12()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__13
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__InverterType__Group__13__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__Group__13__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterTypeAccess().getRightCurlyBracketKeyword_13()); }
+	'}'
+	{ after(grammarAccess.getInverterTypeAccess().getRightCurlyBracketKeyword_13()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__HVACType__Group__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVACType__Group__0__Impl
+	rule__HVACType__Group__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACTypeAccess().getHvacTypeKeyword_0()); }
+	'hvacType'
+	{ after(grammarAccess.getHVACTypeAccess().getHvacTypeKeyword_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVACType__Group__1__Impl
+	rule__HVACType__Group__2
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACTypeAccess().getNameAssignment_1()); }
+	(rule__HVACType__NameAssignment_1)
+	{ after(grammarAccess.getHVACTypeAccess().getNameAssignment_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVACType__Group__2__Impl
+	rule__HVACType__Group__3
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__2__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACTypeAccess().getLeftCurlyBracketKeyword_2()); }
+	'{'
+	{ after(grammarAccess.getHVACTypeAccess().getLeftCurlyBracketKeyword_2()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__3
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVACType__Group__3__Impl
+	rule__HVACType__Group__4
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__3__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACTypeAccess().getManufacturerKeyword_3()); }
+	'manufacturer'
+	{ after(grammarAccess.getHVACTypeAccess().getManufacturerKeyword_3()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVACType__Group__4__Impl
+	rule__HVACType__Group__5
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__4__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACTypeAccess().getManufacturerAssignment_4()); }
+	(rule__HVACType__ManufacturerAssignment_4)
+	{ after(grammarAccess.getHVACTypeAccess().getManufacturerAssignment_4()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__5
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVACType__Group__5__Impl
+	rule__HVACType__Group__6
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__5__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACTypeAccess().getModelKeyword_5()); }
+	'model'
+	{ after(grammarAccess.getHVACTypeAccess().getModelKeyword_5()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__6
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVACType__Group__6__Impl
+	rule__HVACType__Group__7
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__6__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACTypeAccess().getModelAssignment_6()); }
+	(rule__HVACType__ModelAssignment_6)
+	{ after(grammarAccess.getHVACTypeAccess().getModelAssignment_6()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__7
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVACType__Group__7__Impl
+	rule__HVACType__Group__8
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__7__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACTypeAccess().getCoolingCapacityKWKeyword_7()); }
+	'coolingCapacityKW'
+	{ after(grammarAccess.getHVACTypeAccess().getCoolingCapacityKWKeyword_7()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__8
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVACType__Group__8__Impl
+	rule__HVACType__Group__9
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__8__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACTypeAccess().getCoolingCapacityKWAssignment_8()); }
+	(rule__HVACType__CoolingCapacityKWAssignment_8)
+	{ after(grammarAccess.getHVACTypeAccess().getCoolingCapacityKWAssignment_8()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__9
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVACType__Group__9__Impl
+	rule__HVACType__Group__10
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__9__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACTypeAccess().getCoolingTypeKeyword_9()); }
+	'coolingType'
+	{ after(grammarAccess.getHVACTypeAccess().getCoolingTypeKeyword_9()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__10
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVACType__Group__10__Impl
+	rule__HVACType__Group__11
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__10__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACTypeAccess().getCoolingTypeAssignment_10()); }
+	(rule__HVACType__CoolingTypeAssignment_10)
+	{ after(grammarAccess.getHVACTypeAccess().getCoolingTypeAssignment_10()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__11
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVACType__Group__11__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__Group__11__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACTypeAccess().getRightCurlyBracketKeyword_11()); }
+	'}'
+	{ after(grammarAccess.getHVACTypeAccess().getRightCurlyBracketKeyword_11()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__BatteryRack__Group__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group__0__Impl
+	rule__BatteryRack__Group__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getBatteryRackKeyword_0()); }
+	'batteryRack'
+	{ after(grammarAccess.getBatteryRackAccess().getBatteryRackKeyword_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group__1__Impl
+	rule__BatteryRack__Group__2
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getIdAssignment_1()); }
+	(rule__BatteryRack__IdAssignment_1)
+	{ after(grammarAccess.getBatteryRackAccess().getIdAssignment_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group__2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group__2__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group__2__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getAlternatives_2()); }
+	(rule__BatteryRack__Alternatives_2)
+	{ after(grammarAccess.getBatteryRackAccess().getAlternatives_2()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__BatteryRack__Group_2_0__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_0__0__Impl
+	rule__BatteryRack__Group_2_0__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_0__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getTypeKeyword_2_0_0()); }
+	'type'
+	{ after(grammarAccess.getBatteryRackAccess().getTypeKeyword_2_0_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_0__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_0__1__Impl
+	rule__BatteryRack__Group_2_0__2
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_0__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getTypeAssignment_2_0_1()); }
+	(rule__BatteryRack__TypeAssignment_2_0_1)
+	{ after(grammarAccess.getBatteryRackAccess().getTypeAssignment_2_0_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_0__2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_0__2__Impl
+	rule__BatteryRack__Group_2_0__3
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_0__2__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getBmsKeyword_2_0_2()); }
+	'bms'
+	{ after(grammarAccess.getBatteryRackAccess().getBmsKeyword_2_0_2()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_0__3
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_0__3__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_0__3__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getBmsAssignment_2_0_3()); }
+	(rule__BatteryRack__BmsAssignment_2_0_3)
+	{ after(grammarAccess.getBatteryRackAccess().getBmsAssignment_2_0_3()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__BatteryRack__Group_2_1__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_1__0__Impl
+	rule__BatteryRack__Group_2_1__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getLeftCurlyBracketKeyword_2_1_0()); }
+	'{'
+	{ after(grammarAccess.getBatteryRackAccess().getLeftCurlyBracketKeyword_2_1_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_1__1__Impl
+	rule__BatteryRack__Group_2_1__2
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getManufacturerKeyword_2_1_1()); }
+	'manufacturer'
+	{ after(grammarAccess.getBatteryRackAccess().getManufacturerKeyword_2_1_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_1__2__Impl
+	rule__BatteryRack__Group_2_1__3
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__2__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getManufacturerAssignment_2_1_2()); }
+	(rule__BatteryRack__ManufacturerAssignment_2_1_2)
+	{ after(grammarAccess.getBatteryRackAccess().getManufacturerAssignment_2_1_2()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__3
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_1__3__Impl
+	rule__BatteryRack__Group_2_1__4
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__3__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getModelKeyword_2_1_3()); }
+	'model'
+	{ after(grammarAccess.getBatteryRackAccess().getModelKeyword_2_1_3()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_1__4__Impl
+	rule__BatteryRack__Group_2_1__5
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__4__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getModelAssignment_2_1_4()); }
+	(rule__BatteryRack__ModelAssignment_2_1_4)
+	{ after(grammarAccess.getBatteryRackAccess().getModelAssignment_2_1_4()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__5
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_1__5__Impl
+	rule__BatteryRack__Group_2_1__6
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__5__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getCapacityKWhKeyword_2_1_5()); }
+	'capacityKWh'
+	{ after(grammarAccess.getBatteryRackAccess().getCapacityKWhKeyword_2_1_5()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__6
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_1__6__Impl
+	rule__BatteryRack__Group_2_1__7
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__6__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getCapacityKWhAssignment_2_1_6()); }
+	(rule__BatteryRack__CapacityKWhAssignment_2_1_6)
+	{ after(grammarAccess.getBatteryRackAccess().getCapacityKWhAssignment_2_1_6()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__7
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_1__7__Impl
+	rule__BatteryRack__Group_2_1__8
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__7__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getMinVoltageKeyword_2_1_7()); }
+	'minVoltage'
+	{ after(grammarAccess.getBatteryRackAccess().getMinVoltageKeyword_2_1_7()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__8
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_1__8__Impl
+	rule__BatteryRack__Group_2_1__9
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__8__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getMinVoltageAssignment_2_1_8()); }
+	(rule__BatteryRack__MinVoltageAssignment_2_1_8)
+	{ after(grammarAccess.getBatteryRackAccess().getMinVoltageAssignment_2_1_8()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__9
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_1__9__Impl
+	rule__BatteryRack__Group_2_1__10
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__9__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getChemistryKeyword_2_1_9()); }
+	'chemistry'
+	{ after(grammarAccess.getBatteryRackAccess().getChemistryKeyword_2_1_9()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__10
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_1__10__Impl
+	rule__BatteryRack__Group_2_1__11
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__10__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getChemistryAssignment_2_1_10()); }
+	(rule__BatteryRack__ChemistryAssignment_2_1_10)
+	{ after(grammarAccess.getBatteryRackAccess().getChemistryAssignment_2_1_10()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__11
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_1__11__Impl
+	rule__BatteryRack__Group_2_1__12
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__11__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getMaxVoltageKeyword_2_1_11()); }
+	'maxVoltage'
+	{ after(grammarAccess.getBatteryRackAccess().getMaxVoltageKeyword_2_1_11()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__12
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_1__12__Impl
+	rule__BatteryRack__Group_2_1__13
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__12__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getMaxVoltageAssignment_2_1_12()); }
+	(rule__BatteryRack__MaxVoltageAssignment_2_1_12)
+	{ after(grammarAccess.getBatteryRackAccess().getMaxVoltageAssignment_2_1_12()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__13
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_1__13__Impl
+	rule__BatteryRack__Group_2_1__14
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__13__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getBmsKeyword_2_1_13()); }
+	'bms'
+	{ after(grammarAccess.getBatteryRackAccess().getBmsKeyword_2_1_13()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__14
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_1__14__Impl
+	rule__BatteryRack__Group_2_1__15
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__14__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getBmsAssignment_2_1_14()); }
+	(rule__BatteryRack__BmsAssignment_2_1_14)
+	{ after(grammarAccess.getBatteryRackAccess().getBmsAssignment_2_1_14()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__15
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BatteryRack__Group_2_1__15__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__Group_2_1__15__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBatteryRackAccess().getRightCurlyBracketKeyword_2_1_15()); }
+	'}'
+	{ after(grammarAccess.getBatteryRackAccess().getRightCurlyBracketKeyword_2_1_15()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__BMS__Group__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMS__Group__0__Impl
+	rule__BMS__Group__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSAccess().getBmsKeyword_0()); }
+	'bms'
+	{ after(grammarAccess.getBMSAccess().getBmsKeyword_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMS__Group__1__Impl
+	rule__BMS__Group__2
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSAccess().getIdAssignment_1()); }
+	(rule__BMS__IdAssignment_1)
+	{ after(grammarAccess.getBMSAccess().getIdAssignment_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group__2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMS__Group__2__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group__2__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSAccess().getAlternatives_2()); }
+	(rule__BMS__Alternatives_2)
+	{ after(grammarAccess.getBMSAccess().getAlternatives_2()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__BMS__Group_2_0__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMS__Group_2_0__0__Impl
+	rule__BMS__Group_2_0__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_0__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSAccess().getTypeKeyword_2_0_0()); }
+	'type'
+	{ after(grammarAccess.getBMSAccess().getTypeKeyword_2_0_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_0__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMS__Group_2_0__1__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_0__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSAccess().getTypeAssignment_2_0_1()); }
+	(rule__BMS__TypeAssignment_2_0_1)
+	{ after(grammarAccess.getBMSAccess().getTypeAssignment_2_0_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__BMS__Group_2_1__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMS__Group_2_1__0__Impl
+	rule__BMS__Group_2_1__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_1__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSAccess().getLeftCurlyBracketKeyword_2_1_0()); }
+	'{'
+	{ after(grammarAccess.getBMSAccess().getLeftCurlyBracketKeyword_2_1_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_1__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMS__Group_2_1__1__Impl
+	rule__BMS__Group_2_1__2
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_1__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSAccess().getManufacturerKeyword_2_1_1()); }
+	'manufacturer'
+	{ after(grammarAccess.getBMSAccess().getManufacturerKeyword_2_1_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_1__2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMS__Group_2_1__2__Impl
+	rule__BMS__Group_2_1__3
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_1__2__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSAccess().getManufacturerAssignment_2_1_2()); }
+	(rule__BMS__ManufacturerAssignment_2_1_2)
+	{ after(grammarAccess.getBMSAccess().getManufacturerAssignment_2_1_2()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_1__3
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMS__Group_2_1__3__Impl
+	rule__BMS__Group_2_1__4
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_1__3__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSAccess().getModelKeyword_2_1_3()); }
+	'model'
+	{ after(grammarAccess.getBMSAccess().getModelKeyword_2_1_3()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_1__4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMS__Group_2_1__4__Impl
+	rule__BMS__Group_2_1__5
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_1__4__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSAccess().getModelAssignment_2_1_4()); }
+	(rule__BMS__ModelAssignment_2_1_4)
+	{ after(grammarAccess.getBMSAccess().getModelAssignment_2_1_4()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_1__5
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMS__Group_2_1__5__Impl
+	rule__BMS__Group_2_1__6
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_1__5__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSAccess().getProtocolKeyword_2_1_5()); }
+	'protocol'
+	{ after(grammarAccess.getBMSAccess().getProtocolKeyword_2_1_5()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_1__6
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMS__Group_2_1__6__Impl
+	rule__BMS__Group_2_1__7
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_1__6__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSAccess().getProtocolAssignment_2_1_6()); }
+	(rule__BMS__ProtocolAssignment_2_1_6)
+	{ after(grammarAccess.getBMSAccess().getProtocolAssignment_2_1_6()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_1__7
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__BMS__Group_2_1__7__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__Group_2_1__7__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getBMSAccess().getRightCurlyBracketKeyword_2_1_7()); }
+	'}'
+	{ after(grammarAccess.getBMSAccess().getRightCurlyBracketKeyword_2_1_7()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__Inverter__Group__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__Inverter__Group__0__Impl
+	rule__Inverter__Group__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterAccess().getInverterKeyword_0()); }
+	'inverter'
+	{ after(grammarAccess.getInverterAccess().getInverterKeyword_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__Inverter__Group__1__Impl
+	rule__Inverter__Group__2
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterAccess().getIdAssignment_1()); }
+	(rule__Inverter__IdAssignment_1)
+	{ after(grammarAccess.getInverterAccess().getIdAssignment_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group__2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__Inverter__Group__2__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group__2__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterAccess().getAlternatives_2()); }
+	(rule__Inverter__Alternatives_2)
+	{ after(grammarAccess.getInverterAccess().getAlternatives_2()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__Inverter__Group_2_0__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__Inverter__Group_2_0__0__Impl
+	rule__Inverter__Group_2_0__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_0__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterAccess().getTypeKeyword_2_0_0()); }
+	'type'
+	{ after(grammarAccess.getInverterAccess().getTypeKeyword_2_0_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_0__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__Inverter__Group_2_0__1__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_0__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterAccess().getTypeAssignment_2_0_1()); }
+	(rule__Inverter__TypeAssignment_2_0_1)
+	{ after(grammarAccess.getInverterAccess().getTypeAssignment_2_0_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__Inverter__Group_2_1__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__Inverter__Group_2_1__0__Impl
+	rule__Inverter__Group_2_1__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterAccess().getLeftCurlyBracketKeyword_2_1_0()); }
+	'{'
+	{ after(grammarAccess.getInverterAccess().getLeftCurlyBracketKeyword_2_1_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__Inverter__Group_2_1__1__Impl
+	rule__Inverter__Group_2_1__2
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterAccess().getManufacturerKeyword_2_1_1()); }
+	'manufacturer'
+	{ after(grammarAccess.getInverterAccess().getManufacturerKeyword_2_1_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__Inverter__Group_2_1__2__Impl
+	rule__Inverter__Group_2_1__3
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__2__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterAccess().getManufacturerAssignment_2_1_2()); }
+	(rule__Inverter__ManufacturerAssignment_2_1_2)
+	{ after(grammarAccess.getInverterAccess().getManufacturerAssignment_2_1_2()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__3
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__Inverter__Group_2_1__3__Impl
+	rule__Inverter__Group_2_1__4
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__3__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterAccess().getModelKeyword_2_1_3()); }
+	'model'
+	{ after(grammarAccess.getInverterAccess().getModelKeyword_2_1_3()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__Inverter__Group_2_1__4__Impl
+	rule__Inverter__Group_2_1__5
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__4__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterAccess().getModelAssignment_2_1_4()); }
+	(rule__Inverter__ModelAssignment_2_1_4)
+	{ after(grammarAccess.getInverterAccess().getModelAssignment_2_1_4()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__5
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__Inverter__Group_2_1__5__Impl
+	rule__Inverter__Group_2_1__6
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__5__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterAccess().getRatedPowerKWKeyword_2_1_5()); }
+	'ratedPowerKW'
+	{ after(grammarAccess.getInverterAccess().getRatedPowerKWKeyword_2_1_5()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__6
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__Inverter__Group_2_1__6__Impl
+	rule__Inverter__Group_2_1__7
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__6__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterAccess().getRatedPowerKWAssignment_2_1_6()); }
+	(rule__Inverter__RatedPowerKWAssignment_2_1_6)
+	{ after(grammarAccess.getInverterAccess().getRatedPowerKWAssignment_2_1_6()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__7
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__Inverter__Group_2_1__7__Impl
+	rule__Inverter__Group_2_1__8
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__7__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterAccess().getMinDCVoltageKeyword_2_1_7()); }
+	'minDCVoltage'
+	{ after(grammarAccess.getInverterAccess().getMinDCVoltageKeyword_2_1_7()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__8
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__Inverter__Group_2_1__8__Impl
+	rule__Inverter__Group_2_1__9
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__8__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterAccess().getMinDCVoltageAssignment_2_1_8()); }
+	(rule__Inverter__MinDCVoltageAssignment_2_1_8)
+	{ after(grammarAccess.getInverterAccess().getMinDCVoltageAssignment_2_1_8()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__9
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__Inverter__Group_2_1__9__Impl
+	rule__Inverter__Group_2_1__10
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__9__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterAccess().getMaxDCVoltageKeyword_2_1_9()); }
+	'maxDCVoltage'
+	{ after(grammarAccess.getInverterAccess().getMaxDCVoltageKeyword_2_1_9()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__10
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__Inverter__Group_2_1__10__Impl
+	rule__Inverter__Group_2_1__11
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__10__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterAccess().getMaxDCVoltageAssignment_2_1_10()); }
+	(rule__Inverter__MaxDCVoltageAssignment_2_1_10)
+	{ after(grammarAccess.getInverterAccess().getMaxDCVoltageAssignment_2_1_10()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__11
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__Inverter__Group_2_1__11__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__Group_2_1__11__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getInverterAccess().getRightCurlyBracketKeyword_2_1_11()); }
+	'}'
+	{ after(grammarAccess.getInverterAccess().getRightCurlyBracketKeyword_2_1_11()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__HVAC__Group__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVAC__Group__0__Impl
+	rule__HVAC__Group__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACAccess().getHvacKeyword_0()); }
+	'hvac'
+	{ after(grammarAccess.getHVACAccess().getHvacKeyword_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVAC__Group__1__Impl
+	rule__HVAC__Group__2
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACAccess().getIdAssignment_1()); }
+	(rule__HVAC__IdAssignment_1)
+	{ after(grammarAccess.getHVACAccess().getIdAssignment_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group__2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVAC__Group__2__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group__2__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACAccess().getAlternatives_2()); }
+	(rule__HVAC__Alternatives_2)
+	{ after(grammarAccess.getHVACAccess().getAlternatives_2()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__HVAC__Group_2_0__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVAC__Group_2_0__0__Impl
+	rule__HVAC__Group_2_0__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_0__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACAccess().getTypeKeyword_2_0_0()); }
+	'type'
+	{ after(grammarAccess.getHVACAccess().getTypeKeyword_2_0_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_0__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVAC__Group_2_0__1__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_0__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACAccess().getTypeAssignment_2_0_1()); }
+	(rule__HVAC__TypeAssignment_2_0_1)
+	{ after(grammarAccess.getHVACAccess().getTypeAssignment_2_0_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__HVAC__Group_2_1__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVAC__Group_2_1__0__Impl
+	rule__HVAC__Group_2_1__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACAccess().getLeftCurlyBracketKeyword_2_1_0()); }
+	'{'
+	{ after(grammarAccess.getHVACAccess().getLeftCurlyBracketKeyword_2_1_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVAC__Group_2_1__1__Impl
+	rule__HVAC__Group_2_1__2
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACAccess().getManufacturerKeyword_2_1_1()); }
+	'manufacturer'
+	{ after(grammarAccess.getHVACAccess().getManufacturerKeyword_2_1_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVAC__Group_2_1__2__Impl
+	rule__HVAC__Group_2_1__3
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__2__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACAccess().getManufacturerAssignment_2_1_2()); }
+	(rule__HVAC__ManufacturerAssignment_2_1_2)
+	{ after(grammarAccess.getHVACAccess().getManufacturerAssignment_2_1_2()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__3
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVAC__Group_2_1__3__Impl
+	rule__HVAC__Group_2_1__4
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__3__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACAccess().getModelKeyword_2_1_3()); }
+	'model'
+	{ after(grammarAccess.getHVACAccess().getModelKeyword_2_1_3()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVAC__Group_2_1__4__Impl
+	rule__HVAC__Group_2_1__5
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__4__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACAccess().getModelAssignment_2_1_4()); }
+	(rule__HVAC__ModelAssignment_2_1_4)
+	{ after(grammarAccess.getHVACAccess().getModelAssignment_2_1_4()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__5
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVAC__Group_2_1__5__Impl
+	rule__HVAC__Group_2_1__6
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__5__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACAccess().getCoolingCapacityKWKeyword_2_1_5()); }
+	'coolingCapacityKW'
+	{ after(grammarAccess.getHVACAccess().getCoolingCapacityKWKeyword_2_1_5()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__6
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVAC__Group_2_1__6__Impl
+	rule__HVAC__Group_2_1__7
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__6__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACAccess().getCoolingCapacityKWAssignment_2_1_6()); }
+	(rule__HVAC__CoolingCapacityKWAssignment_2_1_6)
+	{ after(grammarAccess.getHVACAccess().getCoolingCapacityKWAssignment_2_1_6()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__7
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVAC__Group_2_1__7__Impl
+	rule__HVAC__Group_2_1__8
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__7__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACAccess().getCoolingTypeKeyword_2_1_7()); }
+	'coolingType'
+	{ after(grammarAccess.getHVACAccess().getCoolingTypeKeyword_2_1_7()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__8
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVAC__Group_2_1__8__Impl
+	rule__HVAC__Group_2_1__9
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__8__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACAccess().getCoolingTypeAssignment_2_1_8()); }
+	(rule__HVAC__CoolingTypeAssignment_2_1_8)
+	{ after(grammarAccess.getHVACAccess().getCoolingTypeAssignment_2_1_8()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__9
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__HVAC__Group_2_1__9__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__Group_2_1__9__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getHVACAccess().getRightCurlyBracketKeyword_2_1_9()); }
+	'}'
+	{ after(grammarAccess.getHVACAccess().getRightCurlyBracketKeyword_2_1_9()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
 rule__Connection__Group__0
 	@init {
 		int stackSize = keepStackSize();
@@ -925,1464 +4640,6 @@ finally {
 }
 
 
-rule__BatteryRack__Group__0
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__0__Impl
-	rule__BatteryRack__Group__1
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__0__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getBatteryRackKeyword_0()); }
-	'batteryRack'
-	{ after(grammarAccess.getBatteryRackAccess().getBatteryRackKeyword_0()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__1
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__1__Impl
-	rule__BatteryRack__Group__2
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__1__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getIdAssignment_1()); }
-	(rule__BatteryRack__IdAssignment_1)
-	{ after(grammarAccess.getBatteryRackAccess().getIdAssignment_1()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__2
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__2__Impl
-	rule__BatteryRack__Group__3
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__2__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getLeftCurlyBracketKeyword_2()); }
-	'{'
-	{ after(grammarAccess.getBatteryRackAccess().getLeftCurlyBracketKeyword_2()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__3
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__3__Impl
-	rule__BatteryRack__Group__4
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__3__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getManufacturerKeyword_3()); }
-	'manufacturer'
-	{ after(grammarAccess.getBatteryRackAccess().getManufacturerKeyword_3()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__4
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__4__Impl
-	rule__BatteryRack__Group__5
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__4__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getManufacturerAssignment_4()); }
-	(rule__BatteryRack__ManufacturerAssignment_4)
-	{ after(grammarAccess.getBatteryRackAccess().getManufacturerAssignment_4()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__5
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__5__Impl
-	rule__BatteryRack__Group__6
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__5__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getModelKeyword_5()); }
-	'model'
-	{ after(grammarAccess.getBatteryRackAccess().getModelKeyword_5()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__6
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__6__Impl
-	rule__BatteryRack__Group__7
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__6__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getModelAssignment_6()); }
-	(rule__BatteryRack__ModelAssignment_6)
-	{ after(grammarAccess.getBatteryRackAccess().getModelAssignment_6()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__7
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__7__Impl
-	rule__BatteryRack__Group__8
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__7__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getCapacityKWhKeyword_7()); }
-	'capacityKWh'
-	{ after(grammarAccess.getBatteryRackAccess().getCapacityKWhKeyword_7()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__8
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__8__Impl
-	rule__BatteryRack__Group__9
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__8__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getCapacityKWhAssignment_8()); }
-	(rule__BatteryRack__CapacityKWhAssignment_8)
-	{ after(grammarAccess.getBatteryRackAccess().getCapacityKWhAssignment_8()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__9
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__9__Impl
-	rule__BatteryRack__Group__10
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__9__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getMinVoltageKeyword_9()); }
-	'minVoltage'
-	{ after(grammarAccess.getBatteryRackAccess().getMinVoltageKeyword_9()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__10
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__10__Impl
-	rule__BatteryRack__Group__11
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__10__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getMinVoltageAssignment_10()); }
-	(rule__BatteryRack__MinVoltageAssignment_10)
-	{ after(grammarAccess.getBatteryRackAccess().getMinVoltageAssignment_10()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__11
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__11__Impl
-	rule__BatteryRack__Group__12
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__11__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getChemistryKeyword_11()); }
-	'chemistry'
-	{ after(grammarAccess.getBatteryRackAccess().getChemistryKeyword_11()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__12
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__12__Impl
-	rule__BatteryRack__Group__13
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__12__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getChemistryAssignment_12()); }
-	(rule__BatteryRack__ChemistryAssignment_12)
-	{ after(grammarAccess.getBatteryRackAccess().getChemistryAssignment_12()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__13
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__13__Impl
-	rule__BatteryRack__Group__14
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__13__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getMaxVoltageKeyword_13()); }
-	'maxVoltage'
-	{ after(grammarAccess.getBatteryRackAccess().getMaxVoltageKeyword_13()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__14
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__14__Impl
-	rule__BatteryRack__Group__15
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__14__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getMaxVoltageAssignment_14()); }
-	(rule__BatteryRack__MaxVoltageAssignment_14)
-	{ after(grammarAccess.getBatteryRackAccess().getMaxVoltageAssignment_14()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__15
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__15__Impl
-	rule__BatteryRack__Group__16
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__15__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getBmsKeyword_15()); }
-	'bms'
-	{ after(grammarAccess.getBatteryRackAccess().getBmsKeyword_15()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__16
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__16__Impl
-	rule__BatteryRack__Group__17
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__16__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getBmsAssignment_16()); }
-	(rule__BatteryRack__BmsAssignment_16)
-	{ after(grammarAccess.getBatteryRackAccess().getBmsAssignment_16()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__17
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BatteryRack__Group__17__Impl
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__Group__17__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBatteryRackAccess().getRightCurlyBracketKeyword_17()); }
-	'}'
-	{ after(grammarAccess.getBatteryRackAccess().getRightCurlyBracketKeyword_17()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-
-rule__BMS__Group__0
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BMS__Group__0__Impl
-	rule__BMS__Group__1
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__0__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBMSAccess().getBmsKeyword_0()); }
-	'bms'
-	{ after(grammarAccess.getBMSAccess().getBmsKeyword_0()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__1
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BMS__Group__1__Impl
-	rule__BMS__Group__2
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__1__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBMSAccess().getIdAssignment_1()); }
-	(rule__BMS__IdAssignment_1)
-	{ after(grammarAccess.getBMSAccess().getIdAssignment_1()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__2
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BMS__Group__2__Impl
-	rule__BMS__Group__3
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__2__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBMSAccess().getLeftCurlyBracketKeyword_2()); }
-	'{'
-	{ after(grammarAccess.getBMSAccess().getLeftCurlyBracketKeyword_2()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__3
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BMS__Group__3__Impl
-	rule__BMS__Group__4
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__3__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBMSAccess().getManufacturerKeyword_3()); }
-	'manufacturer'
-	{ after(grammarAccess.getBMSAccess().getManufacturerKeyword_3()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__4
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BMS__Group__4__Impl
-	rule__BMS__Group__5
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__4__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBMSAccess().getManufacturerAssignment_4()); }
-	(rule__BMS__ManufacturerAssignment_4)
-	{ after(grammarAccess.getBMSAccess().getManufacturerAssignment_4()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__5
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BMS__Group__5__Impl
-	rule__BMS__Group__6
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__5__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBMSAccess().getModelKeyword_5()); }
-	'model'
-	{ after(grammarAccess.getBMSAccess().getModelKeyword_5()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__6
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BMS__Group__6__Impl
-	rule__BMS__Group__7
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__6__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBMSAccess().getModelAssignment_6()); }
-	(rule__BMS__ModelAssignment_6)
-	{ after(grammarAccess.getBMSAccess().getModelAssignment_6()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__7
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BMS__Group__7__Impl
-	rule__BMS__Group__8
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__7__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBMSAccess().getProtocolKeyword_7()); }
-	'protocol'
-	{ after(grammarAccess.getBMSAccess().getProtocolKeyword_7()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__8
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BMS__Group__8__Impl
-	rule__BMS__Group__9
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__8__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBMSAccess().getProtocolAssignment_8()); }
-	(rule__BMS__ProtocolAssignment_8)
-	{ after(grammarAccess.getBMSAccess().getProtocolAssignment_8()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__9
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__BMS__Group__9__Impl
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__Group__9__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getBMSAccess().getRightCurlyBracketKeyword_9()); }
-	'}'
-	{ after(grammarAccess.getBMSAccess().getRightCurlyBracketKeyword_9()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-
-rule__Inverter__Group__0
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__Inverter__Group__0__Impl
-	rule__Inverter__Group__1
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__0__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getInverterAccess().getInverterKeyword_0()); }
-	'inverter'
-	{ after(grammarAccess.getInverterAccess().getInverterKeyword_0()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__1
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__Inverter__Group__1__Impl
-	rule__Inverter__Group__2
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__1__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getInverterAccess().getIdAssignment_1()); }
-	(rule__Inverter__IdAssignment_1)
-	{ after(grammarAccess.getInverterAccess().getIdAssignment_1()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__2
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__Inverter__Group__2__Impl
-	rule__Inverter__Group__3
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__2__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getInverterAccess().getLeftCurlyBracketKeyword_2()); }
-	'{'
-	{ after(grammarAccess.getInverterAccess().getLeftCurlyBracketKeyword_2()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__3
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__Inverter__Group__3__Impl
-	rule__Inverter__Group__4
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__3__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getInverterAccess().getManufacturerKeyword_3()); }
-	'manufacturer'
-	{ after(grammarAccess.getInverterAccess().getManufacturerKeyword_3()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__4
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__Inverter__Group__4__Impl
-	rule__Inverter__Group__5
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__4__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getInverterAccess().getManufacturerAssignment_4()); }
-	(rule__Inverter__ManufacturerAssignment_4)
-	{ after(grammarAccess.getInverterAccess().getManufacturerAssignment_4()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__5
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__Inverter__Group__5__Impl
-	rule__Inverter__Group__6
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__5__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getInverterAccess().getModelKeyword_5()); }
-	'model'
-	{ after(grammarAccess.getInverterAccess().getModelKeyword_5()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__6
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__Inverter__Group__6__Impl
-	rule__Inverter__Group__7
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__6__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getInverterAccess().getModelAssignment_6()); }
-	(rule__Inverter__ModelAssignment_6)
-	{ after(grammarAccess.getInverterAccess().getModelAssignment_6()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__7
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__Inverter__Group__7__Impl
-	rule__Inverter__Group__8
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__7__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getInverterAccess().getRatedPowerKWKeyword_7()); }
-	'ratedPowerKW'
-	{ after(grammarAccess.getInverterAccess().getRatedPowerKWKeyword_7()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__8
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__Inverter__Group__8__Impl
-	rule__Inverter__Group__9
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__8__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getInverterAccess().getRatedPowerKWAssignment_8()); }
-	(rule__Inverter__RatedPowerKWAssignment_8)
-	{ after(grammarAccess.getInverterAccess().getRatedPowerKWAssignment_8()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__9
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__Inverter__Group__9__Impl
-	rule__Inverter__Group__10
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__9__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getInverterAccess().getMinDCVoltageKeyword_9()); }
-	'minDCVoltage'
-	{ after(grammarAccess.getInverterAccess().getMinDCVoltageKeyword_9()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__10
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__Inverter__Group__10__Impl
-	rule__Inverter__Group__11
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__10__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getInverterAccess().getMinDCVoltageAssignment_10()); }
-	(rule__Inverter__MinDCVoltageAssignment_10)
-	{ after(grammarAccess.getInverterAccess().getMinDCVoltageAssignment_10()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__11
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__Inverter__Group__11__Impl
-	rule__Inverter__Group__12
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__11__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getInverterAccess().getMaxDCVoltageKeyword_11()); }
-	'maxDCVoltage'
-	{ after(grammarAccess.getInverterAccess().getMaxDCVoltageKeyword_11()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__12
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__Inverter__Group__12__Impl
-	rule__Inverter__Group__13
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__12__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getInverterAccess().getMaxDCVoltageAssignment_12()); }
-	(rule__Inverter__MaxDCVoltageAssignment_12)
-	{ after(grammarAccess.getInverterAccess().getMaxDCVoltageAssignment_12()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__13
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__Inverter__Group__13__Impl
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__Group__13__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getInverterAccess().getRightCurlyBracketKeyword_13()); }
-	'}'
-	{ after(grammarAccess.getInverterAccess().getRightCurlyBracketKeyword_13()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-
-rule__HVAC__Group__0
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__HVAC__Group__0__Impl
-	rule__HVAC__Group__1
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__0__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getHVACAccess().getHvacKeyword_0()); }
-	'hvac'
-	{ after(grammarAccess.getHVACAccess().getHvacKeyword_0()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__1
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__HVAC__Group__1__Impl
-	rule__HVAC__Group__2
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__1__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getHVACAccess().getIdAssignment_1()); }
-	(rule__HVAC__IdAssignment_1)
-	{ after(grammarAccess.getHVACAccess().getIdAssignment_1()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__2
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__HVAC__Group__2__Impl
-	rule__HVAC__Group__3
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__2__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getHVACAccess().getLeftCurlyBracketKeyword_2()); }
-	'{'
-	{ after(grammarAccess.getHVACAccess().getLeftCurlyBracketKeyword_2()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__3
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__HVAC__Group__3__Impl
-	rule__HVAC__Group__4
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__3__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getHVACAccess().getManufacturerKeyword_3()); }
-	'manufacturer'
-	{ after(grammarAccess.getHVACAccess().getManufacturerKeyword_3()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__4
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__HVAC__Group__4__Impl
-	rule__HVAC__Group__5
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__4__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getHVACAccess().getManufacturerAssignment_4()); }
-	(rule__HVAC__ManufacturerAssignment_4)
-	{ after(grammarAccess.getHVACAccess().getManufacturerAssignment_4()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__5
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__HVAC__Group__5__Impl
-	rule__HVAC__Group__6
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__5__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getHVACAccess().getModelKeyword_5()); }
-	'model'
-	{ after(grammarAccess.getHVACAccess().getModelKeyword_5()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__6
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__HVAC__Group__6__Impl
-	rule__HVAC__Group__7
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__6__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getHVACAccess().getModelAssignment_6()); }
-	(rule__HVAC__ModelAssignment_6)
-	{ after(grammarAccess.getHVACAccess().getModelAssignment_6()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__7
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__HVAC__Group__7__Impl
-	rule__HVAC__Group__8
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__7__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getHVACAccess().getCoolingCapacityKWKeyword_7()); }
-	'coolingCapacityKW'
-	{ after(grammarAccess.getHVACAccess().getCoolingCapacityKWKeyword_7()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__8
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__HVAC__Group__8__Impl
-	rule__HVAC__Group__9
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__8__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getHVACAccess().getCoolingCapacityKWAssignment_8()); }
-	(rule__HVAC__CoolingCapacityKWAssignment_8)
-	{ after(grammarAccess.getHVACAccess().getCoolingCapacityKWAssignment_8()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__9
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__HVAC__Group__9__Impl
-	rule__HVAC__Group__10
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__9__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getHVACAccess().getCoolingTypeKeyword_9()); }
-	'coolingType'
-	{ after(grammarAccess.getHVACAccess().getCoolingTypeKeyword_9()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__10
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__HVAC__Group__10__Impl
-	rule__HVAC__Group__11
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__10__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getHVACAccess().getCoolingTypeAssignment_10()); }
-	(rule__HVAC__CoolingTypeAssignment_10)
-	{ after(grammarAccess.getHVACAccess().getCoolingTypeAssignment_10()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__11
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__HVAC__Group__11__Impl
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__Group__11__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getHVACAccess().getRightCurlyBracketKeyword_11()); }
-	'}'
-	{ after(grammarAccess.getHVACAccess().getRightCurlyBracketKeyword_11()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-
 rule__EDouble__Group__0
 	@init {
 		int stackSize = keepStackSize();
@@ -2644,6 +4901,810 @@ finally {
 	restoreStackSize(stackSize);
 }
 
+rule__EquipmentLibrary__NameAssignment_2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getEquipmentLibraryAccess().getNameIDTerminalRuleCall_2_0()); }
+		RULE_ID
+		{ after(grammarAccess.getEquipmentLibraryAccess().getNameIDTerminalRuleCall_2_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__EquipmentLibrary__TypesAssignment_4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getEquipmentLibraryAccess().getTypesEquipmentTypeParserRuleCall_4_0()); }
+		ruleEquipmentType
+		{ after(grammarAccess.getEquipmentLibraryAccess().getTypesEquipmentTypeParserRuleCall_4_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__NameAssignment_1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackTypeAccess().getNameIDTerminalRuleCall_1_0()); }
+		RULE_ID
+		{ after(grammarAccess.getBatteryRackTypeAccess().getNameIDTerminalRuleCall_1_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__ManufacturerAssignment_4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackTypeAccess().getManufacturerEStringParserRuleCall_4_0()); }
+		ruleEString
+		{ after(grammarAccess.getBatteryRackTypeAccess().getManufacturerEStringParserRuleCall_4_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__ModelAssignment_6
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackTypeAccess().getModelEStringParserRuleCall_6_0()); }
+		ruleEString
+		{ after(grammarAccess.getBatteryRackTypeAccess().getModelEStringParserRuleCall_6_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__CapacityKWhAssignment_8
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackTypeAccess().getCapacityKWhEDoubleParserRuleCall_8_0()); }
+		ruleEDouble
+		{ after(grammarAccess.getBatteryRackTypeAccess().getCapacityKWhEDoubleParserRuleCall_8_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__MinVoltageAssignment_10
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackTypeAccess().getMinVoltageEDoubleParserRuleCall_10_0()); }
+		ruleEDouble
+		{ after(grammarAccess.getBatteryRackTypeAccess().getMinVoltageEDoubleParserRuleCall_10_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__ChemistryAssignment_12
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackTypeAccess().getChemistryBatteryChemistryEnumRuleCall_12_0()); }
+		ruleBatteryChemistry
+		{ after(grammarAccess.getBatteryRackTypeAccess().getChemistryBatteryChemistryEnumRuleCall_12_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRackType__MaxVoltageAssignment_14
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackTypeAccess().getMaxVoltageEDoubleParserRuleCall_14_0()); }
+		ruleEDouble
+		{ after(grammarAccess.getBatteryRackTypeAccess().getMaxVoltageEDoubleParserRuleCall_14_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__NameAssignment_1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBMSTypeAccess().getNameIDTerminalRuleCall_1_0()); }
+		RULE_ID
+		{ after(grammarAccess.getBMSTypeAccess().getNameIDTerminalRuleCall_1_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__ManufacturerAssignment_4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBMSTypeAccess().getManufacturerEStringParserRuleCall_4_0()); }
+		ruleEString
+		{ after(grammarAccess.getBMSTypeAccess().getManufacturerEStringParserRuleCall_4_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__ModelAssignment_6
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBMSTypeAccess().getModelEStringParserRuleCall_6_0()); }
+		ruleEString
+		{ after(grammarAccess.getBMSTypeAccess().getModelEStringParserRuleCall_6_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMSType__ProtocolAssignment_8
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBMSTypeAccess().getProtocolEStringParserRuleCall_8_0()); }
+		ruleEString
+		{ after(grammarAccess.getBMSTypeAccess().getProtocolEStringParserRuleCall_8_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__NameAssignment_1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getInverterTypeAccess().getNameIDTerminalRuleCall_1_0()); }
+		RULE_ID
+		{ after(grammarAccess.getInverterTypeAccess().getNameIDTerminalRuleCall_1_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__ManufacturerAssignment_4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getInverterTypeAccess().getManufacturerEStringParserRuleCall_4_0()); }
+		ruleEString
+		{ after(grammarAccess.getInverterTypeAccess().getManufacturerEStringParserRuleCall_4_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__ModelAssignment_6
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getInverterTypeAccess().getModelEStringParserRuleCall_6_0()); }
+		ruleEString
+		{ after(grammarAccess.getInverterTypeAccess().getModelEStringParserRuleCall_6_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__RatedPowerKWAssignment_8
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getInverterTypeAccess().getRatedPowerKWEDoubleParserRuleCall_8_0()); }
+		ruleEDouble
+		{ after(grammarAccess.getInverterTypeAccess().getRatedPowerKWEDoubleParserRuleCall_8_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__MinDCVoltageAssignment_10
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getInverterTypeAccess().getMinDCVoltageEDoubleParserRuleCall_10_0()); }
+		ruleEDouble
+		{ after(grammarAccess.getInverterTypeAccess().getMinDCVoltageEDoubleParserRuleCall_10_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__InverterType__MaxDCVoltageAssignment_12
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getInverterTypeAccess().getMaxDCVoltageEDoubleParserRuleCall_12_0()); }
+		ruleEDouble
+		{ after(grammarAccess.getInverterTypeAccess().getMaxDCVoltageEDoubleParserRuleCall_12_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__NameAssignment_1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getHVACTypeAccess().getNameIDTerminalRuleCall_1_0()); }
+		RULE_ID
+		{ after(grammarAccess.getHVACTypeAccess().getNameIDTerminalRuleCall_1_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__ManufacturerAssignment_4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getHVACTypeAccess().getManufacturerEStringParserRuleCall_4_0()); }
+		ruleEString
+		{ after(grammarAccess.getHVACTypeAccess().getManufacturerEStringParserRuleCall_4_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__ModelAssignment_6
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getHVACTypeAccess().getModelEStringParserRuleCall_6_0()); }
+		ruleEString
+		{ after(grammarAccess.getHVACTypeAccess().getModelEStringParserRuleCall_6_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__CoolingCapacityKWAssignment_8
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getHVACTypeAccess().getCoolingCapacityKWEDoubleParserRuleCall_8_0()); }
+		ruleEDouble
+		{ after(grammarAccess.getHVACTypeAccess().getCoolingCapacityKWEDoubleParserRuleCall_8_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVACType__CoolingTypeAssignment_10
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getHVACTypeAccess().getCoolingTypeCoolingTypeEnumRuleCall_10_0()); }
+		ruleCoolingType
+		{ after(grammarAccess.getHVACTypeAccess().getCoolingTypeCoolingTypeEnumRuleCall_10_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__IdAssignment_1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackAccess().getIdIDTerminalRuleCall_1_0()); }
+		RULE_ID
+		{ after(grammarAccess.getBatteryRackAccess().getIdIDTerminalRuleCall_1_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__TypeAssignment_2_0_1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackAccess().getTypeBatteryRackTypeCrossReference_2_0_1_0()); }
+		(
+			{ before(grammarAccess.getBatteryRackAccess().getTypeBatteryRackTypeEStringParserRuleCall_2_0_1_0_1()); }
+			ruleEString
+			{ after(grammarAccess.getBatteryRackAccess().getTypeBatteryRackTypeEStringParserRuleCall_2_0_1_0_1()); }
+		)
+		{ after(grammarAccess.getBatteryRackAccess().getTypeBatteryRackTypeCrossReference_2_0_1_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__BmsAssignment_2_0_3
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackAccess().getBmsBMSCrossReference_2_0_3_0()); }
+		(
+			{ before(grammarAccess.getBatteryRackAccess().getBmsBMSEStringParserRuleCall_2_0_3_0_1()); }
+			ruleEString
+			{ after(grammarAccess.getBatteryRackAccess().getBmsBMSEStringParserRuleCall_2_0_3_0_1()); }
+		)
+		{ after(grammarAccess.getBatteryRackAccess().getBmsBMSCrossReference_2_0_3_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__ManufacturerAssignment_2_1_2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackAccess().getManufacturerEStringParserRuleCall_2_1_2_0()); }
+		ruleEString
+		{ after(grammarAccess.getBatteryRackAccess().getManufacturerEStringParserRuleCall_2_1_2_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__ModelAssignment_2_1_4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackAccess().getModelEStringParserRuleCall_2_1_4_0()); }
+		ruleEString
+		{ after(grammarAccess.getBatteryRackAccess().getModelEStringParserRuleCall_2_1_4_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__CapacityKWhAssignment_2_1_6
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackAccess().getCapacityKWhEDoubleParserRuleCall_2_1_6_0()); }
+		ruleEDouble
+		{ after(grammarAccess.getBatteryRackAccess().getCapacityKWhEDoubleParserRuleCall_2_1_6_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__MinVoltageAssignment_2_1_8
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackAccess().getMinVoltageEDoubleParserRuleCall_2_1_8_0()); }
+		ruleEDouble
+		{ after(grammarAccess.getBatteryRackAccess().getMinVoltageEDoubleParserRuleCall_2_1_8_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__ChemistryAssignment_2_1_10
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackAccess().getChemistryBatteryChemistryEnumRuleCall_2_1_10_0()); }
+		ruleBatteryChemistry
+		{ after(grammarAccess.getBatteryRackAccess().getChemistryBatteryChemistryEnumRuleCall_2_1_10_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__MaxVoltageAssignment_2_1_12
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackAccess().getMaxVoltageEDoubleParserRuleCall_2_1_12_0()); }
+		ruleEDouble
+		{ after(grammarAccess.getBatteryRackAccess().getMaxVoltageEDoubleParserRuleCall_2_1_12_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BatteryRack__BmsAssignment_2_1_14
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBatteryRackAccess().getBmsBMSCrossReference_2_1_14_0()); }
+		(
+			{ before(grammarAccess.getBatteryRackAccess().getBmsBMSEStringParserRuleCall_2_1_14_0_1()); }
+			ruleEString
+			{ after(grammarAccess.getBatteryRackAccess().getBmsBMSEStringParserRuleCall_2_1_14_0_1()); }
+		)
+		{ after(grammarAccess.getBatteryRackAccess().getBmsBMSCrossReference_2_1_14_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__IdAssignment_1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBMSAccess().getIdIDTerminalRuleCall_1_0()); }
+		RULE_ID
+		{ after(grammarAccess.getBMSAccess().getIdIDTerminalRuleCall_1_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__TypeAssignment_2_0_1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBMSAccess().getTypeBMSTypeCrossReference_2_0_1_0()); }
+		(
+			{ before(grammarAccess.getBMSAccess().getTypeBMSTypeEStringParserRuleCall_2_0_1_0_1()); }
+			ruleEString
+			{ after(grammarAccess.getBMSAccess().getTypeBMSTypeEStringParserRuleCall_2_0_1_0_1()); }
+		)
+		{ after(grammarAccess.getBMSAccess().getTypeBMSTypeCrossReference_2_0_1_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__ManufacturerAssignment_2_1_2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBMSAccess().getManufacturerEStringParserRuleCall_2_1_2_0()); }
+		ruleEString
+		{ after(grammarAccess.getBMSAccess().getManufacturerEStringParserRuleCall_2_1_2_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__ModelAssignment_2_1_4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBMSAccess().getModelEStringParserRuleCall_2_1_4_0()); }
+		ruleEString
+		{ after(grammarAccess.getBMSAccess().getModelEStringParserRuleCall_2_1_4_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__BMS__ProtocolAssignment_2_1_6
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getBMSAccess().getProtocolEStringParserRuleCall_2_1_6_0()); }
+		ruleEString
+		{ after(grammarAccess.getBMSAccess().getProtocolEStringParserRuleCall_2_1_6_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__IdAssignment_1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getInverterAccess().getIdIDTerminalRuleCall_1_0()); }
+		RULE_ID
+		{ after(grammarAccess.getInverterAccess().getIdIDTerminalRuleCall_1_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__TypeAssignment_2_0_1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getInverterAccess().getTypeInverterTypeCrossReference_2_0_1_0()); }
+		(
+			{ before(grammarAccess.getInverterAccess().getTypeInverterTypeEStringParserRuleCall_2_0_1_0_1()); }
+			ruleEString
+			{ after(grammarAccess.getInverterAccess().getTypeInverterTypeEStringParserRuleCall_2_0_1_0_1()); }
+		)
+		{ after(grammarAccess.getInverterAccess().getTypeInverterTypeCrossReference_2_0_1_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__ManufacturerAssignment_2_1_2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getInverterAccess().getManufacturerEStringParserRuleCall_2_1_2_0()); }
+		ruleEString
+		{ after(grammarAccess.getInverterAccess().getManufacturerEStringParserRuleCall_2_1_2_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__ModelAssignment_2_1_4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getInverterAccess().getModelEStringParserRuleCall_2_1_4_0()); }
+		ruleEString
+		{ after(grammarAccess.getInverterAccess().getModelEStringParserRuleCall_2_1_4_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__RatedPowerKWAssignment_2_1_6
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getInverterAccess().getRatedPowerKWEDoubleParserRuleCall_2_1_6_0()); }
+		ruleEDouble
+		{ after(grammarAccess.getInverterAccess().getRatedPowerKWEDoubleParserRuleCall_2_1_6_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__MinDCVoltageAssignment_2_1_8
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getInverterAccess().getMinDCVoltageEDoubleParserRuleCall_2_1_8_0()); }
+		ruleEDouble
+		{ after(grammarAccess.getInverterAccess().getMinDCVoltageEDoubleParserRuleCall_2_1_8_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__Inverter__MaxDCVoltageAssignment_2_1_10
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getInverterAccess().getMaxDCVoltageEDoubleParserRuleCall_2_1_10_0()); }
+		ruleEDouble
+		{ after(grammarAccess.getInverterAccess().getMaxDCVoltageEDoubleParserRuleCall_2_1_10_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__IdAssignment_1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getHVACAccess().getIdIDTerminalRuleCall_1_0()); }
+		RULE_ID
+		{ after(grammarAccess.getHVACAccess().getIdIDTerminalRuleCall_1_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__TypeAssignment_2_0_1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getHVACAccess().getTypeHVACTypeCrossReference_2_0_1_0()); }
+		(
+			{ before(grammarAccess.getHVACAccess().getTypeHVACTypeEStringParserRuleCall_2_0_1_0_1()); }
+			ruleEString
+			{ after(grammarAccess.getHVACAccess().getTypeHVACTypeEStringParserRuleCall_2_0_1_0_1()); }
+		)
+		{ after(grammarAccess.getHVACAccess().getTypeHVACTypeCrossReference_2_0_1_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__ManufacturerAssignment_2_1_2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getHVACAccess().getManufacturerEStringParserRuleCall_2_1_2_0()); }
+		ruleEString
+		{ after(grammarAccess.getHVACAccess().getManufacturerEStringParserRuleCall_2_1_2_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__ModelAssignment_2_1_4
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getHVACAccess().getModelEStringParserRuleCall_2_1_4_0()); }
+		ruleEString
+		{ after(grammarAccess.getHVACAccess().getModelEStringParserRuleCall_2_1_4_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__CoolingCapacityKWAssignment_2_1_6
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getHVACAccess().getCoolingCapacityKWEDoubleParserRuleCall_2_1_6_0()); }
+		ruleEDouble
+		{ after(grammarAccess.getHVACAccess().getCoolingCapacityKWEDoubleParserRuleCall_2_1_6_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__HVAC__CoolingTypeAssignment_2_1_8
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getHVACAccess().getCoolingTypeCoolingTypeEnumRuleCall_2_1_8_0()); }
+		ruleCoolingType
+		{ after(grammarAccess.getHVACAccess().getCoolingTypeCoolingTypeEnumRuleCall_2_1_8_0()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
 rule__Connection__IdAssignment_1
 	@init {
 		int stackSize = keepStackSize();
@@ -2706,355 +5767,6 @@ rule__Connection__TargetAssignment_8
 			{ after(grammarAccess.getConnectionAccess().getTargetEquipmentEStringParserRuleCall_8_0_1()); }
 		)
 		{ after(grammarAccess.getConnectionAccess().getTargetEquipmentCrossReference_8_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__IdAssignment_1
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getBatteryRackAccess().getIdIDTerminalRuleCall_1_0()); }
-		RULE_ID
-		{ after(grammarAccess.getBatteryRackAccess().getIdIDTerminalRuleCall_1_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__ManufacturerAssignment_4
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getBatteryRackAccess().getManufacturerEStringParserRuleCall_4_0()); }
-		ruleEString
-		{ after(grammarAccess.getBatteryRackAccess().getManufacturerEStringParserRuleCall_4_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__ModelAssignment_6
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getBatteryRackAccess().getModelEStringParserRuleCall_6_0()); }
-		ruleEString
-		{ after(grammarAccess.getBatteryRackAccess().getModelEStringParserRuleCall_6_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__CapacityKWhAssignment_8
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getBatteryRackAccess().getCapacityKWhEDoubleParserRuleCall_8_0()); }
-		ruleEDouble
-		{ after(grammarAccess.getBatteryRackAccess().getCapacityKWhEDoubleParserRuleCall_8_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__MinVoltageAssignment_10
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getBatteryRackAccess().getMinVoltageEDoubleParserRuleCall_10_0()); }
-		ruleEDouble
-		{ after(grammarAccess.getBatteryRackAccess().getMinVoltageEDoubleParserRuleCall_10_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__ChemistryAssignment_12
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getBatteryRackAccess().getChemistryBatteryChemistryEnumRuleCall_12_0()); }
-		ruleBatteryChemistry
-		{ after(grammarAccess.getBatteryRackAccess().getChemistryBatteryChemistryEnumRuleCall_12_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__MaxVoltageAssignment_14
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getBatteryRackAccess().getMaxVoltageEDoubleParserRuleCall_14_0()); }
-		ruleEDouble
-		{ after(grammarAccess.getBatteryRackAccess().getMaxVoltageEDoubleParserRuleCall_14_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BatteryRack__BmsAssignment_16
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getBatteryRackAccess().getBmsBMSCrossReference_16_0()); }
-		(
-			{ before(grammarAccess.getBatteryRackAccess().getBmsBMSEStringParserRuleCall_16_0_1()); }
-			ruleEString
-			{ after(grammarAccess.getBatteryRackAccess().getBmsBMSEStringParserRuleCall_16_0_1()); }
-		)
-		{ after(grammarAccess.getBatteryRackAccess().getBmsBMSCrossReference_16_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__IdAssignment_1
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getBMSAccess().getIdIDTerminalRuleCall_1_0()); }
-		RULE_ID
-		{ after(grammarAccess.getBMSAccess().getIdIDTerminalRuleCall_1_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__ManufacturerAssignment_4
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getBMSAccess().getManufacturerEStringParserRuleCall_4_0()); }
-		ruleEString
-		{ after(grammarAccess.getBMSAccess().getManufacturerEStringParserRuleCall_4_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__ModelAssignment_6
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getBMSAccess().getModelEStringParserRuleCall_6_0()); }
-		ruleEString
-		{ after(grammarAccess.getBMSAccess().getModelEStringParserRuleCall_6_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__BMS__ProtocolAssignment_8
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getBMSAccess().getProtocolEStringParserRuleCall_8_0()); }
-		ruleEString
-		{ after(grammarAccess.getBMSAccess().getProtocolEStringParserRuleCall_8_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__IdAssignment_1
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getInverterAccess().getIdIDTerminalRuleCall_1_0()); }
-		RULE_ID
-		{ after(grammarAccess.getInverterAccess().getIdIDTerminalRuleCall_1_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__ManufacturerAssignment_4
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getInverterAccess().getManufacturerEStringParserRuleCall_4_0()); }
-		ruleEString
-		{ after(grammarAccess.getInverterAccess().getManufacturerEStringParserRuleCall_4_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__ModelAssignment_6
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getInverterAccess().getModelEStringParserRuleCall_6_0()); }
-		ruleEString
-		{ after(grammarAccess.getInverterAccess().getModelEStringParserRuleCall_6_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__RatedPowerKWAssignment_8
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getInverterAccess().getRatedPowerKWEDoubleParserRuleCall_8_0()); }
-		ruleEDouble
-		{ after(grammarAccess.getInverterAccess().getRatedPowerKWEDoubleParserRuleCall_8_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__MinDCVoltageAssignment_10
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getInverterAccess().getMinDCVoltageEDoubleParserRuleCall_10_0()); }
-		ruleEDouble
-		{ after(grammarAccess.getInverterAccess().getMinDCVoltageEDoubleParserRuleCall_10_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__Inverter__MaxDCVoltageAssignment_12
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getInverterAccess().getMaxDCVoltageEDoubleParserRuleCall_12_0()); }
-		ruleEDouble
-		{ after(grammarAccess.getInverterAccess().getMaxDCVoltageEDoubleParserRuleCall_12_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__IdAssignment_1
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getHVACAccess().getIdIDTerminalRuleCall_1_0()); }
-		RULE_ID
-		{ after(grammarAccess.getHVACAccess().getIdIDTerminalRuleCall_1_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__ManufacturerAssignment_4
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getHVACAccess().getManufacturerEStringParserRuleCall_4_0()); }
-		ruleEString
-		{ after(grammarAccess.getHVACAccess().getManufacturerEStringParserRuleCall_4_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__ModelAssignment_6
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getHVACAccess().getModelEStringParserRuleCall_6_0()); }
-		ruleEString
-		{ after(grammarAccess.getHVACAccess().getModelEStringParserRuleCall_6_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__CoolingCapacityKWAssignment_8
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getHVACAccess().getCoolingCapacityKWEDoubleParserRuleCall_8_0()); }
-		ruleEDouble
-		{ after(grammarAccess.getHVACAccess().getCoolingCapacityKWEDoubleParserRuleCall_8_0()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__HVAC__CoolingTypeAssignment_10
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getHVACAccess().getCoolingTypeCoolingTypeEnumRuleCall_10_0()); }
-		ruleCoolingType
-		{ after(grammarAccess.getHVACAccess().getCoolingTypeCoolingTypeEnumRuleCall_10_0()); }
 	)
 ;
 finally {

@@ -14,6 +14,7 @@ package BESS_DSL;
  *   <li>{@link BESS_DSL.Inverter#getRatedPowerKW <em>Rated Power KW</em>}</li>
  *   <li>{@link BESS_DSL.Inverter#getMinDCVoltage <em>Min DC Voltage</em>}</li>
  *   <li>{@link BESS_DSL.Inverter#getMaxDCVoltage <em>Max DC Voltage</em>}</li>
+ *   <li>{@link BESS_DSL.Inverter#getType <em>Type</em>}</li>
  * </ul>
  *
  * @see BESS_DSL.BESSPackage#getInverter()
@@ -28,7 +29,7 @@ public interface Inverter extends Equipment {
 	 * @return the value of the '<em>Rated Power KW</em>' attribute.
 	 * @see #setRatedPowerKW(double)
 	 * @see BESS_DSL.BESSPackage#getInverter_RatedPowerKW()
-	 * @model required="true"
+	 * @model
 	 * @generated
 	 */
 	double getRatedPowerKW();
@@ -50,7 +51,7 @@ public interface Inverter extends Equipment {
 	 * @return the value of the '<em>Min DC Voltage</em>' attribute.
 	 * @see #setMinDCVoltage(double)
 	 * @see BESS_DSL.BESSPackage#getInverter_MinDCVoltage()
-	 * @model required="true"
+	 * @model
 	 * @generated
 	 */
 	double getMinDCVoltage();
@@ -72,7 +73,7 @@ public interface Inverter extends Equipment {
 	 * @return the value of the '<em>Max DC Voltage</em>' attribute.
 	 * @see #setMaxDCVoltage(double)
 	 * @see BESS_DSL.BESSPackage#getInverter_MaxDCVoltage()
-	 * @model required="true"
+	 * @model
 	 * @generated
 	 */
 	double getMaxDCVoltage();
@@ -86,5 +87,27 @@ public interface Inverter extends Equipment {
 	 * @generated
 	 */
 	void setMaxDCVoltage(double value);
+
+	/**
+	 * Returns the value of the '<em><b>Type</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Type</em>' reference.
+	 * @see #setType(InverterType)
+	 * @see BESS_DSL.BESSPackage#getInverter_Type()
+	 * @model
+	 * @generated
+	 */
+	InverterType getType();
+
+	/**
+	 * Sets the value of the '{@link BESS_DSL.Inverter#getType <em>Type</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Type</em>' reference.
+	 * @see #getType()
+	 * @generated
+	 */
+	void setType(InverterType value);
 
 } // Inverter

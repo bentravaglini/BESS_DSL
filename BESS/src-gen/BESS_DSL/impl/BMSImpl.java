@@ -5,10 +5,12 @@ package BESS_DSL.impl;
 import BESS_DSL.BESSPackage;
 import BESS_DSL.BMS;
 
+import BESS_DSL.BMSType;
 import org.eclipse.emf.common.notify.Notification;
 
 import org.eclipse.emf.ecore.EClass;
 
+import org.eclipse.emf.ecore.InternalEObject;
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 
 /**
@@ -20,6 +22,7 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * </p>
  * <ul>
  *   <li>{@link BESS_DSL.impl.BMSImpl#getProtocol <em>Protocol</em>}</li>
+ *   <li>{@link BESS_DSL.impl.BMSImpl#getType <em>Type</em>}</li>
  * </ul>
  *
  * @generated
@@ -44,6 +47,16 @@ public class BMSImpl extends EquipmentImpl implements BMS {
 	 * @ordered
 	 */
 	protected String protocol = PROTOCOL_EDEFAULT;
+
+	/**
+	 * The cached value of the '{@link #getType() <em>Type</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getType()
+	 * @generated
+	 * @ordered
+	 */
+	protected BMSType type;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -93,10 +106,54 @@ public class BMSImpl extends EquipmentImpl implements BMS {
 	 * @generated
 	 */
 	@Override
+	public BMSType getType() {
+		if (type != null && type.eIsProxy()) {
+			InternalEObject oldType = (InternalEObject) type;
+			type = (BMSType) eResolveProxy(oldType);
+			if (type != oldType) {
+				if (eNotificationRequired())
+					eNotify(new ENotificationImpl(this, Notification.RESOLVE, BESSPackage.BMS__TYPE, oldType, type));
+			}
+		}
+		return type;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public BMSType basicGetType() {
+		return type;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setType(BMSType newType) {
+		BMSType oldType = type;
+		type = newType;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, BESSPackage.BMS__TYPE, oldType, type));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 		case BESSPackage.BMS__PROTOCOL:
 			return getProtocol();
+		case BESSPackage.BMS__TYPE:
+			if (resolve)
+				return getType();
+			return basicGetType();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -111,6 +168,9 @@ public class BMSImpl extends EquipmentImpl implements BMS {
 		switch (featureID) {
 		case BESSPackage.BMS__PROTOCOL:
 			setProtocol((String) newValue);
+			return;
+		case BESSPackage.BMS__TYPE:
+			setType((BMSType) newValue);
 			return;
 		}
 		super.eSet(featureID, newValue);
@@ -127,6 +187,9 @@ public class BMSImpl extends EquipmentImpl implements BMS {
 		case BESSPackage.BMS__PROTOCOL:
 			setProtocol(PROTOCOL_EDEFAULT);
 			return;
+		case BESSPackage.BMS__TYPE:
+			setType((BMSType) null);
+			return;
 		}
 		super.eUnset(featureID);
 	}
@@ -141,6 +204,8 @@ public class BMSImpl extends EquipmentImpl implements BMS {
 		switch (featureID) {
 		case BESSPackage.BMS__PROTOCOL:
 			return PROTOCOL_EDEFAULT == null ? protocol != null : !PROTOCOL_EDEFAULT.equals(protocol);
+		case BESSPackage.BMS__TYPE:
+			return type != null;
 		}
 		return super.eIsSet(featureID);
 	}

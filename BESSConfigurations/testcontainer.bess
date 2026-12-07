@@ -1,0 +1,36 @@
+container testcontainer {
+	
+    bms S_BMS1 type LIB_BMS_CAN
+
+    batteryRack S_Rack1 type LIB_RACK_LFP_1000V bms S_BMS1
+    batteryRack S_Rack2 type LIB_RACK_LFP_1000V bms S_BMS1
+
+    inverter S_INV1 type LIB_INV_250KW
+
+    hvac S_HVAC1 type LIB_HVAC_AIR_20KW
+
+    connection S_DC1 {
+        connectionType DC
+        source S_Rack1
+        target S_INV1
+    }
+
+    connection S_DC2 {
+        connectionType DC
+        source S_Rack2
+        target S_INV1
+    }
+    
+    connection S_COM1 {
+        connectionType COMMUNICATION
+        source S_BMS1
+        target S_INV1
+    }
+
+    connection S_CTRL1 {
+        connectionType CONTROL
+        source S_INV1
+        target S_HVAC1
+    }
+    
+}

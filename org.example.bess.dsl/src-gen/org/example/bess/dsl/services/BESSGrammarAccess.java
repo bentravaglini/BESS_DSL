@@ -26,6 +26,26 @@ import org.eclipse.xtext.service.GrammarProvider;
 @Singleton
 public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElementFinder {
 	
+	public class ModelElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.Model");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final RuleCall cBESSContainerParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final RuleCall cEquipmentLibraryParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		
+		//// ROOT MODEL
+		//Model returns ecore::EObject:
+		//    BESSContainer | EquipmentLibrary;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//BESSContainer | EquipmentLibrary
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//BESSContainer
+		public RuleCall getBESSContainerParserRuleCall_0() { return cBESSContainerParserRuleCall_0; }
+		
+		//EquipmentLibrary
+		public RuleCall getEquipmentLibraryParserRuleCall_1() { return cEquipmentLibraryParserRuleCall_1; }
+	}
 	public class BESSContainerElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.BESSContainer");
 		private final Group cGroup = (Group)rule.eContents().get(1);
@@ -41,6 +61,7 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cConnectionsConnectionParserRuleCall_4_1_0 = (RuleCall)cConnectionsAssignment_4_1.eContents().get(0);
 		private final Keyword cRightCurlyBracketKeyword_5 = (Keyword)cGroup.eContents().get(5);
 		
+		//// CONTAINER
 		//BESSContainer returns BESSContainer:
 		//    {BESSContainer}
 		//    'container' name=ID
@@ -98,6 +119,484 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//'}'
 		public Keyword getRightCurlyBracketKeyword_5() { return cRightCurlyBracketKeyword_5; }
 	}
+	public class EquipmentLibraryElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.EquipmentLibrary");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Action cEquipmentLibraryAction_0 = (Action)cGroup.eContents().get(0);
+		private final Keyword cLibraryKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Assignment cNameAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final RuleCall cNameIDTerminalRuleCall_2_0 = (RuleCall)cNameAssignment_2.eContents().get(0);
+		private final Keyword cLeftCurlyBracketKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		private final Assignment cTypesAssignment_4 = (Assignment)cGroup.eContents().get(4);
+		private final RuleCall cTypesEquipmentTypeParserRuleCall_4_0 = (RuleCall)cTypesAssignment_4.eContents().get(0);
+		private final Keyword cRightCurlyBracketKeyword_5 = (Keyword)cGroup.eContents().get(5);
+		
+		//// EQUIPMENT LIBRARY
+		//EquipmentLibrary returns EquipmentLibrary:
+		//    {EquipmentLibrary}
+		//    'library' name=ID
+		//    '{'
+		//        types+=EquipmentType*
+		//    '}';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//{EquipmentLibrary}
+		//'library' name=ID
+		//'{'
+		//    types+=EquipmentType*
+		//'}'
+		public Group getGroup() { return cGroup; }
+		
+		//{EquipmentLibrary}
+		public Action getEquipmentLibraryAction_0() { return cEquipmentLibraryAction_0; }
+		
+		//'library'
+		public Keyword getLibraryKeyword_1() { return cLibraryKeyword_1; }
+		
+		//name=ID
+		public Assignment getNameAssignment_2() { return cNameAssignment_2; }
+		
+		//ID
+		public RuleCall getNameIDTerminalRuleCall_2_0() { return cNameIDTerminalRuleCall_2_0; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_3() { return cLeftCurlyBracketKeyword_3; }
+		
+		//types+=EquipmentType*
+		public Assignment getTypesAssignment_4() { return cTypesAssignment_4; }
+		
+		//EquipmentType
+		public RuleCall getTypesEquipmentTypeParserRuleCall_4_0() { return cTypesEquipmentTypeParserRuleCall_4_0; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_5() { return cRightCurlyBracketKeyword_5; }
+	}
+	public class EquipmentTypeElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.EquipmentType");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final RuleCall cBatteryRackTypeParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final RuleCall cBMSTypeParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		private final RuleCall cInverterTypeParserRuleCall_2 = (RuleCall)cAlternatives.eContents().get(2);
+		private final RuleCall cHVACTypeParserRuleCall_3 = (RuleCall)cAlternatives.eContents().get(3);
+		
+		//EquipmentType returns EquipmentType:
+		//    BatteryRackType |
+		//    BMSType |
+		//    InverterType |
+		//    HVACType;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//BatteryRackType |
+		//BMSType |
+		//InverterType |
+		//HVACType
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//BatteryRackType
+		public RuleCall getBatteryRackTypeParserRuleCall_0() { return cBatteryRackTypeParserRuleCall_0; }
+		
+		//BMSType
+		public RuleCall getBMSTypeParserRuleCall_1() { return cBMSTypeParserRuleCall_1; }
+		
+		//InverterType
+		public RuleCall getInverterTypeParserRuleCall_2() { return cInverterTypeParserRuleCall_2; }
+		
+		//HVACType
+		public RuleCall getHVACTypeParserRuleCall_3() { return cHVACTypeParserRuleCall_3; }
+	}
+	public class BatteryRackTypeElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.BatteryRackType");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Keyword cBatteryRackTypeKeyword_0 = (Keyword)cGroup.eContents().get(0);
+		private final Assignment cNameAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cNameIDTerminalRuleCall_1_0 = (RuleCall)cNameAssignment_1.eContents().get(0);
+		private final Keyword cLeftCurlyBracketKeyword_2 = (Keyword)cGroup.eContents().get(2);
+		private final Keyword cManufacturerKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		private final Assignment cManufacturerAssignment_4 = (Assignment)cGroup.eContents().get(4);
+		private final RuleCall cManufacturerEStringParserRuleCall_4_0 = (RuleCall)cManufacturerAssignment_4.eContents().get(0);
+		private final Keyword cModelKeyword_5 = (Keyword)cGroup.eContents().get(5);
+		private final Assignment cModelAssignment_6 = (Assignment)cGroup.eContents().get(6);
+		private final RuleCall cModelEStringParserRuleCall_6_0 = (RuleCall)cModelAssignment_6.eContents().get(0);
+		private final Keyword cCapacityKWhKeyword_7 = (Keyword)cGroup.eContents().get(7);
+		private final Assignment cCapacityKWhAssignment_8 = (Assignment)cGroup.eContents().get(8);
+		private final RuleCall cCapacityKWhEDoubleParserRuleCall_8_0 = (RuleCall)cCapacityKWhAssignment_8.eContents().get(0);
+		private final Keyword cMinVoltageKeyword_9 = (Keyword)cGroup.eContents().get(9);
+		private final Assignment cMinVoltageAssignment_10 = (Assignment)cGroup.eContents().get(10);
+		private final RuleCall cMinVoltageEDoubleParserRuleCall_10_0 = (RuleCall)cMinVoltageAssignment_10.eContents().get(0);
+		private final Keyword cChemistryKeyword_11 = (Keyword)cGroup.eContents().get(11);
+		private final Assignment cChemistryAssignment_12 = (Assignment)cGroup.eContents().get(12);
+		private final RuleCall cChemistryBatteryChemistryEnumRuleCall_12_0 = (RuleCall)cChemistryAssignment_12.eContents().get(0);
+		private final Keyword cMaxVoltageKeyword_13 = (Keyword)cGroup.eContents().get(13);
+		private final Assignment cMaxVoltageAssignment_14 = (Assignment)cGroup.eContents().get(14);
+		private final RuleCall cMaxVoltageEDoubleParserRuleCall_14_0 = (RuleCall)cMaxVoltageAssignment_14.eContents().get(0);
+		private final Keyword cRightCurlyBracketKeyword_15 = (Keyword)cGroup.eContents().get(15);
+		
+		//// EQUIPMENT SPECIFICATIONS
+		//BatteryRackType returns BatteryRackType:
+		//    'batteryRackType' name=ID
+		//    '{'
+		//        'manufacturer' manufacturer=EString
+		//        'model' model=EString
+		//        'capacityKWh' capacityKWh=EDouble
+		//        'minVoltage' minVoltage=EDouble
+		//        'chemistry' chemistry=BatteryChemistry
+		//        'maxVoltage' maxVoltage=EDouble
+		//    '}';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//'batteryRackType' name=ID
+		//'{'
+		//    'manufacturer' manufacturer=EString
+		//    'model' model=EString
+		//    'capacityKWh' capacityKWh=EDouble
+		//    'minVoltage' minVoltage=EDouble
+		//    'chemistry' chemistry=BatteryChemistry
+		//    'maxVoltage' maxVoltage=EDouble
+		//'}'
+		public Group getGroup() { return cGroup; }
+		
+		//'batteryRackType'
+		public Keyword getBatteryRackTypeKeyword_0() { return cBatteryRackTypeKeyword_0; }
+		
+		//name=ID
+		public Assignment getNameAssignment_1() { return cNameAssignment_1; }
+		
+		//ID
+		public RuleCall getNameIDTerminalRuleCall_1_0() { return cNameIDTerminalRuleCall_1_0; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_2() { return cLeftCurlyBracketKeyword_2; }
+		
+		//'manufacturer'
+		public Keyword getManufacturerKeyword_3() { return cManufacturerKeyword_3; }
+		
+		//manufacturer=EString
+		public Assignment getManufacturerAssignment_4() { return cManufacturerAssignment_4; }
+		
+		//EString
+		public RuleCall getManufacturerEStringParserRuleCall_4_0() { return cManufacturerEStringParserRuleCall_4_0; }
+		
+		//'model'
+		public Keyword getModelKeyword_5() { return cModelKeyword_5; }
+		
+		//model=EString
+		public Assignment getModelAssignment_6() { return cModelAssignment_6; }
+		
+		//EString
+		public RuleCall getModelEStringParserRuleCall_6_0() { return cModelEStringParserRuleCall_6_0; }
+		
+		//'capacityKWh'
+		public Keyword getCapacityKWhKeyword_7() { return cCapacityKWhKeyword_7; }
+		
+		//capacityKWh=EDouble
+		public Assignment getCapacityKWhAssignment_8() { return cCapacityKWhAssignment_8; }
+		
+		//EDouble
+		public RuleCall getCapacityKWhEDoubleParserRuleCall_8_0() { return cCapacityKWhEDoubleParserRuleCall_8_0; }
+		
+		//'minVoltage'
+		public Keyword getMinVoltageKeyword_9() { return cMinVoltageKeyword_9; }
+		
+		//minVoltage=EDouble
+		public Assignment getMinVoltageAssignment_10() { return cMinVoltageAssignment_10; }
+		
+		//EDouble
+		public RuleCall getMinVoltageEDoubleParserRuleCall_10_0() { return cMinVoltageEDoubleParserRuleCall_10_0; }
+		
+		//'chemistry'
+		public Keyword getChemistryKeyword_11() { return cChemistryKeyword_11; }
+		
+		//chemistry=BatteryChemistry
+		public Assignment getChemistryAssignment_12() { return cChemistryAssignment_12; }
+		
+		//BatteryChemistry
+		public RuleCall getChemistryBatteryChemistryEnumRuleCall_12_0() { return cChemistryBatteryChemistryEnumRuleCall_12_0; }
+		
+		//'maxVoltage'
+		public Keyword getMaxVoltageKeyword_13() { return cMaxVoltageKeyword_13; }
+		
+		//maxVoltage=EDouble
+		public Assignment getMaxVoltageAssignment_14() { return cMaxVoltageAssignment_14; }
+		
+		//EDouble
+		public RuleCall getMaxVoltageEDoubleParserRuleCall_14_0() { return cMaxVoltageEDoubleParserRuleCall_14_0; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_15() { return cRightCurlyBracketKeyword_15; }
+	}
+	public class BMSTypeElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.BMSType");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Keyword cBmsTypeKeyword_0 = (Keyword)cGroup.eContents().get(0);
+		private final Assignment cNameAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cNameIDTerminalRuleCall_1_0 = (RuleCall)cNameAssignment_1.eContents().get(0);
+		private final Keyword cLeftCurlyBracketKeyword_2 = (Keyword)cGroup.eContents().get(2);
+		private final Keyword cManufacturerKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		private final Assignment cManufacturerAssignment_4 = (Assignment)cGroup.eContents().get(4);
+		private final RuleCall cManufacturerEStringParserRuleCall_4_0 = (RuleCall)cManufacturerAssignment_4.eContents().get(0);
+		private final Keyword cModelKeyword_5 = (Keyword)cGroup.eContents().get(5);
+		private final Assignment cModelAssignment_6 = (Assignment)cGroup.eContents().get(6);
+		private final RuleCall cModelEStringParserRuleCall_6_0 = (RuleCall)cModelAssignment_6.eContents().get(0);
+		private final Keyword cProtocolKeyword_7 = (Keyword)cGroup.eContents().get(7);
+		private final Assignment cProtocolAssignment_8 = (Assignment)cGroup.eContents().get(8);
+		private final RuleCall cProtocolEStringParserRuleCall_8_0 = (RuleCall)cProtocolAssignment_8.eContents().get(0);
+		private final Keyword cRightCurlyBracketKeyword_9 = (Keyword)cGroup.eContents().get(9);
+		
+		//BMSType returns BMSType:
+		//    'bmsType' name=ID
+		//    '{'
+		//        'manufacturer' manufacturer=EString
+		//        'model' model=EString
+		//        'protocol' protocol=EString
+		//    '}';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//'bmsType' name=ID
+		//'{'
+		//    'manufacturer' manufacturer=EString
+		//    'model' model=EString
+		//    'protocol' protocol=EString
+		//'}'
+		public Group getGroup() { return cGroup; }
+		
+		//'bmsType'
+		public Keyword getBmsTypeKeyword_0() { return cBmsTypeKeyword_0; }
+		
+		//name=ID
+		public Assignment getNameAssignment_1() { return cNameAssignment_1; }
+		
+		//ID
+		public RuleCall getNameIDTerminalRuleCall_1_0() { return cNameIDTerminalRuleCall_1_0; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_2() { return cLeftCurlyBracketKeyword_2; }
+		
+		//'manufacturer'
+		public Keyword getManufacturerKeyword_3() { return cManufacturerKeyword_3; }
+		
+		//manufacturer=EString
+		public Assignment getManufacturerAssignment_4() { return cManufacturerAssignment_4; }
+		
+		//EString
+		public RuleCall getManufacturerEStringParserRuleCall_4_0() { return cManufacturerEStringParserRuleCall_4_0; }
+		
+		//'model'
+		public Keyword getModelKeyword_5() { return cModelKeyword_5; }
+		
+		//model=EString
+		public Assignment getModelAssignment_6() { return cModelAssignment_6; }
+		
+		//EString
+		public RuleCall getModelEStringParserRuleCall_6_0() { return cModelEStringParserRuleCall_6_0; }
+		
+		//'protocol'
+		public Keyword getProtocolKeyword_7() { return cProtocolKeyword_7; }
+		
+		//protocol=EString
+		public Assignment getProtocolAssignment_8() { return cProtocolAssignment_8; }
+		
+		//EString
+		public RuleCall getProtocolEStringParserRuleCall_8_0() { return cProtocolEStringParserRuleCall_8_0; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_9() { return cRightCurlyBracketKeyword_9; }
+	}
+	public class InverterTypeElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.InverterType");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Keyword cInverterTypeKeyword_0 = (Keyword)cGroup.eContents().get(0);
+		private final Assignment cNameAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cNameIDTerminalRuleCall_1_0 = (RuleCall)cNameAssignment_1.eContents().get(0);
+		private final Keyword cLeftCurlyBracketKeyword_2 = (Keyword)cGroup.eContents().get(2);
+		private final Keyword cManufacturerKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		private final Assignment cManufacturerAssignment_4 = (Assignment)cGroup.eContents().get(4);
+		private final RuleCall cManufacturerEStringParserRuleCall_4_0 = (RuleCall)cManufacturerAssignment_4.eContents().get(0);
+		private final Keyword cModelKeyword_5 = (Keyword)cGroup.eContents().get(5);
+		private final Assignment cModelAssignment_6 = (Assignment)cGroup.eContents().get(6);
+		private final RuleCall cModelEStringParserRuleCall_6_0 = (RuleCall)cModelAssignment_6.eContents().get(0);
+		private final Keyword cRatedPowerKWKeyword_7 = (Keyword)cGroup.eContents().get(7);
+		private final Assignment cRatedPowerKWAssignment_8 = (Assignment)cGroup.eContents().get(8);
+		private final RuleCall cRatedPowerKWEDoubleParserRuleCall_8_0 = (RuleCall)cRatedPowerKWAssignment_8.eContents().get(0);
+		private final Keyword cMinDCVoltageKeyword_9 = (Keyword)cGroup.eContents().get(9);
+		private final Assignment cMinDCVoltageAssignment_10 = (Assignment)cGroup.eContents().get(10);
+		private final RuleCall cMinDCVoltageEDoubleParserRuleCall_10_0 = (RuleCall)cMinDCVoltageAssignment_10.eContents().get(0);
+		private final Keyword cMaxDCVoltageKeyword_11 = (Keyword)cGroup.eContents().get(11);
+		private final Assignment cMaxDCVoltageAssignment_12 = (Assignment)cGroup.eContents().get(12);
+		private final RuleCall cMaxDCVoltageEDoubleParserRuleCall_12_0 = (RuleCall)cMaxDCVoltageAssignment_12.eContents().get(0);
+		private final Keyword cRightCurlyBracketKeyword_13 = (Keyword)cGroup.eContents().get(13);
+		
+		//InverterType returns InverterType:
+		//    'inverterType' name=ID
+		//    '{'
+		//        'manufacturer' manufacturer=EString
+		//        'model' model=EString
+		//        'ratedPowerKW' ratedPowerKW=EDouble
+		//        'minDCVoltage' minDCVoltage=EDouble
+		//        'maxDCVoltage' maxDCVoltage=EDouble
+		//    '}';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//'inverterType' name=ID
+		//'{'
+		//    'manufacturer' manufacturer=EString
+		//    'model' model=EString
+		//    'ratedPowerKW' ratedPowerKW=EDouble
+		//    'minDCVoltage' minDCVoltage=EDouble
+		//    'maxDCVoltage' maxDCVoltage=EDouble
+		//'}'
+		public Group getGroup() { return cGroup; }
+		
+		//'inverterType'
+		public Keyword getInverterTypeKeyword_0() { return cInverterTypeKeyword_0; }
+		
+		//name=ID
+		public Assignment getNameAssignment_1() { return cNameAssignment_1; }
+		
+		//ID
+		public RuleCall getNameIDTerminalRuleCall_1_0() { return cNameIDTerminalRuleCall_1_0; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_2() { return cLeftCurlyBracketKeyword_2; }
+		
+		//'manufacturer'
+		public Keyword getManufacturerKeyword_3() { return cManufacturerKeyword_3; }
+		
+		//manufacturer=EString
+		public Assignment getManufacturerAssignment_4() { return cManufacturerAssignment_4; }
+		
+		//EString
+		public RuleCall getManufacturerEStringParserRuleCall_4_0() { return cManufacturerEStringParserRuleCall_4_0; }
+		
+		//'model'
+		public Keyword getModelKeyword_5() { return cModelKeyword_5; }
+		
+		//model=EString
+		public Assignment getModelAssignment_6() { return cModelAssignment_6; }
+		
+		//EString
+		public RuleCall getModelEStringParserRuleCall_6_0() { return cModelEStringParserRuleCall_6_0; }
+		
+		//'ratedPowerKW'
+		public Keyword getRatedPowerKWKeyword_7() { return cRatedPowerKWKeyword_7; }
+		
+		//ratedPowerKW=EDouble
+		public Assignment getRatedPowerKWAssignment_8() { return cRatedPowerKWAssignment_8; }
+		
+		//EDouble
+		public RuleCall getRatedPowerKWEDoubleParserRuleCall_8_0() { return cRatedPowerKWEDoubleParserRuleCall_8_0; }
+		
+		//'minDCVoltage'
+		public Keyword getMinDCVoltageKeyword_9() { return cMinDCVoltageKeyword_9; }
+		
+		//minDCVoltage=EDouble
+		public Assignment getMinDCVoltageAssignment_10() { return cMinDCVoltageAssignment_10; }
+		
+		//EDouble
+		public RuleCall getMinDCVoltageEDoubleParserRuleCall_10_0() { return cMinDCVoltageEDoubleParserRuleCall_10_0; }
+		
+		//'maxDCVoltage'
+		public Keyword getMaxDCVoltageKeyword_11() { return cMaxDCVoltageKeyword_11; }
+		
+		//maxDCVoltage=EDouble
+		public Assignment getMaxDCVoltageAssignment_12() { return cMaxDCVoltageAssignment_12; }
+		
+		//EDouble
+		public RuleCall getMaxDCVoltageEDoubleParserRuleCall_12_0() { return cMaxDCVoltageEDoubleParserRuleCall_12_0; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_13() { return cRightCurlyBracketKeyword_13; }
+	}
+	public class HVACTypeElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.HVACType");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Keyword cHvacTypeKeyword_0 = (Keyword)cGroup.eContents().get(0);
+		private final Assignment cNameAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cNameIDTerminalRuleCall_1_0 = (RuleCall)cNameAssignment_1.eContents().get(0);
+		private final Keyword cLeftCurlyBracketKeyword_2 = (Keyword)cGroup.eContents().get(2);
+		private final Keyword cManufacturerKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		private final Assignment cManufacturerAssignment_4 = (Assignment)cGroup.eContents().get(4);
+		private final RuleCall cManufacturerEStringParserRuleCall_4_0 = (RuleCall)cManufacturerAssignment_4.eContents().get(0);
+		private final Keyword cModelKeyword_5 = (Keyword)cGroup.eContents().get(5);
+		private final Assignment cModelAssignment_6 = (Assignment)cGroup.eContents().get(6);
+		private final RuleCall cModelEStringParserRuleCall_6_0 = (RuleCall)cModelAssignment_6.eContents().get(0);
+		private final Keyword cCoolingCapacityKWKeyword_7 = (Keyword)cGroup.eContents().get(7);
+		private final Assignment cCoolingCapacityKWAssignment_8 = (Assignment)cGroup.eContents().get(8);
+		private final RuleCall cCoolingCapacityKWEDoubleParserRuleCall_8_0 = (RuleCall)cCoolingCapacityKWAssignment_8.eContents().get(0);
+		private final Keyword cCoolingTypeKeyword_9 = (Keyword)cGroup.eContents().get(9);
+		private final Assignment cCoolingTypeAssignment_10 = (Assignment)cGroup.eContents().get(10);
+		private final RuleCall cCoolingTypeCoolingTypeEnumRuleCall_10_0 = (RuleCall)cCoolingTypeAssignment_10.eContents().get(0);
+		private final Keyword cRightCurlyBracketKeyword_11 = (Keyword)cGroup.eContents().get(11);
+		
+		//HVACType returns HVACType:
+		//    'hvacType' name=ID
+		//    '{'
+		//        'manufacturer' manufacturer=EString
+		//        'model' model=EString
+		//        'coolingCapacityKW' coolingCapacityKW=EDouble
+		//        'coolingType' coolingType=CoolingType
+		//    '}';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//'hvacType' name=ID
+		//'{'
+		//    'manufacturer' manufacturer=EString
+		//    'model' model=EString
+		//    'coolingCapacityKW' coolingCapacityKW=EDouble
+		//    'coolingType' coolingType=CoolingType
+		//'}'
+		public Group getGroup() { return cGroup; }
+		
+		//'hvacType'
+		public Keyword getHvacTypeKeyword_0() { return cHvacTypeKeyword_0; }
+		
+		//name=ID
+		public Assignment getNameAssignment_1() { return cNameAssignment_1; }
+		
+		//ID
+		public RuleCall getNameIDTerminalRuleCall_1_0() { return cNameIDTerminalRuleCall_1_0; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_2() { return cLeftCurlyBracketKeyword_2; }
+		
+		//'manufacturer'
+		public Keyword getManufacturerKeyword_3() { return cManufacturerKeyword_3; }
+		
+		//manufacturer=EString
+		public Assignment getManufacturerAssignment_4() { return cManufacturerAssignment_4; }
+		
+		//EString
+		public RuleCall getManufacturerEStringParserRuleCall_4_0() { return cManufacturerEStringParserRuleCall_4_0; }
+		
+		//'model'
+		public Keyword getModelKeyword_5() { return cModelKeyword_5; }
+		
+		//model=EString
+		public Assignment getModelAssignment_6() { return cModelAssignment_6; }
+		
+		//EString
+		public RuleCall getModelEStringParserRuleCall_6_0() { return cModelEStringParserRuleCall_6_0; }
+		
+		//'coolingCapacityKW'
+		public Keyword getCoolingCapacityKWKeyword_7() { return cCoolingCapacityKWKeyword_7; }
+		
+		//coolingCapacityKW=EDouble
+		public Assignment getCoolingCapacityKWAssignment_8() { return cCoolingCapacityKWAssignment_8; }
+		
+		//EDouble
+		public RuleCall getCoolingCapacityKWEDoubleParserRuleCall_8_0() { return cCoolingCapacityKWEDoubleParserRuleCall_8_0; }
+		
+		//'coolingType'
+		public Keyword getCoolingTypeKeyword_9() { return cCoolingTypeKeyword_9; }
+		
+		//coolingType=CoolingType
+		public Assignment getCoolingTypeAssignment_10() { return cCoolingTypeAssignment_10; }
+		
+		//CoolingType
+		public RuleCall getCoolingTypeCoolingTypeEnumRuleCall_10_0() { return cCoolingTypeCoolingTypeEnumRuleCall_10_0; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_11() { return cRightCurlyBracketKeyword_11; }
+	}
 	public class EquipmentElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.Equipment");
 		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
@@ -106,6 +605,7 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cInverterParserRuleCall_2 = (RuleCall)cAlternatives.eContents().get(2);
 		private final RuleCall cHVACParserRuleCall_3 = (RuleCall)cAlternatives.eContents().get(3);
 		
+		//// EQUIPMENT INSTANCES
 		//Equipment returns Equipment:
 		//    BatteryRack | BMS | Inverter | HVAC;
 		@Override public ParserRule getRule() { return rule; }
@@ -125,24 +625,645 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//HVAC
 		public RuleCall getHVACParserRuleCall_3() { return cHVACParserRuleCall_3; }
 	}
-	public class EStringElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.EString");
-		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
-		private final RuleCall cSTRINGTerminalRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
-		private final RuleCall cIDTerminalRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+	public class BatteryRackElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.BatteryRack");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Keyword cBatteryRackKeyword_0 = (Keyword)cGroup.eContents().get(0);
+		private final Assignment cIdAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cIdIDTerminalRuleCall_1_0 = (RuleCall)cIdAssignment_1.eContents().get(0);
+		private final Alternatives cAlternatives_2 = (Alternatives)cGroup.eContents().get(2);
+		private final Group cGroup_2_0 = (Group)cAlternatives_2.eContents().get(0);
+		private final Keyword cTypeKeyword_2_0_0 = (Keyword)cGroup_2_0.eContents().get(0);
+		private final Assignment cTypeAssignment_2_0_1 = (Assignment)cGroup_2_0.eContents().get(1);
+		private final CrossReference cTypeBatteryRackTypeCrossReference_2_0_1_0 = (CrossReference)cTypeAssignment_2_0_1.eContents().get(0);
+		private final RuleCall cTypeBatteryRackTypeEStringParserRuleCall_2_0_1_0_1 = (RuleCall)cTypeBatteryRackTypeCrossReference_2_0_1_0.eContents().get(1);
+		private final Keyword cBmsKeyword_2_0_2 = (Keyword)cGroup_2_0.eContents().get(2);
+		private final Assignment cBmsAssignment_2_0_3 = (Assignment)cGroup_2_0.eContents().get(3);
+		private final CrossReference cBmsBMSCrossReference_2_0_3_0 = (CrossReference)cBmsAssignment_2_0_3.eContents().get(0);
+		private final RuleCall cBmsBMSEStringParserRuleCall_2_0_3_0_1 = (RuleCall)cBmsBMSCrossReference_2_0_3_0.eContents().get(1);
+		private final Group cGroup_2_1 = (Group)cAlternatives_2.eContents().get(1);
+		private final Keyword cLeftCurlyBracketKeyword_2_1_0 = (Keyword)cGroup_2_1.eContents().get(0);
+		private final Keyword cManufacturerKeyword_2_1_1 = (Keyword)cGroup_2_1.eContents().get(1);
+		private final Assignment cManufacturerAssignment_2_1_2 = (Assignment)cGroup_2_1.eContents().get(2);
+		private final RuleCall cManufacturerEStringParserRuleCall_2_1_2_0 = (RuleCall)cManufacturerAssignment_2_1_2.eContents().get(0);
+		private final Keyword cModelKeyword_2_1_3 = (Keyword)cGroup_2_1.eContents().get(3);
+		private final Assignment cModelAssignment_2_1_4 = (Assignment)cGroup_2_1.eContents().get(4);
+		private final RuleCall cModelEStringParserRuleCall_2_1_4_0 = (RuleCall)cModelAssignment_2_1_4.eContents().get(0);
+		private final Keyword cCapacityKWhKeyword_2_1_5 = (Keyword)cGroup_2_1.eContents().get(5);
+		private final Assignment cCapacityKWhAssignment_2_1_6 = (Assignment)cGroup_2_1.eContents().get(6);
+		private final RuleCall cCapacityKWhEDoubleParserRuleCall_2_1_6_0 = (RuleCall)cCapacityKWhAssignment_2_1_6.eContents().get(0);
+		private final Keyword cMinVoltageKeyword_2_1_7 = (Keyword)cGroup_2_1.eContents().get(7);
+		private final Assignment cMinVoltageAssignment_2_1_8 = (Assignment)cGroup_2_1.eContents().get(8);
+		private final RuleCall cMinVoltageEDoubleParserRuleCall_2_1_8_0 = (RuleCall)cMinVoltageAssignment_2_1_8.eContents().get(0);
+		private final Keyword cChemistryKeyword_2_1_9 = (Keyword)cGroup_2_1.eContents().get(9);
+		private final Assignment cChemistryAssignment_2_1_10 = (Assignment)cGroup_2_1.eContents().get(10);
+		private final RuleCall cChemistryBatteryChemistryEnumRuleCall_2_1_10_0 = (RuleCall)cChemistryAssignment_2_1_10.eContents().get(0);
+		private final Keyword cMaxVoltageKeyword_2_1_11 = (Keyword)cGroup_2_1.eContents().get(11);
+		private final Assignment cMaxVoltageAssignment_2_1_12 = (Assignment)cGroup_2_1.eContents().get(12);
+		private final RuleCall cMaxVoltageEDoubleParserRuleCall_2_1_12_0 = (RuleCall)cMaxVoltageAssignment_2_1_12.eContents().get(0);
+		private final Keyword cBmsKeyword_2_1_13 = (Keyword)cGroup_2_1.eContents().get(13);
+		private final Assignment cBmsAssignment_2_1_14 = (Assignment)cGroup_2_1.eContents().get(14);
+		private final CrossReference cBmsBMSCrossReference_2_1_14_0 = (CrossReference)cBmsAssignment_2_1_14.eContents().get(0);
+		private final RuleCall cBmsBMSEStringParserRuleCall_2_1_14_0_1 = (RuleCall)cBmsBMSCrossReference_2_1_14_0.eContents().get(1);
+		private final Keyword cRightCurlyBracketKeyword_2_1_15 = (Keyword)cGroup_2_1.eContents().get(15);
 		
-		//EString returns ecore::EString:
-		//    STRING | ID;
+		//// Battery rack: library reference
+		//BatteryRack returns BatteryRack:
+		//    'batteryRack' id=ID
+		//    (
+		//        'type' type=[BatteryRackType|EString]
+		//        'bms' bms=[BMS|EString]
+		//        |
+		//        '{'
+		//            'manufacturer' manufacturer=EString
+		//            'model' model=EString
+		//            'capacityKWh' capacityKWh=EDouble
+		//            'minVoltage' minVoltage=EDouble
+		//            'chemistry' chemistry=BatteryChemistry
+		//            'maxVoltage' maxVoltage=EDouble
+		//            'bms' bms=[BMS|EString]
+		//        '}'
+		//    );
 		@Override public ParserRule getRule() { return rule; }
 		
-		//STRING | ID
-		public Alternatives getAlternatives() { return cAlternatives; }
+		//'batteryRack' id=ID
+		//(
+		//    'type' type=[BatteryRackType|EString]
+		//    'bms' bms=[BMS|EString]
+		//    |
+		//    '{'
+		//        'manufacturer' manufacturer=EString
+		//        'model' model=EString
+		//        'capacityKWh' capacityKWh=EDouble
+		//        'minVoltage' minVoltage=EDouble
+		//        'chemistry' chemistry=BatteryChemistry
+		//        'maxVoltage' maxVoltage=EDouble
+		//        'bms' bms=[BMS|EString]
+		//    '}'
+		//)
+		public Group getGroup() { return cGroup; }
 		
-		//STRING
-		public RuleCall getSTRINGTerminalRuleCall_0() { return cSTRINGTerminalRuleCall_0; }
+		//'batteryRack'
+		public Keyword getBatteryRackKeyword_0() { return cBatteryRackKeyword_0; }
+		
+		//id=ID
+		public Assignment getIdAssignment_1() { return cIdAssignment_1; }
 		
 		//ID
-		public RuleCall getIDTerminalRuleCall_1() { return cIDTerminalRuleCall_1; }
+		public RuleCall getIdIDTerminalRuleCall_1_0() { return cIdIDTerminalRuleCall_1_0; }
+		
+		//(
+		//    'type' type=[BatteryRackType|EString]
+		//    'bms' bms=[BMS|EString]
+		//    |
+		//    '{'
+		//        'manufacturer' manufacturer=EString
+		//        'model' model=EString
+		//        'capacityKWh' capacityKWh=EDouble
+		//        'minVoltage' minVoltage=EDouble
+		//        'chemistry' chemistry=BatteryChemistry
+		//        'maxVoltage' maxVoltage=EDouble
+		//        'bms' bms=[BMS|EString]
+		//    '}'
+		//)
+		public Alternatives getAlternatives_2() { return cAlternatives_2; }
+		
+		//'type' type=[BatteryRackType|EString]
+		//'bms' bms=[BMS|EString]
+		public Group getGroup_2_0() { return cGroup_2_0; }
+		
+		//'type'
+		public Keyword getTypeKeyword_2_0_0() { return cTypeKeyword_2_0_0; }
+		
+		//type=[BatteryRackType|EString]
+		public Assignment getTypeAssignment_2_0_1() { return cTypeAssignment_2_0_1; }
+		
+		//[BatteryRackType|EString]
+		public CrossReference getTypeBatteryRackTypeCrossReference_2_0_1_0() { return cTypeBatteryRackTypeCrossReference_2_0_1_0; }
+		
+		//EString
+		public RuleCall getTypeBatteryRackTypeEStringParserRuleCall_2_0_1_0_1() { return cTypeBatteryRackTypeEStringParserRuleCall_2_0_1_0_1; }
+		
+		//'bms'
+		public Keyword getBmsKeyword_2_0_2() { return cBmsKeyword_2_0_2; }
+		
+		//bms=[BMS|EString]
+		public Assignment getBmsAssignment_2_0_3() { return cBmsAssignment_2_0_3; }
+		
+		//[BMS|EString]
+		public CrossReference getBmsBMSCrossReference_2_0_3_0() { return cBmsBMSCrossReference_2_0_3_0; }
+		
+		//EString
+		public RuleCall getBmsBMSEStringParserRuleCall_2_0_3_0_1() { return cBmsBMSEStringParserRuleCall_2_0_3_0_1; }
+		
+		//'{'
+		//    'manufacturer' manufacturer=EString
+		//    'model' model=EString
+		//    'capacityKWh' capacityKWh=EDouble
+		//    'minVoltage' minVoltage=EDouble
+		//    'chemistry' chemistry=BatteryChemistry
+		//    'maxVoltage' maxVoltage=EDouble
+		//    'bms' bms=[BMS|EString]
+		//'}'
+		public Group getGroup_2_1() { return cGroup_2_1; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_2_1_0() { return cLeftCurlyBracketKeyword_2_1_0; }
+		
+		//'manufacturer'
+		public Keyword getManufacturerKeyword_2_1_1() { return cManufacturerKeyword_2_1_1; }
+		
+		//manufacturer=EString
+		public Assignment getManufacturerAssignment_2_1_2() { return cManufacturerAssignment_2_1_2; }
+		
+		//EString
+		public RuleCall getManufacturerEStringParserRuleCall_2_1_2_0() { return cManufacturerEStringParserRuleCall_2_1_2_0; }
+		
+		//'model'
+		public Keyword getModelKeyword_2_1_3() { return cModelKeyword_2_1_3; }
+		
+		//model=EString
+		public Assignment getModelAssignment_2_1_4() { return cModelAssignment_2_1_4; }
+		
+		//EString
+		public RuleCall getModelEStringParserRuleCall_2_1_4_0() { return cModelEStringParserRuleCall_2_1_4_0; }
+		
+		//'capacityKWh'
+		public Keyword getCapacityKWhKeyword_2_1_5() { return cCapacityKWhKeyword_2_1_5; }
+		
+		//capacityKWh=EDouble
+		public Assignment getCapacityKWhAssignment_2_1_6() { return cCapacityKWhAssignment_2_1_6; }
+		
+		//EDouble
+		public RuleCall getCapacityKWhEDoubleParserRuleCall_2_1_6_0() { return cCapacityKWhEDoubleParserRuleCall_2_1_6_0; }
+		
+		//'minVoltage'
+		public Keyword getMinVoltageKeyword_2_1_7() { return cMinVoltageKeyword_2_1_7; }
+		
+		//minVoltage=EDouble
+		public Assignment getMinVoltageAssignment_2_1_8() { return cMinVoltageAssignment_2_1_8; }
+		
+		//EDouble
+		public RuleCall getMinVoltageEDoubleParserRuleCall_2_1_8_0() { return cMinVoltageEDoubleParserRuleCall_2_1_8_0; }
+		
+		//'chemistry'
+		public Keyword getChemistryKeyword_2_1_9() { return cChemistryKeyword_2_1_9; }
+		
+		//chemistry=BatteryChemistry
+		public Assignment getChemistryAssignment_2_1_10() { return cChemistryAssignment_2_1_10; }
+		
+		//BatteryChemistry
+		public RuleCall getChemistryBatteryChemistryEnumRuleCall_2_1_10_0() { return cChemistryBatteryChemistryEnumRuleCall_2_1_10_0; }
+		
+		//'maxVoltage'
+		public Keyword getMaxVoltageKeyword_2_1_11() { return cMaxVoltageKeyword_2_1_11; }
+		
+		//maxVoltage=EDouble
+		public Assignment getMaxVoltageAssignment_2_1_12() { return cMaxVoltageAssignment_2_1_12; }
+		
+		//EDouble
+		public RuleCall getMaxVoltageEDoubleParserRuleCall_2_1_12_0() { return cMaxVoltageEDoubleParserRuleCall_2_1_12_0; }
+		
+		//'bms'
+		public Keyword getBmsKeyword_2_1_13() { return cBmsKeyword_2_1_13; }
+		
+		//bms=[BMS|EString]
+		public Assignment getBmsAssignment_2_1_14() { return cBmsAssignment_2_1_14; }
+		
+		//[BMS|EString]
+		public CrossReference getBmsBMSCrossReference_2_1_14_0() { return cBmsBMSCrossReference_2_1_14_0; }
+		
+		//EString
+		public RuleCall getBmsBMSEStringParserRuleCall_2_1_14_0_1() { return cBmsBMSEStringParserRuleCall_2_1_14_0_1; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_2_1_15() { return cRightCurlyBracketKeyword_2_1_15; }
+	}
+	public class BMSElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.BMS");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Keyword cBmsKeyword_0 = (Keyword)cGroup.eContents().get(0);
+		private final Assignment cIdAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cIdIDTerminalRuleCall_1_0 = (RuleCall)cIdAssignment_1.eContents().get(0);
+		private final Alternatives cAlternatives_2 = (Alternatives)cGroup.eContents().get(2);
+		private final Group cGroup_2_0 = (Group)cAlternatives_2.eContents().get(0);
+		private final Keyword cTypeKeyword_2_0_0 = (Keyword)cGroup_2_0.eContents().get(0);
+		private final Assignment cTypeAssignment_2_0_1 = (Assignment)cGroup_2_0.eContents().get(1);
+		private final CrossReference cTypeBMSTypeCrossReference_2_0_1_0 = (CrossReference)cTypeAssignment_2_0_1.eContents().get(0);
+		private final RuleCall cTypeBMSTypeEStringParserRuleCall_2_0_1_0_1 = (RuleCall)cTypeBMSTypeCrossReference_2_0_1_0.eContents().get(1);
+		private final Group cGroup_2_1 = (Group)cAlternatives_2.eContents().get(1);
+		private final Keyword cLeftCurlyBracketKeyword_2_1_0 = (Keyword)cGroup_2_1.eContents().get(0);
+		private final Keyword cManufacturerKeyword_2_1_1 = (Keyword)cGroup_2_1.eContents().get(1);
+		private final Assignment cManufacturerAssignment_2_1_2 = (Assignment)cGroup_2_1.eContents().get(2);
+		private final RuleCall cManufacturerEStringParserRuleCall_2_1_2_0 = (RuleCall)cManufacturerAssignment_2_1_2.eContents().get(0);
+		private final Keyword cModelKeyword_2_1_3 = (Keyword)cGroup_2_1.eContents().get(3);
+		private final Assignment cModelAssignment_2_1_4 = (Assignment)cGroup_2_1.eContents().get(4);
+		private final RuleCall cModelEStringParserRuleCall_2_1_4_0 = (RuleCall)cModelAssignment_2_1_4.eContents().get(0);
+		private final Keyword cProtocolKeyword_2_1_5 = (Keyword)cGroup_2_1.eContents().get(5);
+		private final Assignment cProtocolAssignment_2_1_6 = (Assignment)cGroup_2_1.eContents().get(6);
+		private final RuleCall cProtocolEStringParserRuleCall_2_1_6_0 = (RuleCall)cProtocolAssignment_2_1_6.eContents().get(0);
+		private final Keyword cRightCurlyBracketKeyword_2_1_7 = (Keyword)cGroup_2_1.eContents().get(7);
+		
+		//// BMS: library reference
+		//BMS returns BMS:
+		//    'bms' id=ID
+		//    (
+		//        'type' type=[BMSType|EString]
+		//        |
+		//        '{'
+		//            'manufacturer' manufacturer=EString
+		//            'model' model=EString
+		//            'protocol' protocol=EString
+		//        '}'
+		//    );
+		@Override public ParserRule getRule() { return rule; }
+		
+		//'bms' id=ID
+		//(
+		//    'type' type=[BMSType|EString]
+		//    |
+		//    '{'
+		//        'manufacturer' manufacturer=EString
+		//        'model' model=EString
+		//        'protocol' protocol=EString
+		//    '}'
+		//)
+		public Group getGroup() { return cGroup; }
+		
+		//'bms'
+		public Keyword getBmsKeyword_0() { return cBmsKeyword_0; }
+		
+		//id=ID
+		public Assignment getIdAssignment_1() { return cIdAssignment_1; }
+		
+		//ID
+		public RuleCall getIdIDTerminalRuleCall_1_0() { return cIdIDTerminalRuleCall_1_0; }
+		
+		//(
+		//    'type' type=[BMSType|EString]
+		//    |
+		//    '{'
+		//        'manufacturer' manufacturer=EString
+		//        'model' model=EString
+		//        'protocol' protocol=EString
+		//    '}'
+		//)
+		public Alternatives getAlternatives_2() { return cAlternatives_2; }
+		
+		//'type' type=[BMSType|EString]
+		public Group getGroup_2_0() { return cGroup_2_0; }
+		
+		//'type'
+		public Keyword getTypeKeyword_2_0_0() { return cTypeKeyword_2_0_0; }
+		
+		//type=[BMSType|EString]
+		public Assignment getTypeAssignment_2_0_1() { return cTypeAssignment_2_0_1; }
+		
+		//[BMSType|EString]
+		public CrossReference getTypeBMSTypeCrossReference_2_0_1_0() { return cTypeBMSTypeCrossReference_2_0_1_0; }
+		
+		//EString
+		public RuleCall getTypeBMSTypeEStringParserRuleCall_2_0_1_0_1() { return cTypeBMSTypeEStringParserRuleCall_2_0_1_0_1; }
+		
+		//'{'
+		//    'manufacturer' manufacturer=EString
+		//    'model' model=EString
+		//    'protocol' protocol=EString
+		//'}'
+		public Group getGroup_2_1() { return cGroup_2_1; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_2_1_0() { return cLeftCurlyBracketKeyword_2_1_0; }
+		
+		//'manufacturer'
+		public Keyword getManufacturerKeyword_2_1_1() { return cManufacturerKeyword_2_1_1; }
+		
+		//manufacturer=EString
+		public Assignment getManufacturerAssignment_2_1_2() { return cManufacturerAssignment_2_1_2; }
+		
+		//EString
+		public RuleCall getManufacturerEStringParserRuleCall_2_1_2_0() { return cManufacturerEStringParserRuleCall_2_1_2_0; }
+		
+		//'model'
+		public Keyword getModelKeyword_2_1_3() { return cModelKeyword_2_1_3; }
+		
+		//model=EString
+		public Assignment getModelAssignment_2_1_4() { return cModelAssignment_2_1_4; }
+		
+		//EString
+		public RuleCall getModelEStringParserRuleCall_2_1_4_0() { return cModelEStringParserRuleCall_2_1_4_0; }
+		
+		//'protocol'
+		public Keyword getProtocolKeyword_2_1_5() { return cProtocolKeyword_2_1_5; }
+		
+		//protocol=EString
+		public Assignment getProtocolAssignment_2_1_6() { return cProtocolAssignment_2_1_6; }
+		
+		//EString
+		public RuleCall getProtocolEStringParserRuleCall_2_1_6_0() { return cProtocolEStringParserRuleCall_2_1_6_0; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_2_1_7() { return cRightCurlyBracketKeyword_2_1_7; }
+	}
+	public class InverterElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.Inverter");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Keyword cInverterKeyword_0 = (Keyword)cGroup.eContents().get(0);
+		private final Assignment cIdAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cIdIDTerminalRuleCall_1_0 = (RuleCall)cIdAssignment_1.eContents().get(0);
+		private final Alternatives cAlternatives_2 = (Alternatives)cGroup.eContents().get(2);
+		private final Group cGroup_2_0 = (Group)cAlternatives_2.eContents().get(0);
+		private final Keyword cTypeKeyword_2_0_0 = (Keyword)cGroup_2_0.eContents().get(0);
+		private final Assignment cTypeAssignment_2_0_1 = (Assignment)cGroup_2_0.eContents().get(1);
+		private final CrossReference cTypeInverterTypeCrossReference_2_0_1_0 = (CrossReference)cTypeAssignment_2_0_1.eContents().get(0);
+		private final RuleCall cTypeInverterTypeEStringParserRuleCall_2_0_1_0_1 = (RuleCall)cTypeInverterTypeCrossReference_2_0_1_0.eContents().get(1);
+		private final Group cGroup_2_1 = (Group)cAlternatives_2.eContents().get(1);
+		private final Keyword cLeftCurlyBracketKeyword_2_1_0 = (Keyword)cGroup_2_1.eContents().get(0);
+		private final Keyword cManufacturerKeyword_2_1_1 = (Keyword)cGroup_2_1.eContents().get(1);
+		private final Assignment cManufacturerAssignment_2_1_2 = (Assignment)cGroup_2_1.eContents().get(2);
+		private final RuleCall cManufacturerEStringParserRuleCall_2_1_2_0 = (RuleCall)cManufacturerAssignment_2_1_2.eContents().get(0);
+		private final Keyword cModelKeyword_2_1_3 = (Keyword)cGroup_2_1.eContents().get(3);
+		private final Assignment cModelAssignment_2_1_4 = (Assignment)cGroup_2_1.eContents().get(4);
+		private final RuleCall cModelEStringParserRuleCall_2_1_4_0 = (RuleCall)cModelAssignment_2_1_4.eContents().get(0);
+		private final Keyword cRatedPowerKWKeyword_2_1_5 = (Keyword)cGroup_2_1.eContents().get(5);
+		private final Assignment cRatedPowerKWAssignment_2_1_6 = (Assignment)cGroup_2_1.eContents().get(6);
+		private final RuleCall cRatedPowerKWEDoubleParserRuleCall_2_1_6_0 = (RuleCall)cRatedPowerKWAssignment_2_1_6.eContents().get(0);
+		private final Keyword cMinDCVoltageKeyword_2_1_7 = (Keyword)cGroup_2_1.eContents().get(7);
+		private final Assignment cMinDCVoltageAssignment_2_1_8 = (Assignment)cGroup_2_1.eContents().get(8);
+		private final RuleCall cMinDCVoltageEDoubleParserRuleCall_2_1_8_0 = (RuleCall)cMinDCVoltageAssignment_2_1_8.eContents().get(0);
+		private final Keyword cMaxDCVoltageKeyword_2_1_9 = (Keyword)cGroup_2_1.eContents().get(9);
+		private final Assignment cMaxDCVoltageAssignment_2_1_10 = (Assignment)cGroup_2_1.eContents().get(10);
+		private final RuleCall cMaxDCVoltageEDoubleParserRuleCall_2_1_10_0 = (RuleCall)cMaxDCVoltageAssignment_2_1_10.eContents().get(0);
+		private final Keyword cRightCurlyBracketKeyword_2_1_11 = (Keyword)cGroup_2_1.eContents().get(11);
+		
+		//// Inverter: library reference
+		//Inverter returns Inverter:
+		//    'inverter' id=ID
+		//    (
+		//        'type' type=[InverterType|EString]
+		//        |
+		//        '{'
+		//            'manufacturer' manufacturer=EString
+		//            'model' model=EString
+		//            'ratedPowerKW' ratedPowerKW=EDouble
+		//            'minDCVoltage' minDCVoltage=EDouble
+		//            'maxDCVoltage' maxDCVoltage=EDouble
+		//        '}'
+		//    );
+		@Override public ParserRule getRule() { return rule; }
+		
+		//'inverter' id=ID
+		//(
+		//    'type' type=[InverterType|EString]
+		//    |
+		//    '{'
+		//        'manufacturer' manufacturer=EString
+		//        'model' model=EString
+		//        'ratedPowerKW' ratedPowerKW=EDouble
+		//        'minDCVoltage' minDCVoltage=EDouble
+		//        'maxDCVoltage' maxDCVoltage=EDouble
+		//    '}'
+		//)
+		public Group getGroup() { return cGroup; }
+		
+		//'inverter'
+		public Keyword getInverterKeyword_0() { return cInverterKeyword_0; }
+		
+		//id=ID
+		public Assignment getIdAssignment_1() { return cIdAssignment_1; }
+		
+		//ID
+		public RuleCall getIdIDTerminalRuleCall_1_0() { return cIdIDTerminalRuleCall_1_0; }
+		
+		//(
+		//    'type' type=[InverterType|EString]
+		//    |
+		//    '{'
+		//        'manufacturer' manufacturer=EString
+		//        'model' model=EString
+		//        'ratedPowerKW' ratedPowerKW=EDouble
+		//        'minDCVoltage' minDCVoltage=EDouble
+		//        'maxDCVoltage' maxDCVoltage=EDouble
+		//    '}'
+		//)
+		public Alternatives getAlternatives_2() { return cAlternatives_2; }
+		
+		//'type' type=[InverterType|EString]
+		public Group getGroup_2_0() { return cGroup_2_0; }
+		
+		//'type'
+		public Keyword getTypeKeyword_2_0_0() { return cTypeKeyword_2_0_0; }
+		
+		//type=[InverterType|EString]
+		public Assignment getTypeAssignment_2_0_1() { return cTypeAssignment_2_0_1; }
+		
+		//[InverterType|EString]
+		public CrossReference getTypeInverterTypeCrossReference_2_0_1_0() { return cTypeInverterTypeCrossReference_2_0_1_0; }
+		
+		//EString
+		public RuleCall getTypeInverterTypeEStringParserRuleCall_2_0_1_0_1() { return cTypeInverterTypeEStringParserRuleCall_2_0_1_0_1; }
+		
+		//'{'
+		//    'manufacturer' manufacturer=EString
+		//    'model' model=EString
+		//    'ratedPowerKW' ratedPowerKW=EDouble
+		//    'minDCVoltage' minDCVoltage=EDouble
+		//    'maxDCVoltage' maxDCVoltage=EDouble
+		//'}'
+		public Group getGroup_2_1() { return cGroup_2_1; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_2_1_0() { return cLeftCurlyBracketKeyword_2_1_0; }
+		
+		//'manufacturer'
+		public Keyword getManufacturerKeyword_2_1_1() { return cManufacturerKeyword_2_1_1; }
+		
+		//manufacturer=EString
+		public Assignment getManufacturerAssignment_2_1_2() { return cManufacturerAssignment_2_1_2; }
+		
+		//EString
+		public RuleCall getManufacturerEStringParserRuleCall_2_1_2_0() { return cManufacturerEStringParserRuleCall_2_1_2_0; }
+		
+		//'model'
+		public Keyword getModelKeyword_2_1_3() { return cModelKeyword_2_1_3; }
+		
+		//model=EString
+		public Assignment getModelAssignment_2_1_4() { return cModelAssignment_2_1_4; }
+		
+		//EString
+		public RuleCall getModelEStringParserRuleCall_2_1_4_0() { return cModelEStringParserRuleCall_2_1_4_0; }
+		
+		//'ratedPowerKW'
+		public Keyword getRatedPowerKWKeyword_2_1_5() { return cRatedPowerKWKeyword_2_1_5; }
+		
+		//ratedPowerKW=EDouble
+		public Assignment getRatedPowerKWAssignment_2_1_6() { return cRatedPowerKWAssignment_2_1_6; }
+		
+		//EDouble
+		public RuleCall getRatedPowerKWEDoubleParserRuleCall_2_1_6_0() { return cRatedPowerKWEDoubleParserRuleCall_2_1_6_0; }
+		
+		//'minDCVoltage'
+		public Keyword getMinDCVoltageKeyword_2_1_7() { return cMinDCVoltageKeyword_2_1_7; }
+		
+		//minDCVoltage=EDouble
+		public Assignment getMinDCVoltageAssignment_2_1_8() { return cMinDCVoltageAssignment_2_1_8; }
+		
+		//EDouble
+		public RuleCall getMinDCVoltageEDoubleParserRuleCall_2_1_8_0() { return cMinDCVoltageEDoubleParserRuleCall_2_1_8_0; }
+		
+		//'maxDCVoltage'
+		public Keyword getMaxDCVoltageKeyword_2_1_9() { return cMaxDCVoltageKeyword_2_1_9; }
+		
+		//maxDCVoltage=EDouble
+		public Assignment getMaxDCVoltageAssignment_2_1_10() { return cMaxDCVoltageAssignment_2_1_10; }
+		
+		//EDouble
+		public RuleCall getMaxDCVoltageEDoubleParserRuleCall_2_1_10_0() { return cMaxDCVoltageEDoubleParserRuleCall_2_1_10_0; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_2_1_11() { return cRightCurlyBracketKeyword_2_1_11; }
+	}
+	public class HVACElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.HVAC");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Keyword cHvacKeyword_0 = (Keyword)cGroup.eContents().get(0);
+		private final Assignment cIdAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cIdIDTerminalRuleCall_1_0 = (RuleCall)cIdAssignment_1.eContents().get(0);
+		private final Alternatives cAlternatives_2 = (Alternatives)cGroup.eContents().get(2);
+		private final Group cGroup_2_0 = (Group)cAlternatives_2.eContents().get(0);
+		private final Keyword cTypeKeyword_2_0_0 = (Keyword)cGroup_2_0.eContents().get(0);
+		private final Assignment cTypeAssignment_2_0_1 = (Assignment)cGroup_2_0.eContents().get(1);
+		private final CrossReference cTypeHVACTypeCrossReference_2_0_1_0 = (CrossReference)cTypeAssignment_2_0_1.eContents().get(0);
+		private final RuleCall cTypeHVACTypeEStringParserRuleCall_2_0_1_0_1 = (RuleCall)cTypeHVACTypeCrossReference_2_0_1_0.eContents().get(1);
+		private final Group cGroup_2_1 = (Group)cAlternatives_2.eContents().get(1);
+		private final Keyword cLeftCurlyBracketKeyword_2_1_0 = (Keyword)cGroup_2_1.eContents().get(0);
+		private final Keyword cManufacturerKeyword_2_1_1 = (Keyword)cGroup_2_1.eContents().get(1);
+		private final Assignment cManufacturerAssignment_2_1_2 = (Assignment)cGroup_2_1.eContents().get(2);
+		private final RuleCall cManufacturerEStringParserRuleCall_2_1_2_0 = (RuleCall)cManufacturerAssignment_2_1_2.eContents().get(0);
+		private final Keyword cModelKeyword_2_1_3 = (Keyword)cGroup_2_1.eContents().get(3);
+		private final Assignment cModelAssignment_2_1_4 = (Assignment)cGroup_2_1.eContents().get(4);
+		private final RuleCall cModelEStringParserRuleCall_2_1_4_0 = (RuleCall)cModelAssignment_2_1_4.eContents().get(0);
+		private final Keyword cCoolingCapacityKWKeyword_2_1_5 = (Keyword)cGroup_2_1.eContents().get(5);
+		private final Assignment cCoolingCapacityKWAssignment_2_1_6 = (Assignment)cGroup_2_1.eContents().get(6);
+		private final RuleCall cCoolingCapacityKWEDoubleParserRuleCall_2_1_6_0 = (RuleCall)cCoolingCapacityKWAssignment_2_1_6.eContents().get(0);
+		private final Keyword cCoolingTypeKeyword_2_1_7 = (Keyword)cGroup_2_1.eContents().get(7);
+		private final Assignment cCoolingTypeAssignment_2_1_8 = (Assignment)cGroup_2_1.eContents().get(8);
+		private final RuleCall cCoolingTypeCoolingTypeEnumRuleCall_2_1_8_0 = (RuleCall)cCoolingTypeAssignment_2_1_8.eContents().get(0);
+		private final Keyword cRightCurlyBracketKeyword_2_1_9 = (Keyword)cGroup_2_1.eContents().get(9);
+		
+		//// HVAC: library reference
+		//HVAC returns HVAC:
+		//    'hvac' id=ID
+		//    (
+		//        'type' type=[HVACType|EString]
+		//        |
+		//        '{'
+		//            'manufacturer' manufacturer=EString
+		//            'model' model=EString
+		//            'coolingCapacityKW' coolingCapacityKW=EDouble
+		//            'coolingType' coolingType=CoolingType
+		//        '}'
+		//    );
+		@Override public ParserRule getRule() { return rule; }
+		
+		//'hvac' id=ID
+		//(
+		//    'type' type=[HVACType|EString]
+		//    |
+		//    '{'
+		//        'manufacturer' manufacturer=EString
+		//        'model' model=EString
+		//        'coolingCapacityKW' coolingCapacityKW=EDouble
+		//        'coolingType' coolingType=CoolingType
+		//    '}'
+		//)
+		public Group getGroup() { return cGroup; }
+		
+		//'hvac'
+		public Keyword getHvacKeyword_0() { return cHvacKeyword_0; }
+		
+		//id=ID
+		public Assignment getIdAssignment_1() { return cIdAssignment_1; }
+		
+		//ID
+		public RuleCall getIdIDTerminalRuleCall_1_0() { return cIdIDTerminalRuleCall_1_0; }
+		
+		//(
+		//    'type' type=[HVACType|EString]
+		//    |
+		//    '{'
+		//        'manufacturer' manufacturer=EString
+		//        'model' model=EString
+		//        'coolingCapacityKW' coolingCapacityKW=EDouble
+		//        'coolingType' coolingType=CoolingType
+		//    '}'
+		//)
+		public Alternatives getAlternatives_2() { return cAlternatives_2; }
+		
+		//'type' type=[HVACType|EString]
+		public Group getGroup_2_0() { return cGroup_2_0; }
+		
+		//'type'
+		public Keyword getTypeKeyword_2_0_0() { return cTypeKeyword_2_0_0; }
+		
+		//type=[HVACType|EString]
+		public Assignment getTypeAssignment_2_0_1() { return cTypeAssignment_2_0_1; }
+		
+		//[HVACType|EString]
+		public CrossReference getTypeHVACTypeCrossReference_2_0_1_0() { return cTypeHVACTypeCrossReference_2_0_1_0; }
+		
+		//EString
+		public RuleCall getTypeHVACTypeEStringParserRuleCall_2_0_1_0_1() { return cTypeHVACTypeEStringParserRuleCall_2_0_1_0_1; }
+		
+		//'{'
+		//    'manufacturer' manufacturer=EString
+		//    'model' model=EString
+		//    'coolingCapacityKW' coolingCapacityKW=EDouble
+		//    'coolingType' coolingType=CoolingType
+		//'}'
+		public Group getGroup_2_1() { return cGroup_2_1; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_2_1_0() { return cLeftCurlyBracketKeyword_2_1_0; }
+		
+		//'manufacturer'
+		public Keyword getManufacturerKeyword_2_1_1() { return cManufacturerKeyword_2_1_1; }
+		
+		//manufacturer=EString
+		public Assignment getManufacturerAssignment_2_1_2() { return cManufacturerAssignment_2_1_2; }
+		
+		//EString
+		public RuleCall getManufacturerEStringParserRuleCall_2_1_2_0() { return cManufacturerEStringParserRuleCall_2_1_2_0; }
+		
+		//'model'
+		public Keyword getModelKeyword_2_1_3() { return cModelKeyword_2_1_3; }
+		
+		//model=EString
+		public Assignment getModelAssignment_2_1_4() { return cModelAssignment_2_1_4; }
+		
+		//EString
+		public RuleCall getModelEStringParserRuleCall_2_1_4_0() { return cModelEStringParserRuleCall_2_1_4_0; }
+		
+		//'coolingCapacityKW'
+		public Keyword getCoolingCapacityKWKeyword_2_1_5() { return cCoolingCapacityKWKeyword_2_1_5; }
+		
+		//coolingCapacityKW=EDouble
+		public Assignment getCoolingCapacityKWAssignment_2_1_6() { return cCoolingCapacityKWAssignment_2_1_6; }
+		
+		//EDouble
+		public RuleCall getCoolingCapacityKWEDoubleParserRuleCall_2_1_6_0() { return cCoolingCapacityKWEDoubleParserRuleCall_2_1_6_0; }
+		
+		//'coolingType'
+		public Keyword getCoolingTypeKeyword_2_1_7() { return cCoolingTypeKeyword_2_1_7; }
+		
+		//coolingType=CoolingType
+		public Assignment getCoolingTypeAssignment_2_1_8() { return cCoolingTypeAssignment_2_1_8; }
+		
+		//CoolingType
+		public RuleCall getCoolingTypeCoolingTypeEnumRuleCall_2_1_8_0() { return cCoolingTypeCoolingTypeEnumRuleCall_2_1_8_0; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_2_1_9() { return cRightCurlyBracketKeyword_2_1_9; }
 	}
 	public class ConnectionElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.Connection");
@@ -164,6 +1285,7 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cTargetEquipmentEStringParserRuleCall_8_0_1 = (RuleCall)cTargetEquipmentCrossReference_8_0.eContents().get(1);
 		private final Keyword cRightCurlyBracketKeyword_9 = (Keyword)cGroup.eContents().get(9);
 		
+		//// CONNECTIONS
 		//Connection returns Connection:
 		//    'connection' id=ID
 		//    '{'
@@ -229,415 +1351,25 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//'}'
 		public Keyword getRightCurlyBracketKeyword_9() { return cRightCurlyBracketKeyword_9; }
 	}
-	public class BatteryRackElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.BatteryRack");
-		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Keyword cBatteryRackKeyword_0 = (Keyword)cGroup.eContents().get(0);
-		private final Assignment cIdAssignment_1 = (Assignment)cGroup.eContents().get(1);
-		private final RuleCall cIdIDTerminalRuleCall_1_0 = (RuleCall)cIdAssignment_1.eContents().get(0);
-		private final Keyword cLeftCurlyBracketKeyword_2 = (Keyword)cGroup.eContents().get(2);
-		private final Keyword cManufacturerKeyword_3 = (Keyword)cGroup.eContents().get(3);
-		private final Assignment cManufacturerAssignment_4 = (Assignment)cGroup.eContents().get(4);
-		private final RuleCall cManufacturerEStringParserRuleCall_4_0 = (RuleCall)cManufacturerAssignment_4.eContents().get(0);
-		private final Keyword cModelKeyword_5 = (Keyword)cGroup.eContents().get(5);
-		private final Assignment cModelAssignment_6 = (Assignment)cGroup.eContents().get(6);
-		private final RuleCall cModelEStringParserRuleCall_6_0 = (RuleCall)cModelAssignment_6.eContents().get(0);
-		private final Keyword cCapacityKWhKeyword_7 = (Keyword)cGroup.eContents().get(7);
-		private final Assignment cCapacityKWhAssignment_8 = (Assignment)cGroup.eContents().get(8);
-		private final RuleCall cCapacityKWhEDoubleParserRuleCall_8_0 = (RuleCall)cCapacityKWhAssignment_8.eContents().get(0);
-		private final Keyword cMinVoltageKeyword_9 = (Keyword)cGroup.eContents().get(9);
-		private final Assignment cMinVoltageAssignment_10 = (Assignment)cGroup.eContents().get(10);
-		private final RuleCall cMinVoltageEDoubleParserRuleCall_10_0 = (RuleCall)cMinVoltageAssignment_10.eContents().get(0);
-		private final Keyword cChemistryKeyword_11 = (Keyword)cGroup.eContents().get(11);
-		private final Assignment cChemistryAssignment_12 = (Assignment)cGroup.eContents().get(12);
-		private final RuleCall cChemistryBatteryChemistryEnumRuleCall_12_0 = (RuleCall)cChemistryAssignment_12.eContents().get(0);
-		private final Keyword cMaxVoltageKeyword_13 = (Keyword)cGroup.eContents().get(13);
-		private final Assignment cMaxVoltageAssignment_14 = (Assignment)cGroup.eContents().get(14);
-		private final RuleCall cMaxVoltageEDoubleParserRuleCall_14_0 = (RuleCall)cMaxVoltageAssignment_14.eContents().get(0);
-		private final Keyword cBmsKeyword_15 = (Keyword)cGroup.eContents().get(15);
-		private final Assignment cBmsAssignment_16 = (Assignment)cGroup.eContents().get(16);
-		private final CrossReference cBmsBMSCrossReference_16_0 = (CrossReference)cBmsAssignment_16.eContents().get(0);
-		private final RuleCall cBmsBMSEStringParserRuleCall_16_0_1 = (RuleCall)cBmsBMSCrossReference_16_0.eContents().get(1);
-		private final Keyword cRightCurlyBracketKeyword_17 = (Keyword)cGroup.eContents().get(17);
+	public class EStringElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.EString");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final RuleCall cSTRINGTerminalRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final RuleCall cIDTerminalRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
 		
-		//BatteryRack returns BatteryRack:
-		//    'batteryRack' id=ID
-		//    '{'
-		//        'manufacturer' manufacturer=EString
-		//        'model' model=EString
-		//        'capacityKWh' capacityKWh=EDouble
-		//        'minVoltage' minVoltage=EDouble
-		//        'chemistry' chemistry=BatteryChemistry
-		//        'maxVoltage' maxVoltage=EDouble
-		//        'bms' bms=[BMS|EString]
-		//    '}';
+		//// DATA TYPES
+		//EString returns ecore::EString:
+		//    STRING | ID;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//'batteryRack' id=ID
-		//'{'
-		//    'manufacturer' manufacturer=EString
-		//    'model' model=EString
-		//    'capacityKWh' capacityKWh=EDouble
-		//    'minVoltage' minVoltage=EDouble
-		//    'chemistry' chemistry=BatteryChemistry
-		//    'maxVoltage' maxVoltage=EDouble
-		//    'bms' bms=[BMS|EString]
-		//'}'
-		public Group getGroup() { return cGroup; }
+		//STRING | ID
+		public Alternatives getAlternatives() { return cAlternatives; }
 		
-		//'batteryRack'
-		public Keyword getBatteryRackKeyword_0() { return cBatteryRackKeyword_0; }
-		
-		//id=ID
-		public Assignment getIdAssignment_1() { return cIdAssignment_1; }
+		//STRING
+		public RuleCall getSTRINGTerminalRuleCall_0() { return cSTRINGTerminalRuleCall_0; }
 		
 		//ID
-		public RuleCall getIdIDTerminalRuleCall_1_0() { return cIdIDTerminalRuleCall_1_0; }
-		
-		//'{'
-		public Keyword getLeftCurlyBracketKeyword_2() { return cLeftCurlyBracketKeyword_2; }
-		
-		//'manufacturer'
-		public Keyword getManufacturerKeyword_3() { return cManufacturerKeyword_3; }
-		
-		//manufacturer=EString
-		public Assignment getManufacturerAssignment_4() { return cManufacturerAssignment_4; }
-		
-		//EString
-		public RuleCall getManufacturerEStringParserRuleCall_4_0() { return cManufacturerEStringParserRuleCall_4_0; }
-		
-		//'model'
-		public Keyword getModelKeyword_5() { return cModelKeyword_5; }
-		
-		//model=EString
-		public Assignment getModelAssignment_6() { return cModelAssignment_6; }
-		
-		//EString
-		public RuleCall getModelEStringParserRuleCall_6_0() { return cModelEStringParserRuleCall_6_0; }
-		
-		//'capacityKWh'
-		public Keyword getCapacityKWhKeyword_7() { return cCapacityKWhKeyword_7; }
-		
-		//capacityKWh=EDouble
-		public Assignment getCapacityKWhAssignment_8() { return cCapacityKWhAssignment_8; }
-		
-		//EDouble
-		public RuleCall getCapacityKWhEDoubleParserRuleCall_8_0() { return cCapacityKWhEDoubleParserRuleCall_8_0; }
-		
-		//'minVoltage'
-		public Keyword getMinVoltageKeyword_9() { return cMinVoltageKeyword_9; }
-		
-		//minVoltage=EDouble
-		public Assignment getMinVoltageAssignment_10() { return cMinVoltageAssignment_10; }
-		
-		//EDouble
-		public RuleCall getMinVoltageEDoubleParserRuleCall_10_0() { return cMinVoltageEDoubleParserRuleCall_10_0; }
-		
-		//'chemistry'
-		public Keyword getChemistryKeyword_11() { return cChemistryKeyword_11; }
-		
-		//chemistry=BatteryChemistry
-		public Assignment getChemistryAssignment_12() { return cChemistryAssignment_12; }
-		
-		//BatteryChemistry
-		public RuleCall getChemistryBatteryChemistryEnumRuleCall_12_0() { return cChemistryBatteryChemistryEnumRuleCall_12_0; }
-		
-		//'maxVoltage'
-		public Keyword getMaxVoltageKeyword_13() { return cMaxVoltageKeyword_13; }
-		
-		//maxVoltage=EDouble
-		public Assignment getMaxVoltageAssignment_14() { return cMaxVoltageAssignment_14; }
-		
-		//EDouble
-		public RuleCall getMaxVoltageEDoubleParserRuleCall_14_0() { return cMaxVoltageEDoubleParserRuleCall_14_0; }
-		
-		//'bms'
-		public Keyword getBmsKeyword_15() { return cBmsKeyword_15; }
-		
-		//bms=[BMS|EString]
-		public Assignment getBmsAssignment_16() { return cBmsAssignment_16; }
-		
-		//[BMS|EString]
-		public CrossReference getBmsBMSCrossReference_16_0() { return cBmsBMSCrossReference_16_0; }
-		
-		//EString
-		public RuleCall getBmsBMSEStringParserRuleCall_16_0_1() { return cBmsBMSEStringParserRuleCall_16_0_1; }
-		
-		//'}'
-		public Keyword getRightCurlyBracketKeyword_17() { return cRightCurlyBracketKeyword_17; }
-	}
-	public class BMSElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.BMS");
-		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Keyword cBmsKeyword_0 = (Keyword)cGroup.eContents().get(0);
-		private final Assignment cIdAssignment_1 = (Assignment)cGroup.eContents().get(1);
-		private final RuleCall cIdIDTerminalRuleCall_1_0 = (RuleCall)cIdAssignment_1.eContents().get(0);
-		private final Keyword cLeftCurlyBracketKeyword_2 = (Keyword)cGroup.eContents().get(2);
-		private final Keyword cManufacturerKeyword_3 = (Keyword)cGroup.eContents().get(3);
-		private final Assignment cManufacturerAssignment_4 = (Assignment)cGroup.eContents().get(4);
-		private final RuleCall cManufacturerEStringParserRuleCall_4_0 = (RuleCall)cManufacturerAssignment_4.eContents().get(0);
-		private final Keyword cModelKeyword_5 = (Keyword)cGroup.eContents().get(5);
-		private final Assignment cModelAssignment_6 = (Assignment)cGroup.eContents().get(6);
-		private final RuleCall cModelEStringParserRuleCall_6_0 = (RuleCall)cModelAssignment_6.eContents().get(0);
-		private final Keyword cProtocolKeyword_7 = (Keyword)cGroup.eContents().get(7);
-		private final Assignment cProtocolAssignment_8 = (Assignment)cGroup.eContents().get(8);
-		private final RuleCall cProtocolEStringParserRuleCall_8_0 = (RuleCall)cProtocolAssignment_8.eContents().get(0);
-		private final Keyword cRightCurlyBracketKeyword_9 = (Keyword)cGroup.eContents().get(9);
-		
-		//BMS returns BMS:
-		//    'bms' id=ID
-		//    '{'
-		//        'manufacturer' manufacturer=EString
-		//        'model' model=EString
-		//        'protocol' protocol=EString
-		//    '}';
-		@Override public ParserRule getRule() { return rule; }
-		
-		//'bms' id=ID
-		//'{'
-		//    'manufacturer' manufacturer=EString
-		//    'model' model=EString
-		//    'protocol' protocol=EString
-		//'}'
-		public Group getGroup() { return cGroup; }
-		
-		//'bms'
-		public Keyword getBmsKeyword_0() { return cBmsKeyword_0; }
-		
-		//id=ID
-		public Assignment getIdAssignment_1() { return cIdAssignment_1; }
-		
-		//ID
-		public RuleCall getIdIDTerminalRuleCall_1_0() { return cIdIDTerminalRuleCall_1_0; }
-		
-		//'{'
-		public Keyword getLeftCurlyBracketKeyword_2() { return cLeftCurlyBracketKeyword_2; }
-		
-		//'manufacturer'
-		public Keyword getManufacturerKeyword_3() { return cManufacturerKeyword_3; }
-		
-		//manufacturer=EString
-		public Assignment getManufacturerAssignment_4() { return cManufacturerAssignment_4; }
-		
-		//EString
-		public RuleCall getManufacturerEStringParserRuleCall_4_0() { return cManufacturerEStringParserRuleCall_4_0; }
-		
-		//'model'
-		public Keyword getModelKeyword_5() { return cModelKeyword_5; }
-		
-		//model=EString
-		public Assignment getModelAssignment_6() { return cModelAssignment_6; }
-		
-		//EString
-		public RuleCall getModelEStringParserRuleCall_6_0() { return cModelEStringParserRuleCall_6_0; }
-		
-		//'protocol'
-		public Keyword getProtocolKeyword_7() { return cProtocolKeyword_7; }
-		
-		//protocol=EString
-		public Assignment getProtocolAssignment_8() { return cProtocolAssignment_8; }
-		
-		//EString
-		public RuleCall getProtocolEStringParserRuleCall_8_0() { return cProtocolEStringParserRuleCall_8_0; }
-		
-		//'}'
-		public Keyword getRightCurlyBracketKeyword_9() { return cRightCurlyBracketKeyword_9; }
-	}
-	public class InverterElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.Inverter");
-		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Keyword cInverterKeyword_0 = (Keyword)cGroup.eContents().get(0);
-		private final Assignment cIdAssignment_1 = (Assignment)cGroup.eContents().get(1);
-		private final RuleCall cIdIDTerminalRuleCall_1_0 = (RuleCall)cIdAssignment_1.eContents().get(0);
-		private final Keyword cLeftCurlyBracketKeyword_2 = (Keyword)cGroup.eContents().get(2);
-		private final Keyword cManufacturerKeyword_3 = (Keyword)cGroup.eContents().get(3);
-		private final Assignment cManufacturerAssignment_4 = (Assignment)cGroup.eContents().get(4);
-		private final RuleCall cManufacturerEStringParserRuleCall_4_0 = (RuleCall)cManufacturerAssignment_4.eContents().get(0);
-		private final Keyword cModelKeyword_5 = (Keyword)cGroup.eContents().get(5);
-		private final Assignment cModelAssignment_6 = (Assignment)cGroup.eContents().get(6);
-		private final RuleCall cModelEStringParserRuleCall_6_0 = (RuleCall)cModelAssignment_6.eContents().get(0);
-		private final Keyword cRatedPowerKWKeyword_7 = (Keyword)cGroup.eContents().get(7);
-		private final Assignment cRatedPowerKWAssignment_8 = (Assignment)cGroup.eContents().get(8);
-		private final RuleCall cRatedPowerKWEDoubleParserRuleCall_8_0 = (RuleCall)cRatedPowerKWAssignment_8.eContents().get(0);
-		private final Keyword cMinDCVoltageKeyword_9 = (Keyword)cGroup.eContents().get(9);
-		private final Assignment cMinDCVoltageAssignment_10 = (Assignment)cGroup.eContents().get(10);
-		private final RuleCall cMinDCVoltageEDoubleParserRuleCall_10_0 = (RuleCall)cMinDCVoltageAssignment_10.eContents().get(0);
-		private final Keyword cMaxDCVoltageKeyword_11 = (Keyword)cGroup.eContents().get(11);
-		private final Assignment cMaxDCVoltageAssignment_12 = (Assignment)cGroup.eContents().get(12);
-		private final RuleCall cMaxDCVoltageEDoubleParserRuleCall_12_0 = (RuleCall)cMaxDCVoltageAssignment_12.eContents().get(0);
-		private final Keyword cRightCurlyBracketKeyword_13 = (Keyword)cGroup.eContents().get(13);
-		
-		//Inverter returns Inverter:
-		//    'inverter' id=ID
-		//    '{'
-		//        'manufacturer' manufacturer=EString
-		//        'model' model=EString
-		//        'ratedPowerKW' ratedPowerKW=EDouble
-		//        'minDCVoltage' minDCVoltage=EDouble
-		//        'maxDCVoltage' maxDCVoltage=EDouble
-		//    '}';
-		@Override public ParserRule getRule() { return rule; }
-		
-		//'inverter' id=ID
-		//'{'
-		//    'manufacturer' manufacturer=EString
-		//    'model' model=EString
-		//    'ratedPowerKW' ratedPowerKW=EDouble
-		//    'minDCVoltage' minDCVoltage=EDouble
-		//    'maxDCVoltage' maxDCVoltage=EDouble
-		//'}'
-		public Group getGroup() { return cGroup; }
-		
-		//'inverter'
-		public Keyword getInverterKeyword_0() { return cInverterKeyword_0; }
-		
-		//id=ID
-		public Assignment getIdAssignment_1() { return cIdAssignment_1; }
-		
-		//ID
-		public RuleCall getIdIDTerminalRuleCall_1_0() { return cIdIDTerminalRuleCall_1_0; }
-		
-		//'{'
-		public Keyword getLeftCurlyBracketKeyword_2() { return cLeftCurlyBracketKeyword_2; }
-		
-		//'manufacturer'
-		public Keyword getManufacturerKeyword_3() { return cManufacturerKeyword_3; }
-		
-		//manufacturer=EString
-		public Assignment getManufacturerAssignment_4() { return cManufacturerAssignment_4; }
-		
-		//EString
-		public RuleCall getManufacturerEStringParserRuleCall_4_0() { return cManufacturerEStringParserRuleCall_4_0; }
-		
-		//'model'
-		public Keyword getModelKeyword_5() { return cModelKeyword_5; }
-		
-		//model=EString
-		public Assignment getModelAssignment_6() { return cModelAssignment_6; }
-		
-		//EString
-		public RuleCall getModelEStringParserRuleCall_6_0() { return cModelEStringParserRuleCall_6_0; }
-		
-		//'ratedPowerKW'
-		public Keyword getRatedPowerKWKeyword_7() { return cRatedPowerKWKeyword_7; }
-		
-		//ratedPowerKW=EDouble
-		public Assignment getRatedPowerKWAssignment_8() { return cRatedPowerKWAssignment_8; }
-		
-		//EDouble
-		public RuleCall getRatedPowerKWEDoubleParserRuleCall_8_0() { return cRatedPowerKWEDoubleParserRuleCall_8_0; }
-		
-		//'minDCVoltage'
-		public Keyword getMinDCVoltageKeyword_9() { return cMinDCVoltageKeyword_9; }
-		
-		//minDCVoltage=EDouble
-		public Assignment getMinDCVoltageAssignment_10() { return cMinDCVoltageAssignment_10; }
-		
-		//EDouble
-		public RuleCall getMinDCVoltageEDoubleParserRuleCall_10_0() { return cMinDCVoltageEDoubleParserRuleCall_10_0; }
-		
-		//'maxDCVoltage'
-		public Keyword getMaxDCVoltageKeyword_11() { return cMaxDCVoltageKeyword_11; }
-		
-		//maxDCVoltage=EDouble
-		public Assignment getMaxDCVoltageAssignment_12() { return cMaxDCVoltageAssignment_12; }
-		
-		//EDouble
-		public RuleCall getMaxDCVoltageEDoubleParserRuleCall_12_0() { return cMaxDCVoltageEDoubleParserRuleCall_12_0; }
-		
-		//'}'
-		public Keyword getRightCurlyBracketKeyword_13() { return cRightCurlyBracketKeyword_13; }
-	}
-	public class HVACElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.HVAC");
-		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Keyword cHvacKeyword_0 = (Keyword)cGroup.eContents().get(0);
-		private final Assignment cIdAssignment_1 = (Assignment)cGroup.eContents().get(1);
-		private final RuleCall cIdIDTerminalRuleCall_1_0 = (RuleCall)cIdAssignment_1.eContents().get(0);
-		private final Keyword cLeftCurlyBracketKeyword_2 = (Keyword)cGroup.eContents().get(2);
-		private final Keyword cManufacturerKeyword_3 = (Keyword)cGroup.eContents().get(3);
-		private final Assignment cManufacturerAssignment_4 = (Assignment)cGroup.eContents().get(4);
-		private final RuleCall cManufacturerEStringParserRuleCall_4_0 = (RuleCall)cManufacturerAssignment_4.eContents().get(0);
-		private final Keyword cModelKeyword_5 = (Keyword)cGroup.eContents().get(5);
-		private final Assignment cModelAssignment_6 = (Assignment)cGroup.eContents().get(6);
-		private final RuleCall cModelEStringParserRuleCall_6_0 = (RuleCall)cModelAssignment_6.eContents().get(0);
-		private final Keyword cCoolingCapacityKWKeyword_7 = (Keyword)cGroup.eContents().get(7);
-		private final Assignment cCoolingCapacityKWAssignment_8 = (Assignment)cGroup.eContents().get(8);
-		private final RuleCall cCoolingCapacityKWEDoubleParserRuleCall_8_0 = (RuleCall)cCoolingCapacityKWAssignment_8.eContents().get(0);
-		private final Keyword cCoolingTypeKeyword_9 = (Keyword)cGroup.eContents().get(9);
-		private final Assignment cCoolingTypeAssignment_10 = (Assignment)cGroup.eContents().get(10);
-		private final RuleCall cCoolingTypeCoolingTypeEnumRuleCall_10_0 = (RuleCall)cCoolingTypeAssignment_10.eContents().get(0);
-		private final Keyword cRightCurlyBracketKeyword_11 = (Keyword)cGroup.eContents().get(11);
-		
-		//HVAC returns HVAC:
-		//    'hvac' id=ID
-		//    '{'
-		//        'manufacturer' manufacturer=EString
-		//        'model' model=EString
-		//        'coolingCapacityKW' coolingCapacityKW=EDouble
-		//        'coolingType' coolingType=CoolingType
-		//    '}';
-		@Override public ParserRule getRule() { return rule; }
-		
-		//'hvac' id=ID
-		//'{'
-		//    'manufacturer' manufacturer=EString
-		//    'model' model=EString
-		//    'coolingCapacityKW' coolingCapacityKW=EDouble
-		//    'coolingType' coolingType=CoolingType
-		//'}'
-		public Group getGroup() { return cGroup; }
-		
-		//'hvac'
-		public Keyword getHvacKeyword_0() { return cHvacKeyword_0; }
-		
-		//id=ID
-		public Assignment getIdAssignment_1() { return cIdAssignment_1; }
-		
-		//ID
-		public RuleCall getIdIDTerminalRuleCall_1_0() { return cIdIDTerminalRuleCall_1_0; }
-		
-		//'{'
-		public Keyword getLeftCurlyBracketKeyword_2() { return cLeftCurlyBracketKeyword_2; }
-		
-		//'manufacturer'
-		public Keyword getManufacturerKeyword_3() { return cManufacturerKeyword_3; }
-		
-		//manufacturer=EString
-		public Assignment getManufacturerAssignment_4() { return cManufacturerAssignment_4; }
-		
-		//EString
-		public RuleCall getManufacturerEStringParserRuleCall_4_0() { return cManufacturerEStringParserRuleCall_4_0; }
-		
-		//'model'
-		public Keyword getModelKeyword_5() { return cModelKeyword_5; }
-		
-		//model=EString
-		public Assignment getModelAssignment_6() { return cModelAssignment_6; }
-		
-		//EString
-		public RuleCall getModelEStringParserRuleCall_6_0() { return cModelEStringParserRuleCall_6_0; }
-		
-		//'coolingCapacityKW'
-		public Keyword getCoolingCapacityKWKeyword_7() { return cCoolingCapacityKWKeyword_7; }
-		
-		//coolingCapacityKW=EDouble
-		public Assignment getCoolingCapacityKWAssignment_8() { return cCoolingCapacityKWAssignment_8; }
-		
-		//EDouble
-		public RuleCall getCoolingCapacityKWEDoubleParserRuleCall_8_0() { return cCoolingCapacityKWEDoubleParserRuleCall_8_0; }
-		
-		//'coolingType'
-		public Keyword getCoolingTypeKeyword_9() { return cCoolingTypeKeyword_9; }
-		
-		//coolingType=CoolingType
-		public Assignment getCoolingTypeAssignment_10() { return cCoolingTypeAssignment_10; }
-		
-		//CoolingType
-		public RuleCall getCoolingTypeCoolingTypeEnumRuleCall_10_0() { return cCoolingTypeCoolingTypeEnumRuleCall_10_0; }
-		
-		//'}'
-		public Keyword getRightCurlyBracketKeyword_11() { return cRightCurlyBracketKeyword_11; }
+		public RuleCall getIDTerminalRuleCall_1() { return cIDTerminalRuleCall_1; }
 	}
 	public class EDoubleElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "org.example.bess.dsl.BESS.EDouble");
@@ -699,11 +1431,14 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final EnumLiteralDeclaration cNMCEnumLiteralDeclaration_1 = (EnumLiteralDeclaration)cAlternatives.eContents().get(1);
 		private final Keyword cNMCNMCKeyword_1_0 = (Keyword)cNMCEnumLiteralDeclaration_1.eContents().get(0);
 		
+		//// ENUMERATIONS
 		//enum BatteryChemistry returns BatteryChemistry:
-		//                LFP = 'LFP' | NMC = 'NMC';
+		//    LFP = 'LFP' |
+		//    NMC = 'NMC';
 		public EnumRule getRule() { return rule; }
 		
-		//LFP = 'LFP' | NMC = 'NMC'
+		//LFP = 'LFP' |
+		//NMC = 'NMC'
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
 		//LFP = 'LFP'
@@ -727,10 +1462,12 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cLIQUIDLIQUIDKeyword_1_0 = (Keyword)cLIQUIDEnumLiteralDeclaration_1.eContents().get(0);
 		
 		//enum CoolingType returns CoolingType:
-		//                AIR = 'AIR' | LIQUID = 'LIQUID';
+		//    AIR = 'AIR' |
+		//    LIQUID = 'LIQUID';
 		public EnumRule getRule() { return rule; }
 		
-		//AIR = 'AIR' | LIQUID = 'LIQUID'
+		//AIR = 'AIR' |
+		//LIQUID = 'LIQUID'
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
 		//AIR = 'AIR'
@@ -758,10 +1495,16 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cCONTROLCONTROLKeyword_3_0 = (Keyword)cCONTROLEnumLiteralDeclaration_3.eContents().get(0);
 		
 		//enum ConnectionType returns ConnectionType:
-		//                DC = 'DC' | AC = 'AC' | COMMUNICATION = 'COMMUNICATION' | CONTROL = 'CONTROL';
+		//    DC = 'DC' |
+		//    AC = 'AC' |
+		//    COMMUNICATION = 'COMMUNICATION' |
+		//    CONTROL = 'CONTROL';
 		public EnumRule getRule() { return rule; }
 		
-		//DC = 'DC' | AC = 'AC' | COMMUNICATION = 'COMMUNICATION' | CONTROL = 'CONTROL'
+		//DC = 'DC' |
+		//AC = 'AC' |
+		//COMMUNICATION = 'COMMUNICATION' |
+		//CONTROL = 'CONTROL'
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
 		//DC = 'DC'
@@ -789,14 +1532,21 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		public Keyword getCONTROLCONTROLKeyword_3_0() { return cCONTROLCONTROLKeyword_3_0; }
 	}
 	
+	private final ModelElements pModel;
 	private final BESSContainerElements pBESSContainer;
+	private final EquipmentLibraryElements pEquipmentLibrary;
+	private final EquipmentTypeElements pEquipmentType;
+	private final BatteryRackTypeElements pBatteryRackType;
+	private final BMSTypeElements pBMSType;
+	private final InverterTypeElements pInverterType;
+	private final HVACTypeElements pHVACType;
 	private final EquipmentElements pEquipment;
-	private final EStringElements pEString;
-	private final ConnectionElements pConnection;
 	private final BatteryRackElements pBatteryRack;
 	private final BMSElements pBMS;
 	private final InverterElements pInverter;
 	private final HVACElements pHVAC;
+	private final ConnectionElements pConnection;
+	private final EStringElements pEString;
 	private final EDoubleElements pEDouble;
 	private final BatteryChemistryElements eBatteryChemistry;
 	private final CoolingTypeElements eCoolingType;
@@ -811,14 +1561,21 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 			TerminalsGrammarAccess gaTerminals) {
 		this.grammar = internalFindGrammar(grammarProvider);
 		this.gaTerminals = gaTerminals;
+		this.pModel = new ModelElements();
 		this.pBESSContainer = new BESSContainerElements();
+		this.pEquipmentLibrary = new EquipmentLibraryElements();
+		this.pEquipmentType = new EquipmentTypeElements();
+		this.pBatteryRackType = new BatteryRackTypeElements();
+		this.pBMSType = new BMSTypeElements();
+		this.pInverterType = new InverterTypeElements();
+		this.pHVACType = new HVACTypeElements();
 		this.pEquipment = new EquipmentElements();
-		this.pEString = new EStringElements();
-		this.pConnection = new ConnectionElements();
 		this.pBatteryRack = new BatteryRackElements();
 		this.pBMS = new BMSElements();
 		this.pInverter = new InverterElements();
 		this.pHVAC = new HVACElements();
+		this.pConnection = new ConnectionElements();
+		this.pEString = new EStringElements();
 		this.pEDouble = new EDoubleElements();
 		this.eBatteryChemistry = new BatteryChemistryElements();
 		this.eCoolingType = new CoolingTypeElements();
@@ -852,6 +1609,18 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 
 	
+	//// ROOT MODEL
+	//Model returns ecore::EObject:
+	//    BESSContainer | EquipmentLibrary;
+	public ModelElements getModelAccess() {
+		return pModel;
+	}
+	
+	public ParserRule getModelRule() {
+		return getModelAccess().getRule();
+	}
+	
+	//// CONTAINER
 	//BESSContainer returns BESSContainer:
 	//    {BESSContainer}
 	//    'container' name=ID
@@ -869,6 +1638,102 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getBESSContainerAccess().getRule();
 	}
 	
+	//// EQUIPMENT LIBRARY
+	//EquipmentLibrary returns EquipmentLibrary:
+	//    {EquipmentLibrary}
+	//    'library' name=ID
+	//    '{'
+	//        types+=EquipmentType*
+	//    '}';
+	public EquipmentLibraryElements getEquipmentLibraryAccess() {
+		return pEquipmentLibrary;
+	}
+	
+	public ParserRule getEquipmentLibraryRule() {
+		return getEquipmentLibraryAccess().getRule();
+	}
+	
+	//EquipmentType returns EquipmentType:
+	//    BatteryRackType |
+	//    BMSType |
+	//    InverterType |
+	//    HVACType;
+	public EquipmentTypeElements getEquipmentTypeAccess() {
+		return pEquipmentType;
+	}
+	
+	public ParserRule getEquipmentTypeRule() {
+		return getEquipmentTypeAccess().getRule();
+	}
+	
+	//// EQUIPMENT SPECIFICATIONS
+	//BatteryRackType returns BatteryRackType:
+	//    'batteryRackType' name=ID
+	//    '{'
+	//        'manufacturer' manufacturer=EString
+	//        'model' model=EString
+	//        'capacityKWh' capacityKWh=EDouble
+	//        'minVoltage' minVoltage=EDouble
+	//        'chemistry' chemistry=BatteryChemistry
+	//        'maxVoltage' maxVoltage=EDouble
+	//    '}';
+	public BatteryRackTypeElements getBatteryRackTypeAccess() {
+		return pBatteryRackType;
+	}
+	
+	public ParserRule getBatteryRackTypeRule() {
+		return getBatteryRackTypeAccess().getRule();
+	}
+	
+	//BMSType returns BMSType:
+	//    'bmsType' name=ID
+	//    '{'
+	//        'manufacturer' manufacturer=EString
+	//        'model' model=EString
+	//        'protocol' protocol=EString
+	//    '}';
+	public BMSTypeElements getBMSTypeAccess() {
+		return pBMSType;
+	}
+	
+	public ParserRule getBMSTypeRule() {
+		return getBMSTypeAccess().getRule();
+	}
+	
+	//InverterType returns InverterType:
+	//    'inverterType' name=ID
+	//    '{'
+	//        'manufacturer' manufacturer=EString
+	//        'model' model=EString
+	//        'ratedPowerKW' ratedPowerKW=EDouble
+	//        'minDCVoltage' minDCVoltage=EDouble
+	//        'maxDCVoltage' maxDCVoltage=EDouble
+	//    '}';
+	public InverterTypeElements getInverterTypeAccess() {
+		return pInverterType;
+	}
+	
+	public ParserRule getInverterTypeRule() {
+		return getInverterTypeAccess().getRule();
+	}
+	
+	//HVACType returns HVACType:
+	//    'hvacType' name=ID
+	//    '{'
+	//        'manufacturer' manufacturer=EString
+	//        'model' model=EString
+	//        'coolingCapacityKW' coolingCapacityKW=EDouble
+	//        'coolingType' coolingType=CoolingType
+	//    '}';
+	public HVACTypeElements getHVACTypeAccess() {
+		return pHVACType;
+	}
+	
+	public ParserRule getHVACTypeRule() {
+		return getHVACTypeAccess().getRule();
+	}
+	
+	//// EQUIPMENT INSTANCES
 	//Equipment returns Equipment:
 	//    BatteryRack | BMS | Inverter | HVAC;
 	public EquipmentElements getEquipmentAccess() {
@@ -879,16 +1744,95 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getEquipmentAccess().getRule();
 	}
 	
-	//EString returns ecore::EString:
-	//    STRING | ID;
-	public EStringElements getEStringAccess() {
-		return pEString;
+	//// Battery rack: library reference
+	//BatteryRack returns BatteryRack:
+	//    'batteryRack' id=ID
+	//    (
+	//        'type' type=[BatteryRackType|EString]
+	//        'bms' bms=[BMS|EString]
+	//        |
+	//        '{'
+	//            'manufacturer' manufacturer=EString
+	//            'model' model=EString
+	//            'capacityKWh' capacityKWh=EDouble
+	//            'minVoltage' minVoltage=EDouble
+	//            'chemistry' chemistry=BatteryChemistry
+	//            'maxVoltage' maxVoltage=EDouble
+	//            'bms' bms=[BMS|EString]
+	//        '}'
+	//    );
+	public BatteryRackElements getBatteryRackAccess() {
+		return pBatteryRack;
 	}
 	
-	public ParserRule getEStringRule() {
-		return getEStringAccess().getRule();
+	public ParserRule getBatteryRackRule() {
+		return getBatteryRackAccess().getRule();
 	}
 	
+	//// BMS: library reference
+	//BMS returns BMS:
+	//    'bms' id=ID
+	//    (
+	//        'type' type=[BMSType|EString]
+	//        |
+	//        '{'
+	//            'manufacturer' manufacturer=EString
+	//            'model' model=EString
+	//            'protocol' protocol=EString
+	//        '}'
+	//    );
+	public BMSElements getBMSAccess() {
+		return pBMS;
+	}
+	
+	public ParserRule getBMSRule() {
+		return getBMSAccess().getRule();
+	}
+	
+	//// Inverter: library reference
+	//Inverter returns Inverter:
+	//    'inverter' id=ID
+	//    (
+	//        'type' type=[InverterType|EString]
+	//        |
+	//        '{'
+	//            'manufacturer' manufacturer=EString
+	//            'model' model=EString
+	//            'ratedPowerKW' ratedPowerKW=EDouble
+	//            'minDCVoltage' minDCVoltage=EDouble
+	//            'maxDCVoltage' maxDCVoltage=EDouble
+	//        '}'
+	//    );
+	public InverterElements getInverterAccess() {
+		return pInverter;
+	}
+	
+	public ParserRule getInverterRule() {
+		return getInverterAccess().getRule();
+	}
+	
+	//// HVAC: library reference
+	//HVAC returns HVAC:
+	//    'hvac' id=ID
+	//    (
+	//        'type' type=[HVACType|EString]
+	//        |
+	//        '{'
+	//            'manufacturer' manufacturer=EString
+	//            'model' model=EString
+	//            'coolingCapacityKW' coolingCapacityKW=EDouble
+	//            'coolingType' coolingType=CoolingType
+	//        '}'
+	//    );
+	public HVACElements getHVACAccess() {
+		return pHVAC;
+	}
+	
+	public ParserRule getHVACRule() {
+		return getHVACAccess().getRule();
+	}
+	
+	//// CONNECTIONS
 	//Connection returns Connection:
 	//    'connection' id=ID
 	//    '{'
@@ -904,71 +1848,15 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getConnectionAccess().getRule();
 	}
 	
-	//BatteryRack returns BatteryRack:
-	//    'batteryRack' id=ID
-	//    '{'
-	//        'manufacturer' manufacturer=EString
-	//        'model' model=EString
-	//        'capacityKWh' capacityKWh=EDouble
-	//        'minVoltage' minVoltage=EDouble
-	//        'chemistry' chemistry=BatteryChemistry
-	//        'maxVoltage' maxVoltage=EDouble
-	//        'bms' bms=[BMS|EString]
-	//    '}';
-	public BatteryRackElements getBatteryRackAccess() {
-		return pBatteryRack;
+	//// DATA TYPES
+	//EString returns ecore::EString:
+	//    STRING | ID;
+	public EStringElements getEStringAccess() {
+		return pEString;
 	}
 	
-	public ParserRule getBatteryRackRule() {
-		return getBatteryRackAccess().getRule();
-	}
-	
-	//BMS returns BMS:
-	//    'bms' id=ID
-	//    '{'
-	//        'manufacturer' manufacturer=EString
-	//        'model' model=EString
-	//        'protocol' protocol=EString
-	//    '}';
-	public BMSElements getBMSAccess() {
-		return pBMS;
-	}
-	
-	public ParserRule getBMSRule() {
-		return getBMSAccess().getRule();
-	}
-	
-	//Inverter returns Inverter:
-	//    'inverter' id=ID
-	//    '{'
-	//        'manufacturer' manufacturer=EString
-	//        'model' model=EString
-	//        'ratedPowerKW' ratedPowerKW=EDouble
-	//        'minDCVoltage' minDCVoltage=EDouble
-	//        'maxDCVoltage' maxDCVoltage=EDouble
-	//    '}';
-	public InverterElements getInverterAccess() {
-		return pInverter;
-	}
-	
-	public ParserRule getInverterRule() {
-		return getInverterAccess().getRule();
-	}
-	
-	//HVAC returns HVAC:
-	//    'hvac' id=ID
-	//    '{'
-	//        'manufacturer' manufacturer=EString
-	//        'model' model=EString
-	//        'coolingCapacityKW' coolingCapacityKW=EDouble
-	//        'coolingType' coolingType=CoolingType
-	//    '}';
-	public HVACElements getHVACAccess() {
-		return pHVAC;
-	}
-	
-	public ParserRule getHVACRule() {
-		return getHVACAccess().getRule();
+	public ParserRule getEStringRule() {
+		return getEStringAccess().getRule();
 	}
 	
 	//EDouble returns ecore::EDouble:
@@ -981,8 +1869,10 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getEDoubleAccess().getRule();
 	}
 	
+	//// ENUMERATIONS
 	//enum BatteryChemistry returns BatteryChemistry:
-	//                LFP = 'LFP' | NMC = 'NMC';
+	//    LFP = 'LFP' |
+	//    NMC = 'NMC';
 	public BatteryChemistryElements getBatteryChemistryAccess() {
 		return eBatteryChemistry;
 	}
@@ -992,7 +1882,8 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	//enum CoolingType returns CoolingType:
-	//                AIR = 'AIR' | LIQUID = 'LIQUID';
+	//    AIR = 'AIR' |
+	//    LIQUID = 'LIQUID';
 	public CoolingTypeElements getCoolingTypeAccess() {
 		return eCoolingType;
 	}
@@ -1002,7 +1893,10 @@ public class BESSGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	//enum ConnectionType returns ConnectionType:
-	//                DC = 'DC' | AC = 'AC' | COMMUNICATION = 'COMMUNICATION' | CONTROL = 'CONTROL';
+	//    DC = 'DC' |
+	//    AC = 'AC' |
+	//    COMMUNICATION = 'COMMUNICATION' |
+	//    CONTROL = 'CONTROL';
 	public ConnectionTypeElements getConnectionTypeAccess() {
 		return eConnectionType;
 	}

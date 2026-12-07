@@ -1,4 +1,5 @@
 digraph BESS {
+
     graph [
         label="Voyager1",
         labelloc="t",
@@ -23,33 +24,47 @@ digraph BESS {
         penwidth=2
     ];
 
+
     "BMS1" [
         label="BMS1\nBMS\nCAN",
         fillcolor="#E9D5FF"
     ];
+
+
     "Rack1" [
         label="Rack1\nBattery Rack\n100.0 kWh\nLFP\n600.0 - 850.0 V",
         fillcolor="#BBF7D0"
     ];
+
+
     "INV1" [
         label="INV1\nInverter\nEPC Power PD500\n500.0 kW",
         fillcolor="#BFDBFE"
     ];
+
+
     "HVAC1" [
         label="HVAC1\nHVAC\n20.0 kW\nAIR",
         fillcolor="#CFFAFE"
     ];
+
+
 
     "Rack1" -> "INV1" [
         label="DC",
         color="#DC2626",
         dir=none
     ];
+
+
     "BMS1" -> "INV1" [
         label="COMMUNICATION",
         color="#9333EA",
         dir=none
     ];
+
+
+
 
     "Rack1" -> "BMS1" [
         label="BMS",
@@ -57,4 +72,6 @@ digraph BESS {
         color="gray",
         dir=none
     ];
+
+
 }

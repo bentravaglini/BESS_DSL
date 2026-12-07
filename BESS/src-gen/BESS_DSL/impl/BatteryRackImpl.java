@@ -7,6 +7,7 @@ import BESS_DSL.BMS;
 import BESS_DSL.BatteryChemistry;
 import BESS_DSL.BatteryRack;
 
+import BESS_DSL.BatteryRackType;
 import org.eclipse.emf.common.notify.Notification;
 
 import org.eclipse.emf.ecore.EClass;
@@ -27,6 +28,7 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  *   <li>{@link BESS_DSL.impl.BatteryRackImpl#getChemistry <em>Chemistry</em>}</li>
  *   <li>{@link BESS_DSL.impl.BatteryRackImpl#getBms <em>Bms</em>}</li>
  *   <li>{@link BESS_DSL.impl.BatteryRackImpl#getMaxVoltage <em>Max Voltage</em>}</li>
+ *   <li>{@link BESS_DSL.impl.BatteryRackImpl#getType <em>Type</em>}</li>
  * </ul>
  *
  * @generated
@@ -121,6 +123,16 @@ public class BatteryRackImpl extends EquipmentImpl implements BatteryRack {
 	 * @ordered
 	 */
 	protected double maxVoltage = MAX_VOLTAGE_EDEFAULT;
+
+	/**
+	 * The cached value of the '{@link #getType() <em>Type</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getType()
+	 * @generated
+	 * @ordered
+	 */
+	protected BatteryRackType type;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -284,6 +296,47 @@ public class BatteryRackImpl extends EquipmentImpl implements BatteryRack {
 	 * @generated
 	 */
 	@Override
+	public BatteryRackType getType() {
+		if (type != null && type.eIsProxy()) {
+			InternalEObject oldType = (InternalEObject) type;
+			type = (BatteryRackType) eResolveProxy(oldType);
+			if (type != oldType) {
+				if (eNotificationRequired())
+					eNotify(new ENotificationImpl(this, Notification.RESOLVE, BESSPackage.BATTERY_RACK__TYPE, oldType,
+							type));
+			}
+		}
+		return type;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public BatteryRackType basicGetType() {
+		return type;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setType(BatteryRackType newType) {
+		BatteryRackType oldType = type;
+		type = newType;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, BESSPackage.BATTERY_RACK__TYPE, oldType, type));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 		case BESSPackage.BATTERY_RACK__CAPACITY_KWH:
@@ -298,6 +351,10 @@ public class BatteryRackImpl extends EquipmentImpl implements BatteryRack {
 			return basicGetBms();
 		case BESSPackage.BATTERY_RACK__MAX_VOLTAGE:
 			return getMaxVoltage();
+		case BESSPackage.BATTERY_RACK__TYPE:
+			if (resolve)
+				return getType();
+			return basicGetType();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -324,6 +381,9 @@ public class BatteryRackImpl extends EquipmentImpl implements BatteryRack {
 			return;
 		case BESSPackage.BATTERY_RACK__MAX_VOLTAGE:
 			setMaxVoltage((Double) newValue);
+			return;
+		case BESSPackage.BATTERY_RACK__TYPE:
+			setType((BatteryRackType) newValue);
 			return;
 		}
 		super.eSet(featureID, newValue);
@@ -352,6 +412,9 @@ public class BatteryRackImpl extends EquipmentImpl implements BatteryRack {
 		case BESSPackage.BATTERY_RACK__MAX_VOLTAGE:
 			setMaxVoltage(MAX_VOLTAGE_EDEFAULT);
 			return;
+		case BESSPackage.BATTERY_RACK__TYPE:
+			setType((BatteryRackType) null);
+			return;
 		}
 		super.eUnset(featureID);
 	}
@@ -374,6 +437,8 @@ public class BatteryRackImpl extends EquipmentImpl implements BatteryRack {
 			return bms != null;
 		case BESSPackage.BATTERY_RACK__MAX_VOLTAGE:
 			return maxVoltage != MAX_VOLTAGE_EDEFAULT;
+		case BESSPackage.BATTERY_RACK__TYPE:
+			return type != null;
 		}
 		return super.eIsSet(featureID);
 	}

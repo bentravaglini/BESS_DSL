@@ -4,46 +4,14 @@
 
 container SmallAirCooled {
 
-    bms S_BMS1 {
-        manufacturer "Example Manufacturer"
-        model "BMS-C100"
-        protocol "CAN"
-    }
+    bms S_BMS1 type LIB_BMS_CAN
 
-    batteryRack S_Rack1 {
-        manufacturer "Example Manufacturer"
-        model "BR-LFP-215"
-        capacityKWh 215.0
-        minVoltage 600.0
-        chemistry LFP
-        maxVoltage 850.0
-        bms S_BMS1
-    }
+    batteryRack S_Rack1 type LIB_RACK_LFP_1000V bms S_BMS1
+    batteryRack S_Rack2 type LIB_RACK_LFP_1000V bms S_BMS1
 
-    batteryRack S_Rack2 {
-        manufacturer "Example Manufacturer"
-        model "BR-LFP-215"
-        capacityKWh 215.0
-        minVoltage 600.0
-        chemistry LFP
-        maxVoltage 850.0
-        bms S_BMS1
-    }
+    inverter S_INV1 type LIB_INV_250KW
 
-    inverter S_INV1 {
-        manufacturer "Example Manufacturer"
-        model "PCS-250"
-        ratedPowerKW 250.0
-        minDCVoltage 550.0
-        maxDCVoltage 1000.0
-    }
-
-    hvac S_HVAC1 {
-        manufacturer "Example Manufacturer"
-        model "AC-20"
-        coolingCapacityKW 20.0
-        coolingType AIR
-    }
+    hvac S_HVAC1 type LIB_HVAC_AIR_20KW
 
     connection S_DC1 {
         connectionType DC

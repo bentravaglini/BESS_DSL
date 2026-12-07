@@ -16,6 +16,7 @@ package BESS_DSL;
  *   <li>{@link BESS_DSL.BatteryRack#getChemistry <em>Chemistry</em>}</li>
  *   <li>{@link BESS_DSL.BatteryRack#getBms <em>Bms</em>}</li>
  *   <li>{@link BESS_DSL.BatteryRack#getMaxVoltage <em>Max Voltage</em>}</li>
+ *   <li>{@link BESS_DSL.BatteryRack#getType <em>Type</em>}</li>
  * </ul>
  *
  * @see BESS_DSL.BESSPackage#getBatteryRack()
@@ -30,7 +31,7 @@ public interface BatteryRack extends Equipment {
 	 * @return the value of the '<em>Capacity KWh</em>' attribute.
 	 * @see #setCapacityKWh(double)
 	 * @see BESS_DSL.BESSPackage#getBatteryRack_CapacityKWh()
-	 * @model required="true"
+	 * @model
 	 * @generated
 	 */
 	double getCapacityKWh();
@@ -52,7 +53,7 @@ public interface BatteryRack extends Equipment {
 	 * @return the value of the '<em>Min Voltage</em>' attribute.
 	 * @see #setMinVoltage(double)
 	 * @see BESS_DSL.BESSPackage#getBatteryRack_MinVoltage()
-	 * @model required="true"
+	 * @model
 	 * @generated
 	 */
 	double getMinVoltage();
@@ -76,7 +77,7 @@ public interface BatteryRack extends Equipment {
 	 * @see BESS_DSL.BatteryChemistry
 	 * @see #setChemistry(BatteryChemistry)
 	 * @see BESS_DSL.BESSPackage#getBatteryRack_Chemistry()
-	 * @model required="true"
+	 * @model
 	 * @generated
 	 */
 	BatteryChemistry getChemistry();
@@ -121,7 +122,7 @@ public interface BatteryRack extends Equipment {
 	 * @return the value of the '<em>Max Voltage</em>' attribute.
 	 * @see #setMaxVoltage(double)
 	 * @see BESS_DSL.BESSPackage#getBatteryRack_MaxVoltage()
-	 * @model required="true"
+	 * @model
 	 * @generated
 	 */
 	double getMaxVoltage();
@@ -135,5 +136,27 @@ public interface BatteryRack extends Equipment {
 	 * @generated
 	 */
 	void setMaxVoltage(double value);
+
+	/**
+	 * Returns the value of the '<em><b>Type</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Type</em>' reference.
+	 * @see #setType(BatteryRackType)
+	 * @see BESS_DSL.BESSPackage#getBatteryRack_Type()
+	 * @model
+	 * @generated
+	 */
+	BatteryRackType getType();
+
+	/**
+	 * Sets the value of the '{@link BESS_DSL.BatteryRack#getType <em>Type</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Type</em>' reference.
+	 * @see #getType()
+	 * @generated
+	 */
+	void setType(BatteryRackType value);
 
 } // BatteryRack

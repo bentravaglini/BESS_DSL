@@ -123,6 +123,56 @@ public class BESSSwitch<T> extends Switch<T> {
 				result = defaultCase(theEObject);
 			return result;
 		}
+		case BESSPackage.EQUIPMENT_TYPE: {
+			EquipmentType equipmentType = (EquipmentType) theEObject;
+			T result = caseEquipmentType(equipmentType);
+			if (result == null)
+				result = defaultCase(theEObject);
+			return result;
+		}
+		case BESSPackage.BATTERY_RACK_TYPE: {
+			BatteryRackType batteryRackType = (BatteryRackType) theEObject;
+			T result = caseBatteryRackType(batteryRackType);
+			if (result == null)
+				result = caseEquipmentType(batteryRackType);
+			if (result == null)
+				result = defaultCase(theEObject);
+			return result;
+		}
+		case BESSPackage.BMS_TYPE: {
+			BMSType bmsType = (BMSType) theEObject;
+			T result = caseBMSType(bmsType);
+			if (result == null)
+				result = caseEquipmentType(bmsType);
+			if (result == null)
+				result = defaultCase(theEObject);
+			return result;
+		}
+		case BESSPackage.INVERTER_TYPE: {
+			InverterType inverterType = (InverterType) theEObject;
+			T result = caseInverterType(inverterType);
+			if (result == null)
+				result = caseEquipmentType(inverterType);
+			if (result == null)
+				result = defaultCase(theEObject);
+			return result;
+		}
+		case BESSPackage.HVAC_TYPE: {
+			HVACType hvacType = (HVACType) theEObject;
+			T result = caseHVACType(hvacType);
+			if (result == null)
+				result = caseEquipmentType(hvacType);
+			if (result == null)
+				result = defaultCase(theEObject);
+			return result;
+		}
+		case BESSPackage.EQUIPMENT_LIBRARY: {
+			EquipmentLibrary equipmentLibrary = (EquipmentLibrary) theEObject;
+			T result = caseEquipmentLibrary(equipmentLibrary);
+			if (result == null)
+				result = defaultCase(theEObject);
+			return result;
+		}
 		default:
 			return defaultCase(theEObject);
 		}
@@ -230,6 +280,96 @@ public class BESSSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseConnection(Connection object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Equipment Type</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Equipment Type</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseEquipmentType(EquipmentType object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Battery Rack Type</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Battery Rack Type</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseBatteryRackType(BatteryRackType object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>BMS Type</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>BMS Type</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseBMSType(BMSType object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Inverter Type</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Inverter Type</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseInverterType(InverterType object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>HVAC Type</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>HVAC Type</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseHVACType(HVACType object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Equipment Library</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Equipment Library</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseEquipmentLibrary(EquipmentLibrary object) {
 		return null;
 	}
 

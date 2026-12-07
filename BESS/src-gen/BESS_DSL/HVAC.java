@@ -13,6 +13,7 @@ package BESS_DSL;
  * <ul>
  *   <li>{@link BESS_DSL.HVAC#getCoolingCapacityKW <em>Cooling Capacity KW</em>}</li>
  *   <li>{@link BESS_DSL.HVAC#getCoolingType <em>Cooling Type</em>}</li>
+ *   <li>{@link BESS_DSL.HVAC#getType <em>Type</em>}</li>
  * </ul>
  *
  * @see BESS_DSL.BESSPackage#getHVAC()
@@ -27,7 +28,7 @@ public interface HVAC extends Equipment {
 	 * @return the value of the '<em>Cooling Capacity KW</em>' attribute.
 	 * @see #setCoolingCapacityKW(double)
 	 * @see BESS_DSL.BESSPackage#getHVAC_CoolingCapacityKW()
-	 * @model required="true"
+	 * @model
 	 * @generated
 	 */
 	double getCoolingCapacityKW();
@@ -51,7 +52,7 @@ public interface HVAC extends Equipment {
 	 * @see BESS_DSL.CoolingType
 	 * @see #setCoolingType(CoolingType)
 	 * @see BESS_DSL.BESSPackage#getHVAC_CoolingType()
-	 * @model required="true"
+	 * @model
 	 * @generated
 	 */
 	CoolingType getCoolingType();
@@ -66,5 +67,27 @@ public interface HVAC extends Equipment {
 	 * @generated
 	 */
 	void setCoolingType(CoolingType value);
+
+	/**
+	 * Returns the value of the '<em><b>Type</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Type</em>' reference.
+	 * @see #setType(HVACType)
+	 * @see BESS_DSL.BESSPackage#getHVAC_Type()
+	 * @model
+	 * @generated
+	 */
+	HVACType getType();
+
+	/**
+	 * Sets the value of the '{@link BESS_DSL.HVAC#getType <em>Type</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Type</em>' reference.
+	 * @see #getType()
+	 * @generated
+	 */
+	void setType(HVACType value);
 
 } // HVAC

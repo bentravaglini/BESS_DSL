@@ -2,14 +2,19 @@ package org.example.bess.dsl.generator;
 
 import BESS_DSL.BESSContainer;
 import BESS_DSL.BMS;
+import BESS_DSL.BMSType;
 import BESS_DSL.BatteryChemistry;
 import BESS_DSL.BatteryRack;
+import BESS_DSL.BatteryRackType;
 import BESS_DSL.Connection;
 import BESS_DSL.ConnectionType;
 import BESS_DSL.CoolingType;
 import BESS_DSL.Equipment;
+import BESS_DSL.EquipmentType;
 import BESS_DSL.HVAC;
+import BESS_DSL.HVACType;
 import BESS_DSL.Inverter;
+import BESS_DSL.InverterType;
 import com.google.common.collect.Iterables;
 import java.io.ByteArrayInputStream;
 import java.io.OutputStream;
@@ -27,6 +32,143 @@ import org.eclipse.xtext.xbase.lib.IterableExtensions;
 
 @SuppressWarnings("all")
 public class BESSGenerator extends AbstractGenerator {
+  public EquipmentType getSpecification(final Equipment equipment) {
+    EquipmentType _switchResult = null;
+    boolean _matched = false;
+    if (equipment instanceof BatteryRack) {
+      _matched=true;
+      _switchResult = ((BatteryRack)equipment).getType();
+    }
+    if (!_matched) {
+      if (equipment instanceof BMS) {
+        _matched=true;
+        _switchResult = ((BMS)equipment).getType();
+      }
+    }
+    if (!_matched) {
+      if (equipment instanceof Inverter) {
+        _matched=true;
+        _switchResult = ((Inverter)equipment).getType();
+      }
+    }
+    if (!_matched) {
+      if (equipment instanceof HVAC) {
+        _matched=true;
+        _switchResult = ((HVAC)equipment).getType();
+      }
+    }
+    if (!_matched) {
+      _switchResult = null;
+    }
+    return _switchResult;
+  }
+
+  public String getManufacturer(final Equipment equipment) {
+    final EquipmentType specification = this.getSpecification(equipment);
+    if ((specification != null)) {
+      return specification.getManufacturer();
+    }
+    return equipment.getManufacturer();
+  }
+
+  public String getModel(final Equipment equipment) {
+    final EquipmentType specification = this.getSpecification(equipment);
+    if ((specification != null)) {
+      return specification.getModel();
+    }
+    return equipment.getModel();
+  }
+
+  public double getBatteryCapacity(final BatteryRack rack) {
+    BatteryRackType _type = rack.getType();
+    boolean _tripleNotEquals = (_type != null);
+    if (_tripleNotEquals) {
+      return rack.getType().getCapacityKWh();
+    }
+    return rack.getCapacityKWh();
+  }
+
+  public double getBatteryMinVoltage(final BatteryRack rack) {
+    BatteryRackType _type = rack.getType();
+    boolean _tripleNotEquals = (_type != null);
+    if (_tripleNotEquals) {
+      return rack.getType().getMinVoltage();
+    }
+    return rack.getMinVoltage();
+  }
+
+  public double getBatteryMaxVoltage(final BatteryRack rack) {
+    BatteryRackType _type = rack.getType();
+    boolean _tripleNotEquals = (_type != null);
+    if (_tripleNotEquals) {
+      return rack.getType().getMaxVoltage();
+    }
+    return rack.getMaxVoltage();
+  }
+
+  public BatteryChemistry getBatteryChemistry(final BatteryRack rack) {
+    BatteryRackType _type = rack.getType();
+    boolean _tripleNotEquals = (_type != null);
+    if (_tripleNotEquals) {
+      return rack.getType().getChemistry();
+    }
+    return rack.getChemistry();
+  }
+
+  public String getBMSProtocol(final BMS bms) {
+    BMSType _type = bms.getType();
+    boolean _tripleNotEquals = (_type != null);
+    if (_tripleNotEquals) {
+      return bms.getType().getProtocol();
+    }
+    return bms.getProtocol();
+  }
+
+  public double getInverterPower(final Inverter inverter) {
+    InverterType _type = inverter.getType();
+    boolean _tripleNotEquals = (_type != null);
+    if (_tripleNotEquals) {
+      return inverter.getType().getRatedPowerKW();
+    }
+    return inverter.getRatedPowerKW();
+  }
+
+  public double getInverterMinVoltage(final Inverter inverter) {
+    InverterType _type = inverter.getType();
+    boolean _tripleNotEquals = (_type != null);
+    if (_tripleNotEquals) {
+      return inverter.getType().getMinDCVoltage();
+    }
+    return inverter.getMinDCVoltage();
+  }
+
+  public double getInverterMaxVoltage(final Inverter inverter) {
+    InverterType _type = inverter.getType();
+    boolean _tripleNotEquals = (_type != null);
+    if (_tripleNotEquals) {
+      return inverter.getType().getMaxDCVoltage();
+    }
+    return inverter.getMaxDCVoltage();
+  }
+
+  public double getHVACCapacity(final HVAC hvac) {
+    HVACType _type = hvac.getType();
+    boolean _tripleNotEquals = (_type != null);
+    if (_tripleNotEquals) {
+      return hvac.getType().getCoolingCapacityKW();
+    }
+    return hvac.getCoolingCapacityKW();
+  }
+
+  public CoolingType getHVACCoolingType(final HVAC hvac) {
+    HVACType _type = hvac.getType();
+    boolean _tripleNotEquals = (_type != null);
+    if (_tripleNotEquals) {
+      return hvac.getType().getCoolingType();
+    }
+    return hvac.getCoolingType();
+  }
+
   @Override
   public void doGenerate(final Resource resource, final IFileSystemAccess2 fsa, final IGeneratorContext context) {
     Iterable<BESSContainer> _filter = Iterables.<BESSContainer>filter(resource.getContents(), BESSContainer.class);
@@ -34,10 +176,12 @@ public class BESSGenerator extends AbstractGenerator {
       {
         String _name = container.getName();
         String _plus = (_name + "_summary.txt");
-        fsa.generateFile(_plus, this.generateSummary(container));
+        fsa.generateFile(_plus, 
+          this.generateSummary(container));
         String _name_1 = container.getName();
         String _plus_1 = (_name_1 + ".json");
-        fsa.generateFile(_plus_1, this.generateJSON(container));
+        fsa.generateFile(_plus_1, 
+          this.generateJSON(container));
         final String diagram = this.generateDiagram(container).toString();
         String _name_2 = container.getName();
         String _plus_2 = (_name_2 + ".dot");
@@ -86,8 +230,8 @@ public class BESSGenerator extends AbstractGenerator {
     _builder.newLine();
     _builder.append("Total Battery Capacity: ");
     final Function2<Double, BatteryRack, Double> _function = (Double total, BatteryRack rack) -> {
-      double _capacityKWh = rack.getCapacityKWh();
-      return Double.valueOf(((total).doubleValue() + _capacityKWh));
+      double _batteryCapacity = this.getBatteryCapacity(rack);
+      return Double.valueOf(((total).doubleValue() + _batteryCapacity));
     };
     Double _fold = IterableExtensions.<BatteryRack, Double>fold(Iterables.<BatteryRack>filter(container.getEquipment(), BatteryRack.class), Double.valueOf(0.0), _function);
     _builder.append(_fold);
@@ -95,8 +239,8 @@ public class BESSGenerator extends AbstractGenerator {
     _builder.newLineIfNotEmpty();
     _builder.append("Total Inverter Power: ");
     final Function2<Double, Inverter, Double> _function_1 = (Double total, Inverter inverter) -> {
-      double _ratedPowerKW = inverter.getRatedPowerKW();
-      return Double.valueOf(((total).doubleValue() + _ratedPowerKW));
+      double _inverterPower = this.getInverterPower(inverter);
+      return Double.valueOf(((total).doubleValue() + _inverterPower));
     };
     Double _fold_1 = IterableExtensions.<Inverter, Double>fold(Iterables.<Inverter>filter(container.getEquipment(), Inverter.class), Double.valueOf(0.0), _function_1);
     _builder.append(_fold_1);
@@ -104,8 +248,8 @@ public class BESSGenerator extends AbstractGenerator {
     _builder.newLineIfNotEmpty();
     _builder.append("Total Cooling Capacity: ");
     final Function2<Double, HVAC, Double> _function_2 = (Double total, HVAC hvac) -> {
-      double _coolingCapacityKW = hvac.getCoolingCapacityKW();
-      return Double.valueOf(((total).doubleValue() + _coolingCapacityKW));
+      double _hVACCapacity = this.getHVACCapacity(hvac);
+      return Double.valueOf(((total).doubleValue() + _hVACCapacity));
     };
     Double _fold_2 = IterableExtensions.<HVAC, Double>fold(Iterables.<HVAC>filter(container.getEquipment(), HVAC.class), Double.valueOf(0.0), _function_2);
     _builder.append(_fold_2);
@@ -129,13 +273,26 @@ public class BESSGenerator extends AbstractGenerator {
         _builder.append(_name_1);
         _builder.newLineIfNotEmpty();
         _builder.append("Manufacturer: ");
-        String _manufacturer = equipment.getManufacturer();
+        String _manufacturer = this.getManufacturer(equipment);
         _builder.append(_manufacturer);
         _builder.newLineIfNotEmpty();
         _builder.append("Model: ");
-        String _model = equipment.getModel();
+        String _model = this.getModel(equipment);
         _builder.append(_model);
         _builder.newLineIfNotEmpty();
+        {
+          EquipmentType _specification = this.getSpecification(equipment);
+          boolean _tripleNotEquals = (_specification != null);
+          if (_tripleNotEquals) {
+            _builder.append("Library Specification: ");
+            String _name_2 = this.getSpecification(equipment).getName();
+            _builder.append(_name_2);
+            _builder.newLineIfNotEmpty();
+          } else {
+            _builder.append("Library Specification: Manually defined");
+            _builder.newLine();
+          }
+        }
         _builder.newLine();
       }
     }
@@ -247,13 +404,13 @@ public class BESSGenerator extends AbstractGenerator {
     _builder.newLineIfNotEmpty();
     _builder.append("    ");
     _builder.append("\"manufacturer\": ");
-    String _jsonString_1 = this.jsonString(equipment.getManufacturer());
+    String _jsonString_1 = this.jsonString(this.getManufacturer(equipment));
     _builder.append(_jsonString_1, "    ");
     _builder.append(",");
     _builder.newLineIfNotEmpty();
     _builder.append("    ");
     _builder.append("\"model\": ");
-    String _jsonString_2 = this.jsonString(equipment.getModel());
+    String _jsonString_2 = this.jsonString(this.getModel(equipment));
     _builder.append(_jsonString_2, "    ");
     _builder.append(",");
     _builder.newLineIfNotEmpty();
@@ -266,22 +423,22 @@ public class BESSGenerator extends AbstractGenerator {
       _builder_1.append("\"type\": \"BatteryRack\",");
       _builder_1.newLine();
       _builder_1.append("\"capacityKWh\": ");
-      double _capacityKWh = ((BatteryRack)equipment).getCapacityKWh();
-      _builder_1.append(_capacityKWh);
+      double _batteryCapacity = this.getBatteryCapacity(((BatteryRack)equipment));
+      _builder_1.append(_batteryCapacity);
       _builder_1.append(",");
       _builder_1.newLineIfNotEmpty();
       _builder_1.append("\"minVoltage\": ");
-      double _minVoltage = ((BatteryRack)equipment).getMinVoltage();
-      _builder_1.append(_minVoltage);
+      double _batteryMinVoltage = this.getBatteryMinVoltage(((BatteryRack)equipment));
+      _builder_1.append(_batteryMinVoltage);
       _builder_1.append(",");
       _builder_1.newLineIfNotEmpty();
       _builder_1.append("\"maxVoltage\": ");
-      double _maxVoltage = ((BatteryRack)equipment).getMaxVoltage();
-      _builder_1.append(_maxVoltage);
+      double _batteryMaxVoltage = this.getBatteryMaxVoltage(((BatteryRack)equipment));
+      _builder_1.append(_batteryMaxVoltage);
       _builder_1.append(",");
       _builder_1.newLineIfNotEmpty();
       _builder_1.append("\"chemistry\": ");
-      String _jsonString_3 = this.jsonString(((BatteryRack)equipment).getChemistry().toString());
+      String _jsonString_3 = this.jsonString(this.getBatteryChemistry(((BatteryRack)equipment)).toString());
       _builder_1.append(_jsonString_3);
       _builder_1.append(",");
       _builder_1.newLineIfNotEmpty();
@@ -303,7 +460,7 @@ public class BESSGenerator extends AbstractGenerator {
         _builder_1.append("\"type\": \"BMS\",");
         _builder_1.newLine();
         _builder_1.append("\"protocol\": ");
-        String _jsonString_3 = this.jsonString(((BMS)equipment).getProtocol());
+        String _jsonString_3 = this.jsonString(this.getBMSProtocol(((BMS)equipment)));
         _builder_1.append(_jsonString_3);
         _builder_1.newLineIfNotEmpty();
         _switchResult = _builder_1;
@@ -316,18 +473,18 @@ public class BESSGenerator extends AbstractGenerator {
         _builder_1.append("\"type\": \"Inverter\",");
         _builder_1.newLine();
         _builder_1.append("\"ratedPowerKW\": ");
-        double _ratedPowerKW = ((Inverter)equipment).getRatedPowerKW();
-        _builder_1.append(_ratedPowerKW);
+        double _inverterPower = this.getInverterPower(((Inverter)equipment));
+        _builder_1.append(_inverterPower);
         _builder_1.append(",");
         _builder_1.newLineIfNotEmpty();
         _builder_1.append("\"minDCVoltage\": ");
-        double _minDCVoltage = ((Inverter)equipment).getMinDCVoltage();
-        _builder_1.append(_minDCVoltage);
+        double _inverterMinVoltage = this.getInverterMinVoltage(((Inverter)equipment));
+        _builder_1.append(_inverterMinVoltage);
         _builder_1.append(",");
         _builder_1.newLineIfNotEmpty();
         _builder_1.append("\"maxDCVoltage\": ");
-        double _maxDCVoltage = ((Inverter)equipment).getMaxDCVoltage();
-        _builder_1.append(_maxDCVoltage);
+        double _inverterMaxVoltage = this.getInverterMaxVoltage(((Inverter)equipment));
+        _builder_1.append(_inverterMaxVoltage);
         _builder_1.newLineIfNotEmpty();
         _switchResult = _builder_1;
       }
@@ -339,12 +496,12 @@ public class BESSGenerator extends AbstractGenerator {
         _builder_1.append("\"type\": \"HVAC\",");
         _builder_1.newLine();
         _builder_1.append("\"coolingCapacityKW\": ");
-        double _coolingCapacityKW = ((HVAC)equipment).getCoolingCapacityKW();
-        _builder_1.append(_coolingCapacityKW);
+        double _hVACCapacity = this.getHVACCapacity(((HVAC)equipment));
+        _builder_1.append(_hVACCapacity);
         _builder_1.append(",");
         _builder_1.newLineIfNotEmpty();
         _builder_1.append("\"coolingType\": ");
-        String _jsonString_3 = this.jsonString(((HVAC)equipment).getCoolingType().toString());
+        String _jsonString_3 = this.jsonString(this.getHVACCoolingType(((HVAC)equipment)).toString());
         _builder_1.append(_jsonString_3);
         _builder_1.newLineIfNotEmpty();
         _switchResult = _builder_1;
@@ -417,7 +574,8 @@ public class BESSGenerator extends AbstractGenerator {
         result.append("\\").append(c);
       } else {
         if ((c < 32)) {
-          result.append(String.format("\\u%04x", Integer.valueOf(((int) c))));
+          result.append(
+            String.format("\\u%04x", Integer.valueOf(((int) c))));
         } else {
           result.append(c);
         }
@@ -430,6 +588,7 @@ public class BESSGenerator extends AbstractGenerator {
   public CharSequence generateDiagram(final BESSContainer container) {
     StringConcatenation _builder = new StringConcatenation();
     _builder.append("digraph BESS {");
+    _builder.newLine();
     _builder.newLine();
     _builder.append("    ");
     _builder.append("graph [");
@@ -503,6 +662,7 @@ public class BESSGenerator extends AbstractGenerator {
     {
       EList<Equipment> _equipment = container.getEquipment();
       for(final Equipment equipment : _equipment) {
+        _builder.newLine();
         _builder.append("    ");
         String _dotString_1 = this.dotString(equipment.getId());
         _builder.append(_dotString_1, "    ");
@@ -525,12 +685,14 @@ public class BESSGenerator extends AbstractGenerator {
         _builder.append("    ");
         _builder.append("];");
         _builder.newLine();
+        _builder.newLine();
       }
     }
     _builder.newLine();
     {
       EList<Connection> _connections = container.getConnections();
       for(final Connection connection : _connections) {
+        _builder.newLine();
         _builder.append("    ");
         String _dotString_3 = this.dotString(connection.getSource().getId());
         _builder.append(_dotString_3, "    ");
@@ -560,16 +722,19 @@ public class BESSGenerator extends AbstractGenerator {
         _builder.append("    ");
         _builder.append("];");
         _builder.newLine();
+        _builder.newLine();
       }
     }
     _builder.newLine();
     {
       Iterable<BatteryRack> _filter = Iterables.<BatteryRack>filter(container.getEquipment(), BatteryRack.class);
       for(final BatteryRack rack : _filter) {
+        _builder.newLine();
         {
           BMS _bms = rack.getBms();
           boolean _tripleNotEquals = (_bms != null);
           if (_tripleNotEquals) {
+            _builder.newLine();
             _builder.append("    ");
             String _dotString_5 = this.dotString(rack.getId());
             _builder.append(_dotString_5, "    ");
@@ -597,8 +762,10 @@ public class BESSGenerator extends AbstractGenerator {
             _builder.append("    ");
             _builder.append("];");
             _builder.newLine();
+            _builder.newLine();
           }
         }
+        _builder.newLine();
       }
     }
     _builder.append("}");
@@ -613,17 +780,17 @@ public class BESSGenerator extends AbstractGenerator {
       _matched=true;
       String _id = ((BatteryRack)equipment).getId();
       String _plus = (_id + "\nBattery Rack\n");
-      double _capacityKWh = ((BatteryRack)equipment).getCapacityKWh();
-      String _plus_1 = (_plus + Double.valueOf(_capacityKWh));
+      double _batteryCapacity = this.getBatteryCapacity(((BatteryRack)equipment));
+      String _plus_1 = (_plus + Double.valueOf(_batteryCapacity));
       String _plus_2 = (_plus_1 + " kWh\n");
-      BatteryChemistry _chemistry = ((BatteryRack)equipment).getChemistry();
-      String _plus_3 = (_plus_2 + _chemistry);
+      BatteryChemistry _batteryChemistry = this.getBatteryChemistry(((BatteryRack)equipment));
+      String _plus_3 = (_plus_2 + _batteryChemistry);
       String _plus_4 = (_plus_3 + "\n");
-      double _minVoltage = ((BatteryRack)equipment).getMinVoltage();
-      String _plus_5 = (_plus_4 + Double.valueOf(_minVoltage));
+      double _batteryMinVoltage = this.getBatteryMinVoltage(((BatteryRack)equipment));
+      String _plus_5 = (_plus_4 + Double.valueOf(_batteryMinVoltage));
       String _plus_6 = (_plus_5 + " - ");
-      double _maxVoltage = ((BatteryRack)equipment).getMaxVoltage();
-      String _plus_7 = (_plus_6 + Double.valueOf(_maxVoltage));
+      double _batteryMaxVoltage = this.getBatteryMaxVoltage(((BatteryRack)equipment));
+      String _plus_7 = (_plus_6 + Double.valueOf(_batteryMaxVoltage));
       _switchResult = (_plus_7 + " V");
     }
     if (!_matched) {
@@ -631,8 +798,8 @@ public class BESSGenerator extends AbstractGenerator {
         _matched=true;
         String _id = ((BMS)equipment).getId();
         String _plus = (_id + "\nBMS\n");
-        String _protocol = ((BMS)equipment).getProtocol();
-        _switchResult = (_plus + _protocol);
+        String _bMSProtocol = this.getBMSProtocol(((BMS)equipment));
+        _switchResult = (_plus + _bMSProtocol);
       }
     }
     if (!_matched) {
@@ -640,14 +807,14 @@ public class BESSGenerator extends AbstractGenerator {
         _matched=true;
         String _id = ((Inverter)equipment).getId();
         String _plus = (_id + "\nInverter\n");
-        String _manufacturer = ((Inverter)equipment).getManufacturer();
+        String _manufacturer = this.getManufacturer(equipment);
         String _plus_1 = (_plus + _manufacturer);
         String _plus_2 = (_plus_1 + " ");
-        String _model = ((Inverter)equipment).getModel();
+        String _model = this.getModel(equipment);
         String _plus_3 = (_plus_2 + _model);
         String _plus_4 = (_plus_3 + "\n");
-        double _ratedPowerKW = ((Inverter)equipment).getRatedPowerKW();
-        String _plus_5 = (_plus_4 + Double.valueOf(_ratedPowerKW));
+        double _inverterPower = this.getInverterPower(((Inverter)equipment));
+        String _plus_5 = (_plus_4 + Double.valueOf(_inverterPower));
         _switchResult = (_plus_5 + " kW");
       }
     }
@@ -656,11 +823,11 @@ public class BESSGenerator extends AbstractGenerator {
         _matched=true;
         String _id = ((HVAC)equipment).getId();
         String _plus = (_id + "\nHVAC\n");
-        double _coolingCapacityKW = ((HVAC)equipment).getCoolingCapacityKW();
-        String _plus_1 = (_plus + Double.valueOf(_coolingCapacityKW));
+        double _hVACCapacity = this.getHVACCapacity(((HVAC)equipment));
+        String _plus_1 = (_plus + Double.valueOf(_hVACCapacity));
         String _plus_2 = (_plus_1 + " kW\n");
-        CoolingType _coolingType = ((HVAC)equipment).getCoolingType();
-        _switchResult = (_plus_2 + _coolingType);
+        CoolingType _hVACCoolingType = this.getHVACCoolingType(((HVAC)equipment));
+        _switchResult = (_plus_2 + _hVACCoolingType);
       }
     }
     if (!_matched) {
@@ -741,7 +908,8 @@ public class BESSGenerator extends AbstractGenerator {
       final Process process = new ProcessBuilder("dot", "-Tpng").redirectError(ProcessBuilder.Redirect.INHERIT).start();
       final OutputStream input = process.getOutputStream();
       try {
-        input.write(diagram.getBytes(StandardCharsets.UTF_8));
+        input.write(
+          diagram.getBytes(StandardCharsets.UTF_8));
       } finally {
         input.close();
       }
@@ -749,9 +917,11 @@ public class BESSGenerator extends AbstractGenerator {
       final int exitCode = process.waitFor();
       if ((exitCode == 0)) {
         ByteArrayInputStream _byteArrayInputStream = new ByteArrayInputStream(image);
-        fsa.generateFile((name + ".png"), _byteArrayInputStream);
+        fsa.generateFile(
+          (name + ".png"), _byteArrayInputStream);
       } else {
-        System.err.println(("Graphviz failed with exit code: " + Integer.valueOf(exitCode)));
+        System.err.println(
+          ("Graphviz failed with exit code: " + Integer.valueOf(exitCode)));
       }
     } catch (final Throwable _t) {
       if (_t instanceof Exception) {

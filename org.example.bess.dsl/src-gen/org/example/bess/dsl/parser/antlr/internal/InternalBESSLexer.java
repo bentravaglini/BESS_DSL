@@ -12,6 +12,7 @@ import java.util.ArrayList;
 
 @SuppressWarnings("all")
 public class InternalBESSLexer extends Lexer {
+    public static final int T__50=50;
     public static final int T__19=19;
     public static final int T__15=15;
     public static final int T__16=16;
@@ -21,6 +22,7 @@ public class InternalBESSLexer extends Lexer {
     public static final int T__12=12;
     public static final int T__13=13;
     public static final int T__14=14;
+    public static final int T__51=51;
     public static final int RULE_ID=4;
     public static final int T__26=26;
     public static final int T__27=27;
@@ -49,8 +51,12 @@ public class InternalBESSLexer extends Lexer {
     public static final int T__32=32;
     public static final int RULE_WS=9;
     public static final int RULE_ANY_OTHER=10;
+    public static final int T__48=48;
+    public static final int T__49=49;
     public static final int T__44=44;
     public static final int T__45=45;
+    public static final int T__46=46;
+    public static final int T__47=47;
     public static final int T__40=40;
     public static final int T__41=41;
     public static final int T__42=42;
@@ -135,10 +141,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__14;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:14:7: ( 'connection' )
-            // InternalBESS.g:14:9: 'connection'
+            // InternalBESS.g:14:7: ( 'library' )
+            // InternalBESS.g:14:9: 'library'
             {
-            match("connection"); 
+            match("library"); 
 
 
             }
@@ -156,10 +162,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__15;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:15:7: ( 'connectionType' )
-            // InternalBESS.g:15:9: 'connectionType'
+            // InternalBESS.g:15:7: ( 'batteryRackType' )
+            // InternalBESS.g:15:9: 'batteryRackType'
             {
-            match("connectionType"); 
+            match("batteryRackType"); 
 
 
             }
@@ -177,10 +183,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__16;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:16:7: ( 'source' )
-            // InternalBESS.g:16:9: 'source'
+            // InternalBESS.g:16:7: ( 'manufacturer' )
+            // InternalBESS.g:16:9: 'manufacturer'
             {
-            match("source"); 
+            match("manufacturer"); 
 
 
             }
@@ -198,10 +204,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__17;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:17:7: ( 'target' )
-            // InternalBESS.g:17:9: 'target'
+            // InternalBESS.g:17:7: ( 'model' )
+            // InternalBESS.g:17:9: 'model'
             {
-            match("target"); 
+            match("model"); 
 
 
             }
@@ -219,10 +225,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__18;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:18:7: ( 'batteryRack' )
-            // InternalBESS.g:18:9: 'batteryRack'
+            // InternalBESS.g:18:7: ( 'capacityKWh' )
+            // InternalBESS.g:18:9: 'capacityKWh'
             {
-            match("batteryRack"); 
+            match("capacityKWh"); 
 
 
             }
@@ -240,10 +246,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__19;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:19:7: ( 'manufacturer' )
-            // InternalBESS.g:19:9: 'manufacturer'
+            // InternalBESS.g:19:7: ( 'minVoltage' )
+            // InternalBESS.g:19:9: 'minVoltage'
             {
-            match("manufacturer"); 
+            match("minVoltage"); 
 
 
             }
@@ -261,10 +267,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__20;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:20:7: ( 'model' )
-            // InternalBESS.g:20:9: 'model'
+            // InternalBESS.g:20:7: ( 'chemistry' )
+            // InternalBESS.g:20:9: 'chemistry'
             {
-            match("model"); 
+            match("chemistry"); 
 
 
             }
@@ -282,10 +288,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__21;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:21:7: ( 'capacityKWh' )
-            // InternalBESS.g:21:9: 'capacityKWh'
+            // InternalBESS.g:21:7: ( 'maxVoltage' )
+            // InternalBESS.g:21:9: 'maxVoltage'
             {
-            match("capacityKWh"); 
+            match("maxVoltage"); 
 
 
             }
@@ -303,10 +309,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__22;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:22:7: ( 'minVoltage' )
-            // InternalBESS.g:22:9: 'minVoltage'
+            // InternalBESS.g:22:7: ( 'bmsType' )
+            // InternalBESS.g:22:9: 'bmsType'
             {
-            match("minVoltage"); 
+            match("bmsType"); 
 
 
             }
@@ -324,10 +330,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__23;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:23:7: ( 'chemistry' )
-            // InternalBESS.g:23:9: 'chemistry'
+            // InternalBESS.g:23:7: ( 'protocol' )
+            // InternalBESS.g:23:9: 'protocol'
             {
-            match("chemistry"); 
+            match("protocol"); 
 
 
             }
@@ -345,10 +351,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__24;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:24:7: ( 'maxVoltage' )
-            // InternalBESS.g:24:9: 'maxVoltage'
+            // InternalBESS.g:24:7: ( 'inverterType' )
+            // InternalBESS.g:24:9: 'inverterType'
             {
-            match("maxVoltage"); 
+            match("inverterType"); 
 
 
             }
@@ -366,10 +372,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__25;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:25:7: ( 'bms' )
-            // InternalBESS.g:25:9: 'bms'
+            // InternalBESS.g:25:7: ( 'ratedPowerKW' )
+            // InternalBESS.g:25:9: 'ratedPowerKW'
             {
-            match("bms"); 
+            match("ratedPowerKW"); 
 
 
             }
@@ -387,10 +393,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__26;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:26:7: ( 'protocol' )
-            // InternalBESS.g:26:9: 'protocol'
+            // InternalBESS.g:26:7: ( 'minDCVoltage' )
+            // InternalBESS.g:26:9: 'minDCVoltage'
             {
-            match("protocol"); 
+            match("minDCVoltage"); 
 
 
             }
@@ -408,10 +414,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__27;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:27:7: ( 'inverter' )
-            // InternalBESS.g:27:9: 'inverter'
+            // InternalBESS.g:27:7: ( 'maxDCVoltage' )
+            // InternalBESS.g:27:9: 'maxDCVoltage'
             {
-            match("inverter"); 
+            match("maxDCVoltage"); 
 
 
             }
@@ -429,10 +435,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__28;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:28:7: ( 'ratedPowerKW' )
-            // InternalBESS.g:28:9: 'ratedPowerKW'
+            // InternalBESS.g:28:7: ( 'hvacType' )
+            // InternalBESS.g:28:9: 'hvacType'
             {
-            match("ratedPowerKW"); 
+            match("hvacType"); 
 
 
             }
@@ -450,10 +456,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__29;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:29:7: ( 'minDCVoltage' )
-            // InternalBESS.g:29:9: 'minDCVoltage'
+            // InternalBESS.g:29:7: ( 'coolingCapacityKW' )
+            // InternalBESS.g:29:9: 'coolingCapacityKW'
             {
-            match("minDCVoltage"); 
+            match("coolingCapacityKW"); 
 
 
             }
@@ -471,10 +477,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__30;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:30:7: ( 'maxDCVoltage' )
-            // InternalBESS.g:30:9: 'maxDCVoltage'
+            // InternalBESS.g:30:7: ( 'coolingType' )
+            // InternalBESS.g:30:9: 'coolingType'
             {
-            match("maxDCVoltage"); 
+            match("coolingType"); 
 
 
             }
@@ -492,10 +498,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__31;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:31:7: ( 'hvac' )
-            // InternalBESS.g:31:9: 'hvac'
+            // InternalBESS.g:31:7: ( 'batteryRack' )
+            // InternalBESS.g:31:9: 'batteryRack'
             {
-            match("hvac"); 
+            match("batteryRack"); 
 
 
             }
@@ -513,10 +519,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__32;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:32:7: ( 'coolingCapacityKW' )
-            // InternalBESS.g:32:9: 'coolingCapacityKW'
+            // InternalBESS.g:32:7: ( 'type' )
+            // InternalBESS.g:32:9: 'type'
             {
-            match("coolingCapacityKW"); 
+            match("type"); 
 
 
             }
@@ -534,10 +540,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__33;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:33:7: ( 'coolingType' )
-            // InternalBESS.g:33:9: 'coolingType'
+            // InternalBESS.g:33:7: ( 'bms' )
+            // InternalBESS.g:33:9: 'bms'
             {
-            match("coolingType"); 
+            match("bms"); 
 
 
             }
@@ -555,10 +561,11 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__34;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:34:7: ( '-' )
-            // InternalBESS.g:34:9: '-'
+            // InternalBESS.g:34:7: ( 'inverter' )
+            // InternalBESS.g:34:9: 'inverter'
             {
-            match('-'); 
+            match("inverter"); 
+
 
             }
 
@@ -575,10 +582,11 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__35;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:35:7: ( '.' )
-            // InternalBESS.g:35:9: '.'
+            // InternalBESS.g:35:7: ( 'hvac' )
+            // InternalBESS.g:35:9: 'hvac'
             {
-            match('.'); 
+            match("hvac"); 
+
 
             }
 
@@ -595,10 +603,11 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__36;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:36:7: ( 'E' )
-            // InternalBESS.g:36:9: 'E'
+            // InternalBESS.g:36:7: ( 'connection' )
+            // InternalBESS.g:36:9: 'connection'
             {
-            match('E'); 
+            match("connection"); 
+
 
             }
 
@@ -615,10 +624,11 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__37;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:37:7: ( 'e' )
-            // InternalBESS.g:37:9: 'e'
+            // InternalBESS.g:37:7: ( 'connectionType' )
+            // InternalBESS.g:37:9: 'connectionType'
             {
-            match('e'); 
+            match("connectionType"); 
+
 
             }
 
@@ -635,10 +645,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__38;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:38:7: ( 'LFP' )
-            // InternalBESS.g:38:9: 'LFP'
+            // InternalBESS.g:38:7: ( 'source' )
+            // InternalBESS.g:38:9: 'source'
             {
-            match("LFP"); 
+            match("source"); 
 
 
             }
@@ -656,10 +666,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__39;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:39:7: ( 'NMC' )
-            // InternalBESS.g:39:9: 'NMC'
+            // InternalBESS.g:39:7: ( 'target' )
+            // InternalBESS.g:39:9: 'target'
             {
-            match("NMC"); 
+            match("target"); 
 
 
             }
@@ -677,11 +687,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__40;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:40:7: ( 'AIR' )
-            // InternalBESS.g:40:9: 'AIR'
+            // InternalBESS.g:40:7: ( '-' )
+            // InternalBESS.g:40:9: '-'
             {
-            match("AIR"); 
-
+            match('-'); 
 
             }
 
@@ -698,11 +707,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__41;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:41:7: ( 'LIQUID' )
-            // InternalBESS.g:41:9: 'LIQUID'
+            // InternalBESS.g:41:7: ( '.' )
+            // InternalBESS.g:41:9: '.'
             {
-            match("LIQUID"); 
-
+            match('.'); 
 
             }
 
@@ -719,11 +727,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__42;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:42:7: ( 'DC' )
-            // InternalBESS.g:42:9: 'DC'
+            // InternalBESS.g:42:7: ( 'E' )
+            // InternalBESS.g:42:9: 'E'
             {
-            match("DC"); 
-
+            match('E'); 
 
             }
 
@@ -740,11 +747,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__43;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:43:7: ( 'AC' )
-            // InternalBESS.g:43:9: 'AC'
+            // InternalBESS.g:43:7: ( 'e' )
+            // InternalBESS.g:43:9: 'e'
             {
-            match("AC"); 
-
+            match('e'); 
 
             }
 
@@ -761,10 +767,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__44;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:44:7: ( 'COMMUNICATION' )
-            // InternalBESS.g:44:9: 'COMMUNICATION'
+            // InternalBESS.g:44:7: ( 'LFP' )
+            // InternalBESS.g:44:9: 'LFP'
             {
-            match("COMMUNICATION"); 
+            match("LFP"); 
 
 
             }
@@ -782,10 +788,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = T__45;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:45:7: ( 'CONTROL' )
-            // InternalBESS.g:45:9: 'CONTROL'
+            // InternalBESS.g:45:7: ( 'NMC' )
+            // InternalBESS.g:45:9: 'NMC'
             {
-            match("CONTROL"); 
+            match("NMC"); 
 
 
             }
@@ -798,15 +804,141 @@ public class InternalBESSLexer extends Lexer {
     }
     // $ANTLR end "T__45"
 
+    // $ANTLR start "T__46"
+    public final void mT__46() throws RecognitionException {
+        try {
+            int _type = T__46;
+            int _channel = DEFAULT_TOKEN_CHANNEL;
+            // InternalBESS.g:46:7: ( 'AIR' )
+            // InternalBESS.g:46:9: 'AIR'
+            {
+            match("AIR"); 
+
+
+            }
+
+            state.type = _type;
+            state.channel = _channel;
+        }
+        finally {
+        }
+    }
+    // $ANTLR end "T__46"
+
+    // $ANTLR start "T__47"
+    public final void mT__47() throws RecognitionException {
+        try {
+            int _type = T__47;
+            int _channel = DEFAULT_TOKEN_CHANNEL;
+            // InternalBESS.g:47:7: ( 'LIQUID' )
+            // InternalBESS.g:47:9: 'LIQUID'
+            {
+            match("LIQUID"); 
+
+
+            }
+
+            state.type = _type;
+            state.channel = _channel;
+        }
+        finally {
+        }
+    }
+    // $ANTLR end "T__47"
+
+    // $ANTLR start "T__48"
+    public final void mT__48() throws RecognitionException {
+        try {
+            int _type = T__48;
+            int _channel = DEFAULT_TOKEN_CHANNEL;
+            // InternalBESS.g:48:7: ( 'DC' )
+            // InternalBESS.g:48:9: 'DC'
+            {
+            match("DC"); 
+
+
+            }
+
+            state.type = _type;
+            state.channel = _channel;
+        }
+        finally {
+        }
+    }
+    // $ANTLR end "T__48"
+
+    // $ANTLR start "T__49"
+    public final void mT__49() throws RecognitionException {
+        try {
+            int _type = T__49;
+            int _channel = DEFAULT_TOKEN_CHANNEL;
+            // InternalBESS.g:49:7: ( 'AC' )
+            // InternalBESS.g:49:9: 'AC'
+            {
+            match("AC"); 
+
+
+            }
+
+            state.type = _type;
+            state.channel = _channel;
+        }
+        finally {
+        }
+    }
+    // $ANTLR end "T__49"
+
+    // $ANTLR start "T__50"
+    public final void mT__50() throws RecognitionException {
+        try {
+            int _type = T__50;
+            int _channel = DEFAULT_TOKEN_CHANNEL;
+            // InternalBESS.g:50:7: ( 'COMMUNICATION' )
+            // InternalBESS.g:50:9: 'COMMUNICATION'
+            {
+            match("COMMUNICATION"); 
+
+
+            }
+
+            state.type = _type;
+            state.channel = _channel;
+        }
+        finally {
+        }
+    }
+    // $ANTLR end "T__50"
+
+    // $ANTLR start "T__51"
+    public final void mT__51() throws RecognitionException {
+        try {
+            int _type = T__51;
+            int _channel = DEFAULT_TOKEN_CHANNEL;
+            // InternalBESS.g:51:7: ( 'CONTROL' )
+            // InternalBESS.g:51:9: 'CONTROL'
+            {
+            match("CONTROL"); 
+
+
+            }
+
+            state.type = _type;
+            state.channel = _channel;
+        }
+        finally {
+        }
+    }
+    // $ANTLR end "T__51"
+
     // $ANTLR start "RULE_ID"
     public final void mRULE_ID() throws RecognitionException {
         try {
             int _type = RULE_ID;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:1164:9: ( ( '^' )? ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )* )
-            // InternalBESS.g:1164:11: ( '^' )? ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )*
+            // InternalBESS.g:2067:9: ( ( '^' )? ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )* )
+            // InternalBESS.g:2067:11: ( '^' )? ( 'a' .. 'z' | 'A' .. 'Z' | '_' ) ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )*
             {
-            // InternalBESS.g:1164:11: ( '^' )?
+            // InternalBESS.g:2067:11: ( '^' )?
             int alt1=2;
             int LA1_0 = input.LA(1);
 
@@ -815,7 +947,7 @@ public class InternalBESSLexer extends Lexer {
             }
             switch (alt1) {
                 case 1 :
-                    // InternalBESS.g:1164:11: '^'
+                    // InternalBESS.g:2067:11: '^'
                     {
                     match('^'); 
 
@@ -833,7 +965,7 @@ public class InternalBESSLexer extends Lexer {
                 recover(mse);
                 throw mse;}
 
-            // InternalBESS.g:1164:40: ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )*
+            // InternalBESS.g:2067:40: ( 'a' .. 'z' | 'A' .. 'Z' | '_' | '0' .. '9' )*
             loop2:
             do {
                 int alt2=2;
@@ -882,10 +1014,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = RULE_INT;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:1166:10: ( ( '0' .. '9' )+ )
-            // InternalBESS.g:1166:12: ( '0' .. '9' )+
+            // InternalBESS.g:2069:10: ( ( '0' .. '9' )+ )
+            // InternalBESS.g:2069:12: ( '0' .. '9' )+
             {
-            // InternalBESS.g:1166:12: ( '0' .. '9' )+
+            // InternalBESS.g:2069:12: ( '0' .. '9' )+
             int cnt3=0;
             loop3:
             do {
@@ -899,7 +1031,7 @@ public class InternalBESSLexer extends Lexer {
 
                 switch (alt3) {
             	case 1 :
-            	    // InternalBESS.g:1166:13: '0' .. '9'
+            	    // InternalBESS.g:2069:13: '0' .. '9'
             	    {
             	    matchRange('0','9'); 
 
@@ -931,10 +1063,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = RULE_STRING;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:1168:13: ( ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' ) )
-            // InternalBESS.g:1168:15: ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' )
+            // InternalBESS.g:2071:13: ( ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' ) )
+            // InternalBESS.g:2071:15: ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' )
             {
-            // InternalBESS.g:1168:15: ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' )
+            // InternalBESS.g:2071:15: ( '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"' | '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\'' )
             int alt6=2;
             int LA6_0 = input.LA(1);
 
@@ -952,10 +1084,10 @@ public class InternalBESSLexer extends Lexer {
             }
             switch (alt6) {
                 case 1 :
-                    // InternalBESS.g:1168:16: '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"'
+                    // InternalBESS.g:2071:16: '\"' ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )* '\"'
                     {
                     match('\"'); 
-                    // InternalBESS.g:1168:20: ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )*
+                    // InternalBESS.g:2071:20: ( '\\\\' . | ~ ( ( '\\\\' | '\"' ) ) )*
                     loop4:
                     do {
                         int alt4=3;
@@ -971,7 +1103,7 @@ public class InternalBESSLexer extends Lexer {
 
                         switch (alt4) {
                     	case 1 :
-                    	    // InternalBESS.g:1168:21: '\\\\' .
+                    	    // InternalBESS.g:2071:21: '\\\\' .
                     	    {
                     	    match('\\'); 
                     	    matchAny(); 
@@ -979,7 +1111,7 @@ public class InternalBESSLexer extends Lexer {
                     	    }
                     	    break;
                     	case 2 :
-                    	    // InternalBESS.g:1168:28: ~ ( ( '\\\\' | '\"' ) )
+                    	    // InternalBESS.g:2071:28: ~ ( ( '\\\\' | '\"' ) )
                     	    {
                     	    if ( (input.LA(1)>='\u0000' && input.LA(1)<='!')||(input.LA(1)>='#' && input.LA(1)<='[')||(input.LA(1)>=']' && input.LA(1)<='\uFFFF') ) {
                     	        input.consume();
@@ -1004,10 +1136,10 @@ public class InternalBESSLexer extends Lexer {
                     }
                     break;
                 case 2 :
-                    // InternalBESS.g:1168:48: '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\''
+                    // InternalBESS.g:2071:48: '\\'' ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )* '\\''
                     {
                     match('\''); 
-                    // InternalBESS.g:1168:53: ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )*
+                    // InternalBESS.g:2071:53: ( '\\\\' . | ~ ( ( '\\\\' | '\\'' ) ) )*
                     loop5:
                     do {
                         int alt5=3;
@@ -1023,7 +1155,7 @@ public class InternalBESSLexer extends Lexer {
 
                         switch (alt5) {
                     	case 1 :
-                    	    // InternalBESS.g:1168:54: '\\\\' .
+                    	    // InternalBESS.g:2071:54: '\\\\' .
                     	    {
                     	    match('\\'); 
                     	    matchAny(); 
@@ -1031,7 +1163,7 @@ public class InternalBESSLexer extends Lexer {
                     	    }
                     	    break;
                     	case 2 :
-                    	    // InternalBESS.g:1168:61: ~ ( ( '\\\\' | '\\'' ) )
+                    	    // InternalBESS.g:2071:61: ~ ( ( '\\\\' | '\\'' ) )
                     	    {
                     	    if ( (input.LA(1)>='\u0000' && input.LA(1)<='&')||(input.LA(1)>='(' && input.LA(1)<='[')||(input.LA(1)>=']' && input.LA(1)<='\uFFFF') ) {
                     	        input.consume();
@@ -1074,12 +1206,12 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = RULE_ML_COMMENT;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:1170:17: ( '/*' ( options {greedy=false; } : . )* '*/' )
-            // InternalBESS.g:1170:19: '/*' ( options {greedy=false; } : . )* '*/'
+            // InternalBESS.g:2073:17: ( '/*' ( options {greedy=false; } : . )* '*/' )
+            // InternalBESS.g:2073:19: '/*' ( options {greedy=false; } : . )* '*/'
             {
             match("/*"); 
 
-            // InternalBESS.g:1170:24: ( options {greedy=false; } : . )*
+            // InternalBESS.g:2073:24: ( options {greedy=false; } : . )*
             loop7:
             do {
                 int alt7=2;
@@ -1104,7 +1236,7 @@ public class InternalBESSLexer extends Lexer {
 
                 switch (alt7) {
             	case 1 :
-            	    // InternalBESS.g:1170:52: .
+            	    // InternalBESS.g:2073:52: .
             	    {
             	    matchAny(); 
 
@@ -1134,12 +1266,12 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = RULE_SL_COMMENT;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:1172:17: ( '//' (~ ( ( '\\n' | '\\r' ) ) )* ( ( '\\r' )? '\\n' )? )
-            // InternalBESS.g:1172:19: '//' (~ ( ( '\\n' | '\\r' ) ) )* ( ( '\\r' )? '\\n' )?
+            // InternalBESS.g:2075:17: ( '//' (~ ( ( '\\n' | '\\r' ) ) )* ( ( '\\r' )? '\\n' )? )
+            // InternalBESS.g:2075:19: '//' (~ ( ( '\\n' | '\\r' ) ) )* ( ( '\\r' )? '\\n' )?
             {
             match("//"); 
 
-            // InternalBESS.g:1172:24: (~ ( ( '\\n' | '\\r' ) ) )*
+            // InternalBESS.g:2075:24: (~ ( ( '\\n' | '\\r' ) ) )*
             loop8:
             do {
                 int alt8=2;
@@ -1152,7 +1284,7 @@ public class InternalBESSLexer extends Lexer {
 
                 switch (alt8) {
             	case 1 :
-            	    // InternalBESS.g:1172:24: ~ ( ( '\\n' | '\\r' ) )
+            	    // InternalBESS.g:2075:24: ~ ( ( '\\n' | '\\r' ) )
             	    {
             	    if ( (input.LA(1)>='\u0000' && input.LA(1)<='\t')||(input.LA(1)>='\u000B' && input.LA(1)<='\f')||(input.LA(1)>='\u000E' && input.LA(1)<='\uFFFF') ) {
             	        input.consume();
@@ -1172,7 +1304,7 @@ public class InternalBESSLexer extends Lexer {
                 }
             } while (true);
 
-            // InternalBESS.g:1172:40: ( ( '\\r' )? '\\n' )?
+            // InternalBESS.g:2075:40: ( ( '\\r' )? '\\n' )?
             int alt10=2;
             int LA10_0 = input.LA(1);
 
@@ -1181,9 +1313,9 @@ public class InternalBESSLexer extends Lexer {
             }
             switch (alt10) {
                 case 1 :
-                    // InternalBESS.g:1172:41: ( '\\r' )? '\\n'
+                    // InternalBESS.g:2075:41: ( '\\r' )? '\\n'
                     {
-                    // InternalBESS.g:1172:41: ( '\\r' )?
+                    // InternalBESS.g:2075:41: ( '\\r' )?
                     int alt9=2;
                     int LA9_0 = input.LA(1);
 
@@ -1192,7 +1324,7 @@ public class InternalBESSLexer extends Lexer {
                     }
                     switch (alt9) {
                         case 1 :
-                            // InternalBESS.g:1172:41: '\\r'
+                            // InternalBESS.g:2075:41: '\\r'
                             {
                             match('\r'); 
 
@@ -1224,10 +1356,10 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = RULE_WS;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:1174:9: ( ( ' ' | '\\t' | '\\r' | '\\n' )+ )
-            // InternalBESS.g:1174:11: ( ' ' | '\\t' | '\\r' | '\\n' )+
+            // InternalBESS.g:2077:9: ( ( ' ' | '\\t' | '\\r' | '\\n' )+ )
+            // InternalBESS.g:2077:11: ( ' ' | '\\t' | '\\r' | '\\n' )+
             {
-            // InternalBESS.g:1174:11: ( ' ' | '\\t' | '\\r' | '\\n' )+
+            // InternalBESS.g:2077:11: ( ' ' | '\\t' | '\\r' | '\\n' )+
             int cnt11=0;
             loop11:
             do {
@@ -1281,8 +1413,8 @@ public class InternalBESSLexer extends Lexer {
         try {
             int _type = RULE_ANY_OTHER;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalBESS.g:1176:16: ( . )
-            // InternalBESS.g:1176:18: .
+            // InternalBESS.g:2079:16: ( . )
+            // InternalBESS.g:2079:18: .
             {
             matchAny(); 
 
@@ -1297,8 +1429,8 @@ public class InternalBESSLexer extends Lexer {
     // $ANTLR end "RULE_ANY_OTHER"
 
     public void mTokens() throws RecognitionException {
-        // InternalBESS.g:1:8: ( T__11 | T__12 | T__13 | T__14 | T__15 | T__16 | T__17 | T__18 | T__19 | T__20 | T__21 | T__22 | T__23 | T__24 | T__25 | T__26 | T__27 | T__28 | T__29 | T__30 | T__31 | T__32 | T__33 | T__34 | T__35 | T__36 | T__37 | T__38 | T__39 | T__40 | T__41 | T__42 | T__43 | T__44 | T__45 | RULE_ID | RULE_INT | RULE_STRING | RULE_ML_COMMENT | RULE_SL_COMMENT | RULE_WS | RULE_ANY_OTHER )
-        int alt12=42;
+        // InternalBESS.g:1:8: ( T__11 | T__12 | T__13 | T__14 | T__15 | T__16 | T__17 | T__18 | T__19 | T__20 | T__21 | T__22 | T__23 | T__24 | T__25 | T__26 | T__27 | T__28 | T__29 | T__30 | T__31 | T__32 | T__33 | T__34 | T__35 | T__36 | T__37 | T__38 | T__39 | T__40 | T__41 | T__42 | T__43 | T__44 | T__45 | T__46 | T__47 | T__48 | T__49 | T__50 | T__51 | RULE_ID | RULE_INT | RULE_STRING | RULE_ML_COMMENT | RULE_SL_COMMENT | RULE_WS | RULE_ANY_OTHER )
+        int alt12=48;
         alt12 = dfa12.predict(input);
         switch (alt12) {
             case 1 :
@@ -1547,49 +1679,91 @@ public class InternalBESSLexer extends Lexer {
                 }
                 break;
             case 36 :
-                // InternalBESS.g:1:220: RULE_ID
+                // InternalBESS.g:1:220: T__46
+                {
+                mT__46(); 
+
+                }
+                break;
+            case 37 :
+                // InternalBESS.g:1:226: T__47
+                {
+                mT__47(); 
+
+                }
+                break;
+            case 38 :
+                // InternalBESS.g:1:232: T__48
+                {
+                mT__48(); 
+
+                }
+                break;
+            case 39 :
+                // InternalBESS.g:1:238: T__49
+                {
+                mT__49(); 
+
+                }
+                break;
+            case 40 :
+                // InternalBESS.g:1:244: T__50
+                {
+                mT__50(); 
+
+                }
+                break;
+            case 41 :
+                // InternalBESS.g:1:250: T__51
+                {
+                mT__51(); 
+
+                }
+                break;
+            case 42 :
+                // InternalBESS.g:1:256: RULE_ID
                 {
                 mRULE_ID(); 
 
                 }
                 break;
-            case 37 :
-                // InternalBESS.g:1:228: RULE_INT
+            case 43 :
+                // InternalBESS.g:1:264: RULE_INT
                 {
                 mRULE_INT(); 
 
                 }
                 break;
-            case 38 :
-                // InternalBESS.g:1:237: RULE_STRING
+            case 44 :
+                // InternalBESS.g:1:273: RULE_STRING
                 {
                 mRULE_STRING(); 
 
                 }
                 break;
-            case 39 :
-                // InternalBESS.g:1:249: RULE_ML_COMMENT
+            case 45 :
+                // InternalBESS.g:1:285: RULE_ML_COMMENT
                 {
                 mRULE_ML_COMMENT(); 
 
                 }
                 break;
-            case 40 :
-                // InternalBESS.g:1:265: RULE_SL_COMMENT
+            case 46 :
+                // InternalBESS.g:1:301: RULE_SL_COMMENT
                 {
                 mRULE_SL_COMMENT(); 
 
                 }
                 break;
-            case 41 :
-                // InternalBESS.g:1:281: RULE_WS
+            case 47 :
+                // InternalBESS.g:1:317: RULE_WS
                 {
                 mRULE_WS(); 
 
                 }
                 break;
-            case 42 :
-                // InternalBESS.g:1:289: RULE_ANY_OTHER
+            case 48 :
+                // InternalBESS.g:1:325: RULE_ANY_OTHER
                 {
                 mRULE_ANY_OTHER(); 
 
@@ -1603,23 +1777,22 @@ public class InternalBESSLexer extends Lexer {
 
     protected DFA12 dfa12 = new DFA12(this);
     static final String DFA12_eotS =
-        "\1\uffff\1\40\2\uffff\10\40\2\uffff\1\60\1\61\5\40\1\34\2\uffff\3\34\2\uffff\3\40\3\uffff\13\40\4\uffff\4\40\1\122\1\123\1\40\5\uffff\7\40\1\136\10\40\1\151\1\40\1\153\1\154\2\uffff\12\40\1\uffff\11\40\1\u0080\1\uffff\1\40\2\uffff\15\40\1\u008f\5\40\1\uffff\10\40\1\u009d\1\u009e\4\40\1\uffff\5\40\1\u00a8\7\40\2\uffff\11\40\1\uffff\1\40\1\u00bb\14\40\1\u00c8\1\u00c9\2\40\1\uffff\1\u00cc\4\40\1\u00d1\6\40\2\uffff\2\40\1\uffff\1\u00db\3\40\1\uffff\2\40\1\u00e1\1\40\1\u00e3\4\40\1\uffff\1\40\1\u00e9\1\u00ea\1\u00eb\1\40\1\uffff\1\40\1\uffff\5\40\3\uffff\1\u00f3\1\u00f4\1\u00f5\1\u00f6\3\40\4\uffff\1\u00fa\1\u00fb\1\40\2\uffff\2\40\1\u00ff\1\uffff";
+        "\1\uffff\1\41\2\uffff\11\41\2\uffff\1\63\1\64\5\41\1\35\2\uffff\3\35\2\uffff\3\41\3\uffff\15\41\4\uffff\4\41\1\127\1\130\1\41\5\uffff\6\41\1\143\13\41\1\161\1\41\1\163\1\164\2\uffff\12\41\1\uffff\11\41\1\u0089\1\u008a\2\41\1\uffff\1\41\2\uffff\15\41\1\u009b\6\41\2\uffff\20\41\1\uffff\6\41\1\u00b8\1\u00b9\1\u00ba\7\41\1\u00c3\1\41\1\u00c5\11\41\3\uffff\1\41\1\u00d0\6\41\1\uffff\1\41\1\uffff\5\41\1\u00dd\1\u00df\1\41\1\u00e1\1\41\1\uffff\1\u00e3\4\41\1\u00e8\6\41\1\uffff\1\41\1\uffff\1\41\1\uffff\1\41\1\uffff\1\u00f3\3\41\1\uffff\2\41\1\u00f9\1\41\1\u00fb\5\41\1\uffff\1\41\1\u0102\1\u0103\1\u0105\1\41\1\uffff\1\41\1\uffff\6\41\2\uffff\1\41\1\uffff\1\u010f\1\u0110\1\u0111\1\u0112\1\u0113\4\41\5\uffff\1\u0118\1\u0119\2\41\2\uffff\1\41\1\u011d\1\41\1\uffff\1\u011f\1\uffff";
     static final String DFA12_eofS =
-        "\u0100\uffff";
+        "\u0120\uffff";
     static final String DFA12_minS =
-        "\1\0\1\141\2\uffff\1\157\3\141\1\162\1\156\1\141\1\166\2\uffff\2\60\1\106\1\115\2\103\1\117\1\101\2\uffff\2\0\1\52\2\uffff\1\156\1\160\1\145\3\uffff\1\165\1\162\1\164\1\163\1\156\1\144\1\156\1\157\1\166\1\164\1\141\4\uffff\1\120\1\121\1\103\1\122\2\60\1\115\5\uffff\1\156\1\154\1\141\1\155\1\162\1\147\1\164\1\60\1\165\1\104\1\145\1\104\1\164\2\145\1\143\1\60\1\125\2\60\2\uffff\1\115\1\124\1\141\1\145\1\151\1\143\1\151\1\143\2\145\1\uffff\1\146\1\157\1\103\1\154\1\157\1\103\1\157\1\162\1\144\1\60\1\uffff\1\111\2\uffff\1\125\1\122\1\151\1\143\1\156\1\151\1\163\1\145\1\164\1\162\1\141\1\154\1\126\1\60\1\154\1\126\1\143\1\164\1\120\1\uffff\1\104\1\116\1\117\1\156\1\164\1\147\2\164\2\60\1\171\1\143\1\164\1\157\1\uffff\1\164\2\157\1\145\1\157\1\60\1\111\1\114\1\145\1\151\1\103\1\171\1\162\2\uffff\1\122\1\164\1\141\1\154\1\141\2\154\1\162\1\167\1\uffff\1\103\1\60\1\162\1\157\1\141\1\171\1\113\1\171\1\141\1\165\1\147\1\164\1\147\1\164\2\60\1\145\1\101\1\uffff\1\60\1\156\2\160\1\127\1\60\1\143\1\162\1\145\1\141\1\145\1\141\2\uffff\1\162\1\124\1\uffff\1\60\1\141\1\145\1\150\1\uffff\1\153\1\145\1\60\1\147\1\60\1\147\1\113\1\111\1\171\1\uffff\1\143\3\60\1\162\1\uffff\1\145\1\uffff\1\145\1\127\1\117\1\160\1\151\3\uffff\4\60\1\116\1\145\1\164\4\uffff\2\60\1\171\2\uffff\1\113\1\127\1\60\1\uffff";
+        "\1\0\1\141\2\uffff\1\151\2\141\1\162\1\156\1\141\1\166\1\141\1\157\2\uffff\2\60\1\106\1\115\2\103\1\117\1\101\2\uffff\2\0\1\52\2\uffff\1\156\1\160\1\145\3\uffff\1\142\1\164\1\163\1\156\1\144\1\156\1\157\1\166\1\164\1\141\1\160\1\162\1\165\4\uffff\1\120\1\121\1\103\1\122\2\60\1\115\5\uffff\1\156\1\154\1\141\1\155\1\162\1\164\1\60\1\165\1\104\1\145\1\104\1\164\2\145\1\143\1\145\1\147\1\162\1\60\1\125\2\60\2\uffff\1\115\1\124\1\141\1\145\1\151\1\143\1\151\1\141\1\145\1\171\1\uffff\1\146\1\157\1\103\1\154\1\157\1\103\1\157\1\162\1\144\2\60\1\145\1\143\1\uffff\1\111\2\uffff\1\125\1\122\1\151\1\143\1\156\1\151\1\163\2\162\1\160\1\141\1\154\1\126\1\60\1\154\1\126\1\143\1\164\1\120\1\171\2\uffff\1\164\1\145\1\104\1\116\1\117\1\156\1\164\1\147\2\164\2\171\1\145\1\143\1\164\1\157\1\uffff\1\164\2\157\1\145\1\157\1\160\3\60\1\111\1\114\1\145\1\151\1\103\1\171\1\162\1\60\1\122\1\60\1\164\1\141\1\154\1\141\2\154\1\162\1\167\1\145\3\uffff\1\103\1\60\1\162\1\157\1\141\1\171\1\113\1\171\1\uffff\1\141\1\uffff\1\165\1\147\1\164\1\147\1\164\2\60\1\145\1\60\1\101\1\uffff\1\60\1\156\2\160\1\127\1\60\1\143\1\162\1\145\1\141\1\145\1\141\1\uffff\1\171\1\uffff\1\162\1\uffff\1\124\1\uffff\1\60\1\141\1\145\1\150\1\uffff\1\153\1\145\1\60\1\147\1\60\1\147\1\160\1\113\1\111\1\171\1\uffff\1\143\3\60\1\162\1\uffff\1\145\1\uffff\2\145\1\127\1\117\1\160\1\151\2\uffff\1\171\1\uffff\5\60\1\116\1\145\1\164\1\160\5\uffff\2\60\1\171\1\145\2\uffff\1\113\1\60\1\127\1\uffff\1\60\1\uffff";
     static final String DFA12_maxS =
-        "\1\uffff\1\157\2\uffff\1\157\1\141\1\155\1\157\1\162\1\156\1\141\1\166\2\uffff\2\172\1\111\1\115\1\111\1\103\1\117\1\172\2\uffff\2\uffff\1\57\2\uffff\1\157\1\160\1\145\3\uffff\1\165\1\162\1\164\1\163\1\170\1\144\1\156\1\157\1\166\1\164\1\141\4\uffff\1\120\1\121\1\103\1\122\2\172\1\116\5\uffff\1\164\1\154\1\141\1\155\1\162\1\147\1\164\1\172\1\165\1\126\1\145\1\126\1\164\2\145\1\143\1\172\1\125\2\172\2\uffff\1\115\1\124\1\141\1\145\1\151\1\143\1\151\1\143\2\145\1\uffff\1\146\1\157\1\103\1\154\1\157\1\103\1\157\1\162\1\144\1\172\1\uffff\1\111\2\uffff\1\125\1\122\1\151\1\143\1\156\1\151\1\163\1\145\1\164\1\162\1\141\1\154\1\126\1\172\1\154\1\126\1\143\1\164\1\120\1\uffff\1\104\1\116\1\117\1\156\1\164\1\147\2\164\2\172\1\171\1\143\1\164\1\157\1\uffff\1\164\2\157\1\145\1\157\1\172\1\111\1\114\1\145\1\151\1\124\1\171\1\162\2\uffff\1\122\1\164\1\141\1\154\1\141\2\154\1\162\1\167\1\uffff\1\103\1\172\1\162\1\157\1\141\1\171\1\113\1\171\1\141\1\165\1\147\1\164\1\147\1\164\2\172\1\145\1\101\1\uffff\1\172\1\156\2\160\1\127\1\172\1\143\1\162\1\145\1\141\1\145\1\141\2\uffff\1\162\1\124\1\uffff\1\172\1\141\1\145\1\150\1\uffff\1\153\1\145\1\172\1\147\1\172\1\147\1\113\1\111\1\171\1\uffff\1\143\3\172\1\162\1\uffff\1\145\1\uffff\1\145\1\127\1\117\1\160\1\151\3\uffff\4\172\1\116\1\145\1\164\4\uffff\2\172\1\171\2\uffff\1\113\1\127\1\172\1\uffff";
+        "\1\uffff\1\157\2\uffff\1\151\1\155\1\157\1\162\1\156\1\141\1\166\1\171\1\157\2\uffff\2\172\1\111\1\115\1\111\1\103\1\117\1\172\2\uffff\2\uffff\1\57\2\uffff\1\157\1\160\1\145\3\uffff\1\142\1\164\1\163\1\170\1\144\1\156\1\157\1\166\1\164\1\141\1\160\1\162\1\165\4\uffff\1\120\1\121\1\103\1\122\2\172\1\116\5\uffff\1\164\1\154\1\141\1\155\1\162\1\164\1\172\1\165\1\126\1\145\1\126\1\164\2\145\1\143\1\145\1\147\1\162\1\172\1\125\2\172\2\uffff\1\115\1\124\1\141\1\145\1\151\1\143\1\151\1\141\1\145\1\171\1\uffff\1\146\1\157\1\103\1\154\1\157\1\103\1\157\1\162\1\144\2\172\1\145\1\143\1\uffff\1\111\2\uffff\1\125\1\122\1\151\1\143\1\156\1\151\1\163\2\162\1\160\1\141\1\154\1\126\1\172\1\154\1\126\1\143\1\164\1\120\1\171\2\uffff\1\164\1\145\1\104\1\116\1\117\1\156\1\164\1\147\2\164\2\171\1\145\1\143\1\164\1\157\1\uffff\1\164\2\157\1\145\1\157\1\160\3\172\1\111\1\114\1\145\1\151\1\124\1\171\1\162\1\172\1\122\1\172\1\164\1\141\1\154\1\141\2\154\1\162\1\167\1\145\3\uffff\1\103\1\172\1\162\1\157\1\141\1\171\1\113\1\171\1\uffff\1\141\1\uffff\1\165\1\147\1\164\1\147\1\164\2\172\1\145\1\172\1\101\1\uffff\1\172\1\156\2\160\1\127\1\172\1\143\1\162\1\145\1\141\1\145\1\141\1\uffff\1\171\1\uffff\1\162\1\uffff\1\124\1\uffff\1\172\1\141\1\145\1\150\1\uffff\1\153\1\145\1\172\1\147\1\172\1\147\1\160\1\113\1\111\1\171\1\uffff\1\143\3\172\1\162\1\uffff\1\145\1\uffff\2\145\1\127\1\117\1\160\1\151\2\uffff\1\171\1\uffff\5\172\1\116\1\145\1\164\1\160\5\uffff\2\172\1\171\1\145\2\uffff\1\113\1\172\1\127\1\uffff\1\172\1\uffff";
     static final String DFA12_acceptS =
-        "\2\uffff\1\2\1\3\10\uffff\1\30\1\31\10\uffff\1\44\1\45\3\uffff\1\51\1\52\3\uffff\1\44\1\2\1\3\13\uffff\1\30\1\31\1\32\1\33\7\uffff\1\45\1\46\1\47\1\50\1\51\24\uffff\1\41\1\40\12\uffff\1\17\12\uffff\1\34\1\uffff\1\35\1\36\23\uffff\1\25\16\uffff\1\12\15\uffff\1\6\1\7\11\uffff\1\37\22\uffff\1\43\14\uffff\1\20\1\21\2\uffff\1\1\4\uffff\1\15\11\uffff\1\4\5\uffff\1\16\1\uffff\1\14\5\uffff\1\27\1\13\1\10\7\uffff\1\11\1\24\1\23\1\22\3\uffff\1\42\1\5\3\uffff\1\26";
+        "\2\uffff\1\2\1\3\11\uffff\1\36\1\37\10\uffff\1\52\1\53\3\uffff\1\57\1\60\3\uffff\1\52\1\2\1\3\15\uffff\1\36\1\37\1\40\1\41\7\uffff\1\53\1\54\1\55\1\56\1\57\26\uffff\1\47\1\46\12\uffff\1\27\15\uffff\1\42\1\uffff\1\43\1\44\24\uffff\1\31\1\26\20\uffff\1\7\34\uffff\1\35\1\34\1\45\10\uffff\1\4\1\uffff\1\14\12\uffff\1\51\14\uffff\1\15\1\uffff\1\30\1\uffff\1\22\1\uffff\1\1\4\uffff\1\12\12\uffff\1\32\5\uffff\1\13\1\uffff\1\11\6\uffff\1\24\1\10\1\uffff\1\25\11\uffff\1\6\1\21\1\20\1\16\1\17\4\uffff\1\50\1\33\3\uffff\1\5\1\uffff\1\23";
     static final String DFA12_specialS =
-        "\1\1\27\uffff\1\0\1\2\u00e6\uffff}>";
+        "\1\2\30\uffff\1\0\1\1\u0105\uffff}>";
     static final String[] DFA12_transitionS = {
-            "\11\34\2\33\2\34\1\33\22\34\1\33\1\34\1\30\4\34\1\31\5\34\1\14\1\15\1\32\12\27\7\34\1\22\1\26\1\24\1\23\1\16\6\26\1\20\1\26\1\21\14\26\3\34\1\25\1\26\1\34\1\26\1\6\1\1\1\26\1\17\2\26\1\13\1\11\3\26\1\7\2\26\1\10\1\26\1\12\1\4\1\5\6\26\1\2\1\34\1\3\uff82\34",
-            "\1\36\6\uffff\1\37\6\uffff\1\35",
+            "\11\35\2\34\2\35\1\34\22\35\1\34\1\35\1\31\4\35\1\32\5\35\1\15\1\16\1\33\12\30\7\35\1\23\1\27\1\25\1\24\1\17\6\27\1\21\1\27\1\22\14\27\3\35\1\26\1\27\1\35\1\27\1\5\1\1\1\27\1\20\2\27\1\12\1\10\2\27\1\4\1\6\2\27\1\7\1\27\1\11\1\14\1\13\6\27\1\2\1\35\1\3\uff82\35",
+            "\1\37\6\uffff\1\40\6\uffff\1\36",
             "",
             "",
-            "\1\43",
             "\1\44",
             "\1\45\13\uffff\1\46",
             "\1\47\7\uffff\1\51\5\uffff\1\50",
@@ -1627,89 +1800,86 @@ public class InternalBESSLexer extends Lexer {
             "\1\53",
             "\1\54",
             "\1\55",
+            "\1\57\27\uffff\1\56",
+            "\1\60",
             "",
             "",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
-            "\1\62\2\uffff\1\63",
-            "\1\64",
-            "\1\66\5\uffff\1\65",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\1\65\2\uffff\1\66",
             "\1\67",
-            "\1\70",
-            "\32\40\4\uffff\1\40\1\uffff\32\40",
+            "\1\71\5\uffff\1\70",
+            "\1\72",
+            "\1\73",
+            "\32\41\4\uffff\1\41\1\uffff\32\41",
             "",
             "",
-            "\0\72",
-            "\0\72",
-            "\1\73\4\uffff\1\74",
+            "\0\75",
+            "\0\75",
+            "\1\76\4\uffff\1\77",
             "",
             "",
-            "\1\76\1\77",
-            "\1\100",
-            "\1\101",
-            "",
-            "",
-            "",
-            "\1\102",
+            "\1\101\1\102",
             "\1\103",
             "\1\104",
+            "",
+            "",
+            "",
             "\1\105",
-            "\1\106\11\uffff\1\107",
-            "\1\110",
-            "\1\111",
+            "\1\106",
+            "\1\107",
+            "\1\110\11\uffff\1\111",
             "\1\112",
             "\1\113",
             "\1\114",
             "\1\115",
-            "",
-            "",
-            "",
-            "",
             "\1\116",
             "\1\117",
             "\1\120",
             "\1\121",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
-            "\1\124\1\125",
+            "\1\122",
+            "",
+            "",
+            "",
+            "",
+            "\1\123",
+            "\1\124",
+            "\1\125",
+            "\1\126",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\1\131\1\132",
             "",
             "",
             "",
             "",
             "",
-            "\1\127\5\uffff\1\126",
-            "\1\130",
-            "\1\131",
-            "\1\132",
-            "\1\133",
-            "\1\134",
+            "\1\134\5\uffff\1\133",
             "\1\135",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
+            "\1\136",
             "\1\137",
-            "\1\141\21\uffff\1\140",
-            "\1\142",
-            "\1\144\21\uffff\1\143",
-            "\1\145",
-            "\1\146",
+            "\1\140",
+            "\1\141",
+            "\12\41\7\uffff\23\41\1\142\6\41\4\uffff\1\41\1\uffff\32\41",
+            "\1\144",
+            "\1\146\21\uffff\1\145",
             "\1\147",
-            "\1\150",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
+            "\1\151\21\uffff\1\150",
             "\1\152",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
-            "",
-            "",
+            "\1\153",
+            "\1\154",
             "\1\155",
             "\1\156",
             "\1\157",
             "\1\160",
-            "\1\161",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
             "\1\162",
-            "\1\163",
-            "\1\164",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "",
+            "",
             "\1\165",
             "\1\166",
-            "",
             "\1\167",
             "\1\170",
             "\1\171",
@@ -1718,158 +1888,194 @@ public class InternalBESSLexer extends Lexer {
             "\1\174",
             "\1\175",
             "\1\176",
+            "",
             "\1\177",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
-            "",
+            "\1\u0080",
             "\1\u0081",
-            "",
-            "",
             "\1\u0082",
             "\1\u0083",
             "\1\u0084",
             "\1\u0085",
             "\1\u0086",
             "\1\u0087",
-            "\1\u0088",
-            "\1\u0089",
-            "\1\u008a",
+            "\12\41\7\uffff\23\41\1\u0088\6\41\4\uffff\1\41\1\uffff\32\41",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
             "\1\u008b",
             "\1\u008c",
+            "",
             "\1\u008d",
+            "",
+            "",
             "\1\u008e",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
+            "\1\u008f",
             "\1\u0090",
             "\1\u0091",
             "\1\u0092",
             "\1\u0093",
             "\1\u0094",
-            "",
             "\1\u0095",
             "\1\u0096",
             "\1\u0097",
             "\1\u0098",
             "\1\u0099",
             "\1\u009a",
-            "\1\u009b",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
             "\1\u009c",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
+            "\1\u009d",
+            "\1\u009e",
             "\1\u009f",
             "\1\u00a0",
             "\1\u00a1",
-            "\1\u00a2",
             "",
+            "",
+            "\1\u00a2",
             "\1\u00a3",
             "\1\u00a4",
             "\1\u00a5",
             "\1\u00a6",
             "\1\u00a7",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
+            "\1\u00a8",
             "\1\u00a9",
             "\1\u00aa",
             "\1\u00ab",
             "\1\u00ac",
-            "\1\u00ad\20\uffff\1\u00ae",
+            "\1\u00ad",
+            "\1\u00ae",
             "\1\u00af",
             "\1\u00b0",
-            "",
-            "",
             "\1\u00b1",
+            "",
             "\1\u00b2",
             "\1\u00b3",
             "\1\u00b4",
             "\1\u00b5",
             "\1\u00b6",
             "\1\u00b7",
-            "\1\u00b8",
-            "\1\u00b9",
-            "",
-            "\1\u00ba",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\1\u00bb",
             "\1\u00bc",
             "\1\u00bd",
             "\1\u00be",
-            "\1\u00bf",
-            "\1\u00c0",
+            "\1\u00bf\20\uffff\1\u00c0",
             "\1\u00c1",
             "\1\u00c2",
-            "\1\u00c3",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
             "\1\u00c4",
-            "\1\u00c5",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
             "\1\u00c6",
             "\1\u00c7",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
+            "\1\u00c8",
+            "\1\u00c9",
             "\1\u00ca",
             "\1\u00cb",
-            "",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
+            "\1\u00cc",
             "\1\u00cd",
             "\1\u00ce",
+            "",
+            "",
+            "",
             "\1\u00cf",
-            "\1\u00d0",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\1\u00d1",
             "\1\u00d2",
             "\1\u00d3",
             "\1\u00d4",
             "\1\u00d5",
             "\1\u00d6",
-            "\1\u00d7",
             "",
+            "\1\u00d7",
             "",
             "\1\u00d8",
             "\1\u00d9",
-            "",
-            "\12\40\7\uffff\23\40\1\u00da\6\40\4\uffff\1\40\1\uffff\32\40",
+            "\1\u00da",
+            "\1\u00db",
             "\1\u00dc",
-            "\1\u00dd",
-            "\1\u00de",
-            "",
-            "\1\u00df",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\12\41\7\uffff\23\41\1\u00de\6\41\4\uffff\1\41\1\uffff\32\41",
             "\1\u00e0",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
             "\1\u00e2",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
+            "",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
             "\1\u00e4",
             "\1\u00e5",
             "\1\u00e6",
             "\1\u00e7",
-            "",
-            "\1\u00e8",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\1\u00e9",
+            "\1\u00ea",
+            "\1\u00eb",
             "\1\u00ec",
-            "",
             "\1\u00ed",
-            "",
             "\1\u00ee",
+            "",
             "\1\u00ef",
+            "",
             "\1\u00f0",
+            "",
             "\1\u00f1",
-            "\1\u00f2",
             "",
+            "\12\41\7\uffff\23\41\1\u00f2\6\41\4\uffff\1\41\1\uffff\32\41",
+            "\1\u00f4",
+            "\1\u00f5",
+            "\1\u00f6",
             "",
-            "",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
             "\1\u00f7",
             "\1\u00f8",
-            "\1\u00f9",
-            "",
-            "",
-            "",
-            "",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\1\u00fa",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
             "\1\u00fc",
-            "",
-            "",
             "\1\u00fd",
             "\1\u00fe",
-            "\12\40\7\uffff\32\40\4\uffff\1\40\1\uffff\32\40",
+            "\1\u00ff",
+            "\1\u0100",
+            "",
+            "\1\u0101",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\12\41\7\uffff\23\41\1\u0104\6\41\4\uffff\1\41\1\uffff\32\41",
+            "\1\u0106",
+            "",
+            "\1\u0107",
+            "",
+            "\1\u0108",
+            "\1\u0109",
+            "\1\u010a",
+            "\1\u010b",
+            "\1\u010c",
+            "\1\u010d",
+            "",
+            "",
+            "\1\u010e",
+            "",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\1\u0114",
+            "\1\u0115",
+            "\1\u0116",
+            "\1\u0117",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\1\u011a",
+            "\1\u011b",
+            "",
+            "",
+            "\1\u011c",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
+            "\1\u011e",
+            "",
+            "\12\41\7\uffff\32\41\4\uffff\1\41\1\uffff\32\41",
             ""
     };
 
@@ -1903,23 +2109,33 @@ public class InternalBESSLexer extends Lexer {
             this.transition = DFA12_transition;
         }
         public String getDescription() {
-            return "1:1: Tokens : ( T__11 | T__12 | T__13 | T__14 | T__15 | T__16 | T__17 | T__18 | T__19 | T__20 | T__21 | T__22 | T__23 | T__24 | T__25 | T__26 | T__27 | T__28 | T__29 | T__30 | T__31 | T__32 | T__33 | T__34 | T__35 | T__36 | T__37 | T__38 | T__39 | T__40 | T__41 | T__42 | T__43 | T__44 | T__45 | RULE_ID | RULE_INT | RULE_STRING | RULE_ML_COMMENT | RULE_SL_COMMENT | RULE_WS | RULE_ANY_OTHER );";
+            return "1:1: Tokens : ( T__11 | T__12 | T__13 | T__14 | T__15 | T__16 | T__17 | T__18 | T__19 | T__20 | T__21 | T__22 | T__23 | T__24 | T__25 | T__26 | T__27 | T__28 | T__29 | T__30 | T__31 | T__32 | T__33 | T__34 | T__35 | T__36 | T__37 | T__38 | T__39 | T__40 | T__41 | T__42 | T__43 | T__44 | T__45 | T__46 | T__47 | T__48 | T__49 | T__50 | T__51 | RULE_ID | RULE_INT | RULE_STRING | RULE_ML_COMMENT | RULE_SL_COMMENT | RULE_WS | RULE_ANY_OTHER );";
         }
         public int specialStateTransition(int s, IntStream _input) throws NoViableAltException {
             IntStream input = _input;
         	int _s = s;
             switch ( s ) {
                     case 0 : 
-                        int LA12_24 = input.LA(1);
+                        int LA12_25 = input.LA(1);
 
                         s = -1;
-                        if ( ((LA12_24>='\u0000' && LA12_24<='\uFFFF')) ) {s = 58;}
+                        if ( ((LA12_25>='\u0000' && LA12_25<='\uFFFF')) ) {s = 61;}
 
-                        else s = 28;
+                        else s = 29;
 
                         if ( s>=0 ) return s;
                         break;
                     case 1 : 
+                        int LA12_26 = input.LA(1);
+
+                        s = -1;
+                        if ( ((LA12_26>='\u0000' && LA12_26<='\uFFFF')) ) {s = 61;}
+
+                        else s = 29;
+
+                        if ( s>=0 ) return s;
+                        break;
+                    case 2 : 
                         int LA12_0 = input.LA(1);
 
                         s = -1;
@@ -1929,65 +2145,57 @@ public class InternalBESSLexer extends Lexer {
 
                         else if ( (LA12_0=='}') ) {s = 3;}
 
-                        else if ( (LA12_0=='s') ) {s = 4;}
+                        else if ( (LA12_0=='l') ) {s = 4;}
 
-                        else if ( (LA12_0=='t') ) {s = 5;}
+                        else if ( (LA12_0=='b') ) {s = 5;}
 
-                        else if ( (LA12_0=='b') ) {s = 6;}
+                        else if ( (LA12_0=='m') ) {s = 6;}
 
-                        else if ( (LA12_0=='m') ) {s = 7;}
+                        else if ( (LA12_0=='p') ) {s = 7;}
 
-                        else if ( (LA12_0=='p') ) {s = 8;}
+                        else if ( (LA12_0=='i') ) {s = 8;}
 
-                        else if ( (LA12_0=='i') ) {s = 9;}
+                        else if ( (LA12_0=='r') ) {s = 9;}
 
-                        else if ( (LA12_0=='r') ) {s = 10;}
+                        else if ( (LA12_0=='h') ) {s = 10;}
 
-                        else if ( (LA12_0=='h') ) {s = 11;}
+                        else if ( (LA12_0=='t') ) {s = 11;}
 
-                        else if ( (LA12_0=='-') ) {s = 12;}
+                        else if ( (LA12_0=='s') ) {s = 12;}
 
-                        else if ( (LA12_0=='.') ) {s = 13;}
+                        else if ( (LA12_0=='-') ) {s = 13;}
 
-                        else if ( (LA12_0=='E') ) {s = 14;}
+                        else if ( (LA12_0=='.') ) {s = 14;}
 
-                        else if ( (LA12_0=='e') ) {s = 15;}
+                        else if ( (LA12_0=='E') ) {s = 15;}
 
-                        else if ( (LA12_0=='L') ) {s = 16;}
+                        else if ( (LA12_0=='e') ) {s = 16;}
 
-                        else if ( (LA12_0=='N') ) {s = 17;}
+                        else if ( (LA12_0=='L') ) {s = 17;}
 
-                        else if ( (LA12_0=='A') ) {s = 18;}
+                        else if ( (LA12_0=='N') ) {s = 18;}
 
-                        else if ( (LA12_0=='D') ) {s = 19;}
+                        else if ( (LA12_0=='A') ) {s = 19;}
 
-                        else if ( (LA12_0=='C') ) {s = 20;}
+                        else if ( (LA12_0=='D') ) {s = 20;}
 
-                        else if ( (LA12_0=='^') ) {s = 21;}
+                        else if ( (LA12_0=='C') ) {s = 21;}
 
-                        else if ( (LA12_0=='B'||(LA12_0>='F' && LA12_0<='K')||LA12_0=='M'||(LA12_0>='O' && LA12_0<='Z')||LA12_0=='_'||LA12_0=='a'||LA12_0=='d'||(LA12_0>='f' && LA12_0<='g')||(LA12_0>='j' && LA12_0<='l')||(LA12_0>='n' && LA12_0<='o')||LA12_0=='q'||(LA12_0>='u' && LA12_0<='z')) ) {s = 22;}
+                        else if ( (LA12_0=='^') ) {s = 22;}
 
-                        else if ( ((LA12_0>='0' && LA12_0<='9')) ) {s = 23;}
+                        else if ( (LA12_0=='B'||(LA12_0>='F' && LA12_0<='K')||LA12_0=='M'||(LA12_0>='O' && LA12_0<='Z')||LA12_0=='_'||LA12_0=='a'||LA12_0=='d'||(LA12_0>='f' && LA12_0<='g')||(LA12_0>='j' && LA12_0<='k')||(LA12_0>='n' && LA12_0<='o')||LA12_0=='q'||(LA12_0>='u' && LA12_0<='z')) ) {s = 23;}
 
-                        else if ( (LA12_0=='\"') ) {s = 24;}
+                        else if ( ((LA12_0>='0' && LA12_0<='9')) ) {s = 24;}
 
-                        else if ( (LA12_0=='\'') ) {s = 25;}
+                        else if ( (LA12_0=='\"') ) {s = 25;}
 
-                        else if ( (LA12_0=='/') ) {s = 26;}
+                        else if ( (LA12_0=='\'') ) {s = 26;}
 
-                        else if ( ((LA12_0>='\t' && LA12_0<='\n')||LA12_0=='\r'||LA12_0==' ') ) {s = 27;}
+                        else if ( (LA12_0=='/') ) {s = 27;}
 
-                        else if ( ((LA12_0>='\u0000' && LA12_0<='\b')||(LA12_0>='\u000B' && LA12_0<='\f')||(LA12_0>='\u000E' && LA12_0<='\u001F')||LA12_0=='!'||(LA12_0>='#' && LA12_0<='&')||(LA12_0>='(' && LA12_0<=',')||(LA12_0>=':' && LA12_0<='@')||(LA12_0>='[' && LA12_0<=']')||LA12_0=='`'||LA12_0=='|'||(LA12_0>='~' && LA12_0<='\uFFFF')) ) {s = 28;}
+                        else if ( ((LA12_0>='\t' && LA12_0<='\n')||LA12_0=='\r'||LA12_0==' ') ) {s = 28;}
 
-                        if ( s>=0 ) return s;
-                        break;
-                    case 2 : 
-                        int LA12_25 = input.LA(1);
-
-                        s = -1;
-                        if ( ((LA12_25>='\u0000' && LA12_25<='\uFFFF')) ) {s = 58;}
-
-                        else s = 28;
+                        else if ( ((LA12_0>='\u0000' && LA12_0<='\b')||(LA12_0>='\u000B' && LA12_0<='\f')||(LA12_0>='\u000E' && LA12_0<='\u001F')||LA12_0=='!'||(LA12_0>='#' && LA12_0<='&')||(LA12_0>='(' && LA12_0<=',')||(LA12_0>=':' && LA12_0<='@')||(LA12_0>='[' && LA12_0<=']')||LA12_0=='`'||LA12_0=='|'||(LA12_0>='~' && LA12_0<='\uFFFF')) ) {s = 29;}
 
                         if ( s>=0 ) return s;
                         break;

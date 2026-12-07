@@ -13,6 +13,7 @@ public abstract class AbstractBESSValidator extends AbstractDeclarativeValidator
 	@Override
 	protected List<EPackage> getEPackages() {
 		List<EPackage> result = new ArrayList<EPackage>();
+		result.add(EPackage.Registry.INSTANCE.getEPackage("http://www.eclipse.org/emf/2002/Ecore"));
 		result.add(EPackage.Registry.INSTANCE.getEPackage("http://www.example.org/bESS"));
 		return result;
 	}

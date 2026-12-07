@@ -3,101 +3,27 @@
 // Two BMS units, each managing three racks.
 // Built from: LIB_BMS_MODBUS, LIB_RACK_LFP_1500V, LIB_INV_2500KW, LIB_HVAC_LIQUID_60KW
 
+
+
 container LargeLiquidCooled {
 
-    bms L_BMS1 {
-        manufacturer "Example Manufacturer"
-        model "BMS-M200"
-        protocol "Modbus TCP"
-    }
 
-    bms L_BMS2 {
-        manufacturer "Example Manufacturer"
-        model "BMS-M200"
-        protocol "Modbus TCP"
-    }
+    bms L_BMS1 type LIB_BMS_MODBUS
+    bms L_BMS2 type LIB_BMS_MODBUS
 
-    batteryRack L_Rack1 {
-        manufacturer "Example Manufacturer"
-        model "BR-LFP-372"
-        capacityKWh 372.0
-        minVoltage 1100.0
-        chemistry LFP
-        maxVoltage 1450.0
-        bms L_BMS1
-    }
+    batteryRack L_Rack1 type LIB_RACK_LFP_1500V bms L_BMS1
+    batteryRack L_Rack2 type LIB_RACK_LFP_1500V bms L_BMS1
+    batteryRack L_Rack3 type LIB_RACK_LFP_1500V bms L_BMS1
 
-    batteryRack L_Rack2 {
-        manufacturer "Example Manufacturer"
-        model "BR-LFP-372"
-        capacityKWh 372.0
-        minVoltage 1100.0
-        chemistry LFP
-        maxVoltage 1450.0
-        bms L_BMS1
-    }
+    batteryRack L_Rack4 type LIB_RACK_LFP_1500V bms L_BMS2
+    batteryRack L_Rack5 type LIB_RACK_LFP_1500V bms L_BMS2
+    batteryRack L_Rack6 type LIB_RACK_LFP_1500V bms L_BMS2
 
-    batteryRack L_Rack3 {
-        manufacturer "Example Manufacturer"
-        model "BR-LFP-372"
-        capacityKWh 372.0
-        minVoltage 1100.0
-        chemistry LFP
-        maxVoltage 1450.0
-        bms L_BMS1
-    }
+    inverter L_INV1 type LIB_INV_2500KW
 
-    batteryRack L_Rack4 {
-        manufacturer "Example Manufacturer"
-        model "BR-LFP-372"
-        capacityKWh 372.0
-        minVoltage 1100.0
-        chemistry LFP
-        maxVoltage 1450.0
-        bms L_BMS2
-    }
 
-    batteryRack L_Rack5 {
-        manufacturer "Example Manufacturer"
-        model "BR-LFP-372"
-        capacityKWh 372.0
-        minVoltage 1100.0
-        chemistry LFP
-        maxVoltage 1450.0
-        bms L_BMS2
-    }
-
-    batteryRack L_Rack6 {
-        manufacturer "Example Manufacturer"
-        model "BR-LFP-372"
-        capacityKWh 372.0
-        minVoltage 1100.0
-        chemistry LFP
-        maxVoltage 1450.0
-        bms L_BMS2
-    }
-
-    inverter L_INV1 {
-        manufacturer "Example Manufacturer"
-        model "PCS-2500"
-        ratedPowerKW 2500.0
-        minDCVoltage 1000.0
-        maxDCVoltage 1500.0
-    }
-
-    hvac L_HVAC1 {
-        manufacturer "Example Manufacturer"
-        model "LC-60"
-        coolingCapacityKW 60.0
-        coolingType LIQUID
-    }
-
-    hvac L_HVAC2 {
-        manufacturer "Example Manufacturer"
-        model "LC-60"
-        coolingCapacityKW 60.0
-        coolingType LIQUID
-    }
+    hvac L_HVAC1 type LIB_HVAC_LIQUID_60KW
+    hvac L_HVAC2 type LIB_HVAC_LIQUID_60KW
 
     connection L_DC1 {
         connectionType DC
@@ -135,6 +61,7 @@ container LargeLiquidCooled {
         target L_INV1
     }
 
+
     connection L_COM1 {
         connectionType COMMUNICATION
         source L_BMS1
@@ -146,6 +73,7 @@ container LargeLiquidCooled {
         source L_BMS2
         target L_INV1
     }
+
 
     connection L_CTRL1 {
         connectionType CONTROL

@@ -1,3 +1,4 @@
+
 package org.example.bess.dsl.generator
 
 import org.eclipse.emf.ecore.resource.Resource
@@ -10,30 +11,167 @@ import java.nio.charset.StandardCharsets
 
 import BESS_DSL.BESSContainer
 import BESS_DSL.Equipment
+import BESS_DSL.EquipmentType
 import BESS_DSL.BatteryRack
 import BESS_DSL.BMS
 import BESS_DSL.Inverter
 import BESS_DSL.HVAC
 import BESS_DSL.Connection
+import BESS_DSL.BatteryChemistry
+import BESS_DSL.CoolingType
 
 class BESSGenerator extends AbstractGenerator {
 
-    // Generate all output files when the model is saved
-    override void doGenerate(Resource resource, IFileSystemAccess2 fsa, IGeneratorContext context) {
+    // EQUIPMENT SPECIFICATION HELPERS
+
+    def EquipmentType getSpecification(Equipment equipment) {
+        switch equipment {
+            BatteryRack: equipment.type
+            BMS: equipment.type
+            Inverter: equipment.type
+            HVAC: equipment.type
+            default: null
+        }
+    }
+
+    def String getManufacturer(Equipment equipment) {
+        val specification = getSpecification(equipment)
+
+        if (specification !== null) {
+            return specification.manufacturer
+        }
+
+        return equipment.manufacturer
+    }
+
+    def String getModel(Equipment equipment) {
+        val specification = getSpecification(equipment)
+
+        if (specification !== null) {
+            return specification.model
+        }
+
+        return equipment.model
+    }
+
+    def double getBatteryCapacity(BatteryRack rack) {
+        if (rack.type !== null) {
+            return rack.type.capacityKWh
+        }
+
+        return rack.capacityKWh
+    }
+
+    def double getBatteryMinVoltage(BatteryRack rack) {
+        if (rack.type !== null) {
+            return rack.type.minVoltage
+        }
+
+        return rack.minVoltage
+    }
+
+    def double getBatteryMaxVoltage(BatteryRack rack) {
+        if (rack.type !== null) {
+            return rack.type.maxVoltage
+        }
+
+        return rack.maxVoltage
+    }
+
+    def BatteryChemistry getBatteryChemistry(BatteryRack rack) {
+        if (rack.type !== null) {
+            return rack.type.chemistry
+        }
+
+        return rack.chemistry
+    }
+
+    def String getBMSProtocol(BMS bms) {
+        if (bms.type !== null) {
+            return bms.type.protocol
+        }
+
+        return bms.protocol
+    }
+
+    def double getInverterPower(Inverter inverter) {
+        if (inverter.type !== null) {
+            return inverter.type.ratedPowerKW
+        }
+
+        return inverter.ratedPowerKW
+    }
+
+    def double getInverterMinVoltage(Inverter inverter) {
+        if (inverter.type !== null) {
+            return inverter.type.minDCVoltage
+        }
+
+        return inverter.minDCVoltage
+    }
+
+    def double getInverterMaxVoltage(Inverter inverter) {
+        if (inverter.type !== null) {
+            return inverter.type.maxDCVoltage
+        }
+
+        return inverter.maxDCVoltage
+    }
+
+    def double getHVACCapacity(HVAC hvac) {
+        if (hvac.type !== null) {
+            return hvac.type.coolingCapacityKW
+        }
+
+        return hvac.coolingCapacityKW
+    }
+
+    def CoolingType getHVACCoolingType(HVAC hvac) {
+        if (hvac.type !== null) {
+            return hvac.type.coolingType
+        }
+
+        return hvac.coolingType
+    }
+
+
+    // GENERATE OUTPUT FILES
+
+    override void doGenerate(
+        Resource resource,
+        IFileSystemAccess2 fsa,
+        IGeneratorContext context
+    ) {
+
+        // Only generate output for container models.
+        // Equipment library files are ignored.
+
         for (container : resource.contents.filter(BESSContainer)) {
 
-            fsa.generateFile(container.name + "_summary.txt", generateSummary(container))
-            fsa.generateFile(container.name + ".json", generateJSON(container))
+            fsa.generateFile(
+                container.name + "_summary.txt",
+                generateSummary(container)
+            )
+
+            fsa.generateFile(
+                container.name + ".json",
+                generateJSON(container)
+            )
 
             val diagram = generateDiagram(container).toString
 
-            fsa.generateFile(container.name + ".dot", diagram)
+            fsa.generateFile(
+                container.name + ".dot",
+                diagram
+            )
 
             generateImage(container.name, diagram, fsa)
         }
     }
 
-    // Generate a human-readable container summary
+
+    // CONTAINER SUMMARY
+
     def generateSummary(BESSContainer container) '''
         BESS Container Summary
         ======================
@@ -47,9 +185,9 @@ class BESSGenerator extends AbstractGenerator {
         HVAC Units: «container.equipment.filter(HVAC).size»
         Total Connections: «container.connections.size»
 
-        Total Battery Capacity: «container.equipment.filter(BatteryRack).fold(0.0, [total, rack | total + rack.capacityKWh])» kWh
-        Total Inverter Power: «container.equipment.filter(Inverter).fold(0.0, [total, inverter | total + inverter.ratedPowerKW])» kW
-        Total Cooling Capacity: «container.equipment.filter(HVAC).fold(0.0, [total, hvac | total + hvac.coolingCapacityKW])» kW
+        Total Battery Capacity: «container.equipment.filter(BatteryRack).fold(0.0, [total, rack | total + getBatteryCapacity(rack)])» kWh
+        Total Inverter Power: «container.equipment.filter(Inverter).fold(0.0, [total, inverter | total + getInverterPower(inverter)])» kW
+        Total Cooling Capacity: «container.equipment.filter(HVAC).fold(0.0, [total, hvac | total + getHVACCapacity(hvac)])» kW
 
         Equipment
         =========
@@ -57,8 +195,13 @@ class BESSGenerator extends AbstractGenerator {
         «FOR equipment : container.equipment»
             ID: «equipment.id»
             Type: «equipment.eClass.name»
-            Manufacturer: «equipment.manufacturer»
-            Model: «equipment.model»
+            Manufacturer: «getManufacturer(equipment)»
+            Model: «getModel(equipment)»
+            «IF getSpecification(equipment) !== null»
+                Library Specification: «getSpecification(equipment).name»
+            «ELSE»
+                Library Specification: Manually defined
+            «ENDIF»
 
         «ENDFOR»
 
@@ -74,7 +217,9 @@ class BESSGenerator extends AbstractGenerator {
         «ENDFOR»
     '''
 
-    // Generate the overall JSON configuration
+
+    // JSON CONFIGURATION
+
     def generateJSON(BESSContainer container) '''
         {
             "container": «jsonString(container.name)»,
@@ -91,36 +236,43 @@ class BESSGenerator extends AbstractGenerator {
         }
     '''
 
-    // Generate JSON properties for each equipment type
+
+    // EQUIPMENT JSON
+
     def equipmentJSON(Equipment equipment) '''
         {
             "id": «jsonString(equipment.id)»,
-            "manufacturer": «jsonString(equipment.manufacturer)»,
-            "model": «jsonString(equipment.model)»,
+            "manufacturer": «jsonString(getManufacturer(equipment))»,
+            "model": «jsonString(getModel(equipment))»,
             «switch equipment {
+
                 BatteryRack: '''
                     "type": "BatteryRack",
-                    "capacityKWh": «equipment.capacityKWh»,
-                    "minVoltage": «equipment.minVoltage»,
-                    "maxVoltage": «equipment.maxVoltage»,
-                    "chemistry": «jsonString(equipment.chemistry.toString)»,
+                    "capacityKWh": «getBatteryCapacity(equipment)»,
+                    "minVoltage": «getBatteryMinVoltage(equipment)»,
+                    "maxVoltage": «getBatteryMaxVoltage(equipment)»,
+                    "chemistry": «jsonString(getBatteryChemistry(equipment).toString)»,
                     "bms": «jsonString(equipment.bms?.id)»
                 '''
+
                 BMS: '''
                     "type": "BMS",
-                    "protocol": «jsonString(equipment.protocol)»
+                    "protocol": «jsonString(getBMSProtocol(equipment))»
                 '''
+
                 Inverter: '''
                     "type": "Inverter",
-                    "ratedPowerKW": «equipment.ratedPowerKW»,
-                    "minDCVoltage": «equipment.minDCVoltage»,
-                    "maxDCVoltage": «equipment.maxDCVoltage»
+                    "ratedPowerKW": «getInverterPower(equipment)»,
+                    "minDCVoltage": «getInverterMinVoltage(equipment)»,
+                    "maxDCVoltage": «getInverterMaxVoltage(equipment)»
                 '''
+
                 HVAC: '''
                     "type": "HVAC",
-                    "coolingCapacityKW": «equipment.coolingCapacityKW»,
-                    "coolingType": «jsonString(equipment.coolingType.toString)»
+                    "coolingCapacityKW": «getHVACCapacity(equipment)»,
+                    "coolingType": «jsonString(getHVACCoolingType(equipment).toString)»
                 '''
+
                 default: '''
                     "type": "Unknown"
                 '''
@@ -128,7 +280,9 @@ class BESSGenerator extends AbstractGenerator {
         }
     '''
 
-    // Generate JSON properties for each connection
+
+    // CONNECTION JSON
+
     def connectionJSON(Connection connection) '''
         {
             "id": «jsonString(connection.id)»,
@@ -138,32 +292,45 @@ class BESSGenerator extends AbstractGenerator {
         }
     '''
 
-    // Escape special characters in JSON strings
+
+    // JSON STRING ESCAPING
+
     def String jsonString(String value) {
+
         if (value === null) {
             return "null"
         }
 
         val result = new StringBuilder
+
         result.append('"')
 
         for (c : value.toCharArray) {
+
             if (c == '"' || c == '\\') {
                 result.append('\\').append(c)
+
             } else if (c < 32) {
-                result.append(String.format("\\u%04x", c as int))
+                result.append(
+                    String.format("\\u%04x", c as int)
+                )
+
             } else {
                 result.append(c)
             }
         }
 
         result.append('"')
+
         return result.toString
     }
 
-    // Generate a Graphviz equipment diagram
+
+    // GRAPHVIZ DIAGRAM
+
     def generateDiagram(BESSContainer container) '''
         digraph BESS {
+
             graph [
                 label=«dotString(container.name)»,
                 labelloc="t",
@@ -189,87 +356,118 @@ class BESSGenerator extends AbstractGenerator {
             ];
 
             «FOR equipment : container.equipment»
+
                 «dotString(equipment.id)» [
                     label=«dotString(equipmentLabel(equipment))»,
                     fillcolor="«equipmentColor(equipment)»"
                 ];
+
             «ENDFOR»
 
             «FOR connection : container.connections»
+
                 «dotString(connection.source.id)» -> «dotString(connection.target.id)» [
                     label="«connection.connectionType»",
                     color="«connectionColor(connection)»",
                     dir=none
                 ];
+
             «ENDFOR»
 
             «FOR rack : container.equipment.filter(BatteryRack)»
+
                 «IF rack.bms !== null»
+
                     «dotString(rack.id)» -> «dotString(rack.bms.id)» [
                         label="BMS",
                         style=dashed,
                         color="gray",
                         dir=none
                     ];
+
                 «ENDIF»
+
             «ENDFOR»
         }
     '''
 
-    // Generate equipment labels for the diagram
+
+    // EQUIPMENT DIAGRAM LABELS
+
     def String equipmentLabel(Equipment equipment) {
+
         switch equipment {
+
             BatteryRack:
                 equipment.id + "\nBattery Rack\n" +
-                equipment.capacityKWh + " kWh\n" +
-                equipment.chemistry + "\n" +
-                equipment.minVoltage + " - " +
-                equipment.maxVoltage + " V"
+                getBatteryCapacity(equipment) + " kWh\n" +
+                getBatteryChemistry(equipment) + "\n" +
+                getBatteryMinVoltage(equipment) + " - " +
+                getBatteryMaxVoltage(equipment) + " V"
 
             BMS:
                 equipment.id + "\nBMS\n" +
-                equipment.protocol
+                getBMSProtocol(equipment)
 
             Inverter:
                 equipment.id + "\nInverter\n" +
-                equipment.manufacturer + " " +
-                equipment.model + "\n" +
-                equipment.ratedPowerKW + " kW"
+                getManufacturer(equipment) + " " +
+                getModel(equipment) + "\n" +
+                getInverterPower(equipment) + " kW"
 
             HVAC:
                 equipment.id + "\nHVAC\n" +
-                equipment.coolingCapacityKW + " kW\n" +
-                equipment.coolingType
+                getHVACCapacity(equipment) + " kW\n" +
+                getHVACCoolingType(equipment)
 
             default:
                 equipment.id
         }
     }
 
-    // Assign colors to equipment types
+
+    // EQUIPMENT COLORS
+
     def String equipmentColor(Equipment equipment) {
+
         switch equipment {
+
             BatteryRack: "#BBF7D0"
+
             BMS: "#E9D5FF"
+
             Inverter: "#BFDBFE"
+
             HVAC: "#CFFAFE"
+
             default: "#E5E7EB"
         }
     }
 
-    // Assign colors to connection types
+
+    // CONNECTION COLORS
+
     def String connectionColor(Connection connection) {
+
         switch connection.connectionType.toString {
+
             case "DC": "#DC2626"
+
             case "AC": "#2563EB"
+
             case "COMMUNICATION": "#9333EA"
+
             case "CONTROL": "#EA580C"
+
             default: "#6B7280"
         }
     }
 
-    // Escape special characters and line breaks for Graphviz
+
+    // GRAPHVIZ STRING ESCAPING
+
     def String dotString(String value) {
+
         if (value === null) {
             return '""'
         }
@@ -281,9 +479,17 @@ class BESSGenerator extends AbstractGenerator {
             .replace("\n", "\\n") + '"'
     }
 
-    // Automatically convert the DOT diagram into a PNG image
-    def void generateImage(String name, String diagram, IFileSystemAccess2 fsa) {
+
+    // PNG IMAGE GENERATION
+
+    def void generateImage(
+        String name,
+        String diagram,
+        IFileSystemAccess2 fsa
+    ) {
+
         try {
+
             val process = new ProcessBuilder("dot", "-Tpng")
                 .redirectError(ProcessBuilder.Redirect.INHERIT)
                 .start()
@@ -291,8 +497,13 @@ class BESSGenerator extends AbstractGenerator {
             val input = process.outputStream
 
             try {
-                input.write(diagram.getBytes(StandardCharsets.UTF_8))
+
+                input.write(
+                    diagram.getBytes(StandardCharsets.UTF_8)
+                )
+
             } finally {
+
                 input.close()
             }
 
@@ -300,13 +511,24 @@ class BESSGenerator extends AbstractGenerator {
             val exitCode = process.waitFor()
 
             if (exitCode == 0) {
-                fsa.generateFile(name + ".png", new ByteArrayInputStream(image))
+
+                fsa.generateFile(
+                    name + ".png",
+                    new ByteArrayInputStream(image)
+                )
+
             } else {
-                System.err.println("Graphviz failed with exit code: " + exitCode)
+
+                System.err.println(
+                    "Graphviz failed with exit code: " + exitCode
+                )
             }
 
         } catch (Exception e) {
-            System.err.println("Image generation failed: " + e.message)
+
+            System.err.println(
+                "Image generation failed: " + e.message
+            )
         }
     }
 }

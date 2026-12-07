@@ -3,89 +3,29 @@
 // Racks 1-2 feed inverter 1, racks 3-4 feed inverter 2.
 // Built from: LIB_BMS_CAN, LIB_RACK_NMC_1000V, LIB_INV_250KW, LIB_HVAC_AIR_20KW
 
+
 container MultiInverter {
 
-    bms M_BMS1 {
-        manufacturer "Example Manufacturer"
-        model "BMS-C100"
-        protocol "CAN"
-    }
 
-    bms M_BMS2 {
-        manufacturer "Example Manufacturer"
-        model "BMS-C100"
-        protocol "CAN"
-    }
+    bms M_BMS1 type LIB_BMS_CAN
+    bms M_BMS2 type LIB_BMS_CAN
 
-    batteryRack M_Rack1 {
-        manufacturer "Example Manufacturer"
-        model "BR-NMC-250"
-        capacityKWh 250.0
-        minVoltage 650.0
-        chemistry NMC
-        maxVoltage 950.0
-        bms M_BMS1
-    }
 
-    batteryRack M_Rack2 {
-        manufacturer "Example Manufacturer"
-        model "BR-NMC-250"
-        capacityKWh 250.0
-        minVoltage 650.0
-        chemistry NMC
-        maxVoltage 950.0
-        bms M_BMS1
-    }
+    batteryRack M_Rack1 type LIB_RACK_NMC_1000V bms M_BMS1
+    batteryRack M_Rack2 type LIB_RACK_NMC_1000V bms M_BMS1
 
-    batteryRack M_Rack3 {
-        manufacturer "Example Manufacturer"
-        model "BR-NMC-250"
-        capacityKWh 250.0
-        minVoltage 650.0
-        chemistry NMC
-        maxVoltage 950.0
-        bms M_BMS2
-    }
+    batteryRack M_Rack3 type LIB_RACK_NMC_1000V bms M_BMS2
+    batteryRack M_Rack4 type LIB_RACK_NMC_1000V bms M_BMS2
 
-    batteryRack M_Rack4 {
-        manufacturer "Example Manufacturer"
-        model "BR-NMC-250"
-        capacityKWh 250.0
-        minVoltage 650.0
-        chemistry NMC
-        maxVoltage 950.0
-        bms M_BMS2
-    }
 
-    inverter M_INV1 {
-        manufacturer "Example Manufacturer"
-        model "PCS-250"
-        ratedPowerKW 250.0
-        minDCVoltage 550.0
-        maxDCVoltage 1000.0
-    }
 
-    inverter M_INV2 {
-        manufacturer "Example Manufacturer"
-        model "PCS-250"
-        ratedPowerKW 250.0
-        minDCVoltage 550.0
-        maxDCVoltage 1000.0
-    }
+    inverter M_INV1 type LIB_INV_250KW
+    inverter M_INV2 type LIB_INV_250KW
 
-    hvac M_HVAC1 {
-        manufacturer "Example Manufacturer"
-        model "AC-20"
-        coolingCapacityKW 20.0
-        coolingType AIR
-    }
 
-    hvac M_HVAC2 {
-        manufacturer "Example Manufacturer"
-        model "AC-20"
-        coolingCapacityKW 20.0
-        coolingType AIR
-    }
+    hvac M_HVAC1 type LIB_HVAC_AIR_20KW
+    hvac M_HVAC2 type LIB_HVAC_AIR_20KW
+
 
     connection M_DC1 {
         connectionType DC

@@ -11,42 +11,35 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Equipment" abstract="true">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="id" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="manufacturer" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="model" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="manufacturer" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="model" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="BatteryRack" eSuperTypes="#//Equipment">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="capacityKWh" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="minVoltage" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="chemistry" lowerBound="1"
-        eType="#//BatteryChemistry"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="capacityKWh" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="minVoltage" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="chemistry" eType="#//BatteryChemistry"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="bms" lowerBound="1" eType="#//BMS"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxVoltage" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxVoltage" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="type" eType="#//BatteryRackType"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="BatteryChemistry">
     <eLiterals name="LFP"/>
     <eLiterals name="NMC" value="1"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="BMS" eSuperTypes="#//Equipment">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="protocol" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="protocol" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="type" eType="#//BMSType"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Inverter" eSuperTypes="#//Equipment">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="ratedPowerKW" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="minDCVoltage" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxDCVoltage" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="ratedPowerKW" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="minDCVoltage" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxDCVoltage" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="type" eType="#//InverterType"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="HVAC" eSuperTypes="#//Equipment">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="coolingCapacityKW" lowerBound="1"
-        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="coolingType" lowerBound="1"
-        eType="#//CoolingType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="coolingCapacityKW" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="coolingType" eType="#//CoolingType"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="type" eType="#//HVACType"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="CoolingType">
     <eLiterals name="AIR"/>
@@ -66,5 +59,43 @@
     <eLiterals name="AC" value="1"/>
     <eLiterals name="COMMUNICATION" value="2"/>
     <eLiterals name="CONTROL" value="3"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="EquipmentType" abstract="true">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="manufacturer" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="model" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BatteryRackType" eSuperTypes="#//EquipmentType">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="capacityKWh" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="minVoltage" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxVoltage" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="chemistry" lowerBound="1"
+        eType="#//BatteryChemistry"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BMSType" eSuperTypes="#//EquipmentType">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="protocol" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="InverterType" eSuperTypes="#//EquipmentType">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="ratedPowerKW" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="minDCVoltage" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxDCVoltage" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="HVACType" eSuperTypes="#//EquipmentType">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="coolingCapacityKW" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="coolingType" lowerBound="1"
+        eType="#//CoolingType"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="EquipmentLibrary">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="types" upperBound="-1"
+        eType="#//EquipmentType" containment="true"/>
   </eClassifiers>
 </ecore:EPackage>

@@ -27,7 +27,7 @@ public class BESSParser extends AbstractAntlrParser {
 
 	@Override 
 	protected String getDefaultRuleName() {
-		return "BESSContainer";
+		return "Model";
 	}
 
 	public BESSGrammarAccess getGrammarAccess() {

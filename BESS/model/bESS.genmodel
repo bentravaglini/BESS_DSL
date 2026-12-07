@@ -38,24 +38,55 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//BatteryRack/chemistry"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference bESS.ecore#//BatteryRack/bms"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//BatteryRack/maxVoltage"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference bESS.ecore#//BatteryRack/type"/>
     </genClasses>
     <genClasses ecoreClass="bESS.ecore#//BMS">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//BMS/protocol"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference bESS.ecore#//BMS/type"/>
     </genClasses>
     <genClasses ecoreClass="bESS.ecore#//Inverter">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//Inverter/ratedPowerKW"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//Inverter/minDCVoltage"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//Inverter/maxDCVoltage"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference bESS.ecore#//Inverter/type"/>
     </genClasses>
     <genClasses ecoreClass="bESS.ecore#//HVAC">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//HVAC/coolingCapacityKW"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//HVAC/coolingType"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference bESS.ecore#//HVAC/type"/>
     </genClasses>
     <genClasses ecoreClass="bESS.ecore#//Connection">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//Connection/id"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference bESS.ecore#//Connection/source"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference bESS.ecore#//Connection/target"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//Connection/connectionType"/>
+    </genClasses>
+    <genClasses image="false" ecoreClass="bESS.ecore#//EquipmentType">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//EquipmentType/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//EquipmentType/manufacturer"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//EquipmentType/model"/>
+    </genClasses>
+    <genClasses ecoreClass="bESS.ecore#//BatteryRackType">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//BatteryRackType/capacityKWh"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//BatteryRackType/minVoltage"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//BatteryRackType/maxVoltage"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//BatteryRackType/chemistry"/>
+    </genClasses>
+    <genClasses ecoreClass="bESS.ecore#//BMSType">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//BMSType/protocol"/>
+    </genClasses>
+    <genClasses ecoreClass="bESS.ecore#//InverterType">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//InverterType/ratedPowerKW"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//InverterType/minDCVoltage"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//InverterType/maxDCVoltage"/>
+    </genClasses>
+    <genClasses ecoreClass="bESS.ecore#//HVACType">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//HVACType/coolingCapacityKW"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//HVACType/coolingType"/>
+    </genClasses>
+    <genClasses ecoreClass="bESS.ecore#//EquipmentLibrary">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bESS.ecore#//EquipmentLibrary/name"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference bESS.ecore#//EquipmentLibrary/types"/>
     </genClasses>
   </genPackages>
 </genmodel:GenModel>

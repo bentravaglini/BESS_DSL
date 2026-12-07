@@ -102,6 +102,36 @@ public class BESSAdapterFactory extends AdapterFactoryImpl {
 		}
 
 		@Override
+		public Adapter caseEquipmentType(EquipmentType object) {
+			return createEquipmentTypeAdapter();
+		}
+
+		@Override
+		public Adapter caseBatteryRackType(BatteryRackType object) {
+			return createBatteryRackTypeAdapter();
+		}
+
+		@Override
+		public Adapter caseBMSType(BMSType object) {
+			return createBMSTypeAdapter();
+		}
+
+		@Override
+		public Adapter caseInverterType(InverterType object) {
+			return createInverterTypeAdapter();
+		}
+
+		@Override
+		public Adapter caseHVACType(HVACType object) {
+			return createHVACTypeAdapter();
+		}
+
+		@Override
+		public Adapter caseEquipmentLibrary(EquipmentLibrary object) {
+			return createEquipmentLibraryAdapter();
+		}
+
+		@Override
 		public Adapter defaultCase(EObject object) {
 			return createEObjectAdapter();
 		}
@@ -215,6 +245,90 @@ public class BESSAdapterFactory extends AdapterFactoryImpl {
 	 * @generated
 	 */
 	public Adapter createConnectionAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link BESS_DSL.EquipmentType <em>Equipment Type</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see BESS_DSL.EquipmentType
+	 * @generated
+	 */
+	public Adapter createEquipmentTypeAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link BESS_DSL.BatteryRackType <em>Battery Rack Type</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see BESS_DSL.BatteryRackType
+	 * @generated
+	 */
+	public Adapter createBatteryRackTypeAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link BESS_DSL.BMSType <em>BMS Type</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see BESS_DSL.BMSType
+	 * @generated
+	 */
+	public Adapter createBMSTypeAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link BESS_DSL.InverterType <em>Inverter Type</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see BESS_DSL.InverterType
+	 * @generated
+	 */
+	public Adapter createInverterTypeAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link BESS_DSL.HVACType <em>HVAC Type</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see BESS_DSL.HVACType
+	 * @generated
+	 */
+	public Adapter createHVACTypeAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link BESS_DSL.EquipmentLibrary <em>Equipment Library</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see BESS_DSL.EquipmentLibrary
+	 * @generated
+	 */
+	public Adapter createEquipmentLibraryAdapter() {
 		return null;
 	}
 

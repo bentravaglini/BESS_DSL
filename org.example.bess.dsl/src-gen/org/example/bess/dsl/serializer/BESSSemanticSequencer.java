@@ -6,10 +6,15 @@ package org.example.bess.dsl.serializer;
 import BESS_DSL.BESSContainer;
 import BESS_DSL.BESSPackage;
 import BESS_DSL.BMS;
+import BESS_DSL.BMSType;
 import BESS_DSL.BatteryRack;
+import BESS_DSL.BatteryRackType;
 import BESS_DSL.Connection;
+import BESS_DSL.EquipmentLibrary;
 import BESS_DSL.HVAC;
+import BESS_DSL.HVACType;
 import BESS_DSL.Inverter;
+import BESS_DSL.InverterType;
 import com.google.inject.Inject;
 import java.util.Set;
 import org.eclipse.emf.ecore.EObject;
@@ -43,17 +48,32 @@ public class BESSSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case BESSPackage.BMS:
 				sequence_BMS(context, (BMS) semanticObject); 
 				return; 
+			case BESSPackage.BMS_TYPE:
+				sequence_BMSType(context, (BMSType) semanticObject); 
+				return; 
 			case BESSPackage.BATTERY_RACK:
 				sequence_BatteryRack(context, (BatteryRack) semanticObject); 
+				return; 
+			case BESSPackage.BATTERY_RACK_TYPE:
+				sequence_BatteryRackType(context, (BatteryRackType) semanticObject); 
 				return; 
 			case BESSPackage.CONNECTION:
 				sequence_Connection(context, (Connection) semanticObject); 
 				return; 
+			case BESSPackage.EQUIPMENT_LIBRARY:
+				sequence_EquipmentLibrary(context, (EquipmentLibrary) semanticObject); 
+				return; 
 			case BESSPackage.HVAC:
 				sequence_HVAC(context, (HVAC) semanticObject); 
 				return; 
+			case BESSPackage.HVAC_TYPE:
+				sequence_HVACType(context, (HVACType) semanticObject); 
+				return; 
 			case BESSPackage.INVERTER:
 				sequence_Inverter(context, (Inverter) semanticObject); 
+				return; 
+			case BESSPackage.INVERTER_TYPE:
+				sequence_InverterType(context, (InverterType) semanticObject); 
 				return; 
 			}
 		if (errorAcceptor != null)
@@ -63,6 +83,7 @@ public class BESSSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     Model returns BESSContainer
 	 *     BESSContainer returns BESSContainer
 	 *
 	 * Constraint:
@@ -77,29 +98,91 @@ public class BESSSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     EquipmentType returns BMSType
+	 *     BMSType returns BMSType
+	 *
+	 * Constraint:
+	 *     (name=ID manufacturer=EString model=EString protocol=EString)
+	 * </pre>
+	 */
+	protected void sequence_BMSType(ISerializationContext context, BMSType semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__NAME) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__NAME));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__MANUFACTURER) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__MANUFACTURER));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__MODEL) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__MODEL));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.BMS_TYPE__PROTOCOL) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.BMS_TYPE__PROTOCOL));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getBMSTypeAccess().getNameIDTerminalRuleCall_1_0(), semanticObject.getName());
+		feeder.accept(grammarAccess.getBMSTypeAccess().getManufacturerEStringParserRuleCall_4_0(), semanticObject.getManufacturer());
+		feeder.accept(grammarAccess.getBMSTypeAccess().getModelEStringParserRuleCall_6_0(), semanticObject.getModel());
+		feeder.accept(grammarAccess.getBMSTypeAccess().getProtocolEStringParserRuleCall_8_0(), semanticObject.getProtocol());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     Equipment returns BMS
 	 *     BMS returns BMS
 	 *
 	 * Constraint:
-	 *     (id=ID manufacturer=EString model=EString protocol=EString)
+	 *     (id=ID (type=[BMSType|EString] | (manufacturer=EString model=EString protocol=EString)))
 	 * </pre>
 	 */
 	protected void sequence_BMS(ISerializationContext context, BMS semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     EquipmentType returns BatteryRackType
+	 *     BatteryRackType returns BatteryRackType
+	 *
+	 * Constraint:
+	 *     (
+	 *         name=ID 
+	 *         manufacturer=EString 
+	 *         model=EString 
+	 *         capacityKWh=EDouble 
+	 *         minVoltage=EDouble 
+	 *         chemistry=BatteryChemistry 
+	 *         maxVoltage=EDouble
+	 *     )
+	 * </pre>
+	 */
+	protected void sequence_BatteryRackType(ISerializationContext context, BatteryRackType semanticObject) {
 		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT__ID) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT__ID));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT__MANUFACTURER) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT__MANUFACTURER));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT__MODEL) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT__MODEL));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.BMS__PROTOCOL) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.BMS__PROTOCOL));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__NAME) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__NAME));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__MANUFACTURER) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__MANUFACTURER));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__MODEL) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__MODEL));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.BATTERY_RACK_TYPE__CAPACITY_KWH) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.BATTERY_RACK_TYPE__CAPACITY_KWH));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.BATTERY_RACK_TYPE__MIN_VOLTAGE) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.BATTERY_RACK_TYPE__MIN_VOLTAGE));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.BATTERY_RACK_TYPE__CHEMISTRY) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.BATTERY_RACK_TYPE__CHEMISTRY));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.BATTERY_RACK_TYPE__MAX_VOLTAGE) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.BATTERY_RACK_TYPE__MAX_VOLTAGE));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getBMSAccess().getIdIDTerminalRuleCall_1_0(), semanticObject.getId());
-		feeder.accept(grammarAccess.getBMSAccess().getManufacturerEStringParserRuleCall_4_0(), semanticObject.getManufacturer());
-		feeder.accept(grammarAccess.getBMSAccess().getModelEStringParserRuleCall_6_0(), semanticObject.getModel());
-		feeder.accept(grammarAccess.getBMSAccess().getProtocolEStringParserRuleCall_8_0(), semanticObject.getProtocol());
+		feeder.accept(grammarAccess.getBatteryRackTypeAccess().getNameIDTerminalRuleCall_1_0(), semanticObject.getName());
+		feeder.accept(grammarAccess.getBatteryRackTypeAccess().getManufacturerEStringParserRuleCall_4_0(), semanticObject.getManufacturer());
+		feeder.accept(grammarAccess.getBatteryRackTypeAccess().getModelEStringParserRuleCall_6_0(), semanticObject.getModel());
+		feeder.accept(grammarAccess.getBatteryRackTypeAccess().getCapacityKWhEDoubleParserRuleCall_8_0(), semanticObject.getCapacityKWh());
+		feeder.accept(grammarAccess.getBatteryRackTypeAccess().getMinVoltageEDoubleParserRuleCall_10_0(), semanticObject.getMinVoltage());
+		feeder.accept(grammarAccess.getBatteryRackTypeAccess().getChemistryBatteryChemistryEnumRuleCall_12_0(), semanticObject.getChemistry());
+		feeder.accept(grammarAccess.getBatteryRackTypeAccess().getMaxVoltageEDoubleParserRuleCall_14_0(), semanticObject.getMaxVoltage());
 		feeder.finish();
 	}
 	
@@ -113,45 +196,23 @@ public class BESSSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Constraint:
 	 *     (
 	 *         id=ID 
-	 *         manufacturer=EString 
-	 *         model=EString 
-	 *         capacityKWh=EDouble 
-	 *         minVoltage=EDouble 
-	 *         chemistry=BatteryChemistry 
-	 *         maxVoltage=EDouble 
-	 *         bms=[BMS|EString]
+	 *         (
+	 *             (type=[BatteryRackType|EString] bms=[BMS|EString]) | 
+	 *             (
+	 *                 manufacturer=EString 
+	 *                 model=EString 
+	 *                 capacityKWh=EDouble 
+	 *                 minVoltage=EDouble 
+	 *                 chemistry=BatteryChemistry 
+	 *                 maxVoltage=EDouble 
+	 *                 bms=[BMS|EString]
+	 *             )
+	 *         )
 	 *     )
 	 * </pre>
 	 */
 	protected void sequence_BatteryRack(ISerializationContext context, BatteryRack semanticObject) {
-		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT__ID) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT__ID));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT__MANUFACTURER) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT__MANUFACTURER));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT__MODEL) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT__MODEL));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.BATTERY_RACK__CAPACITY_KWH) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.BATTERY_RACK__CAPACITY_KWH));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.BATTERY_RACK__MIN_VOLTAGE) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.BATTERY_RACK__MIN_VOLTAGE));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.BATTERY_RACK__CHEMISTRY) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.BATTERY_RACK__CHEMISTRY));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.BATTERY_RACK__MAX_VOLTAGE) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.BATTERY_RACK__MAX_VOLTAGE));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.BATTERY_RACK__BMS) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.BATTERY_RACK__BMS));
-		}
-		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getBatteryRackAccess().getIdIDTerminalRuleCall_1_0(), semanticObject.getId());
-		feeder.accept(grammarAccess.getBatteryRackAccess().getManufacturerEStringParserRuleCall_4_0(), semanticObject.getManufacturer());
-		feeder.accept(grammarAccess.getBatteryRackAccess().getModelEStringParserRuleCall_6_0(), semanticObject.getModel());
-		feeder.accept(grammarAccess.getBatteryRackAccess().getCapacityKWhEDoubleParserRuleCall_8_0(), semanticObject.getCapacityKWh());
-		feeder.accept(grammarAccess.getBatteryRackAccess().getMinVoltageEDoubleParserRuleCall_10_0(), semanticObject.getMinVoltage());
-		feeder.accept(grammarAccess.getBatteryRackAccess().getChemistryBatteryChemistryEnumRuleCall_12_0(), semanticObject.getChemistry());
-		feeder.accept(grammarAccess.getBatteryRackAccess().getMaxVoltageEDoubleParserRuleCall_14_0(), semanticObject.getMaxVoltage());
-		feeder.accept(grammarAccess.getBatteryRackAccess().getBmsBMSEStringParserRuleCall_16_0_1(), semanticObject.eGet(BESSPackage.Literals.BATTERY_RACK__BMS, false));
-		feeder.finish();
+		genericSequencer.createSequence(context, semanticObject);
 	}
 	
 	
@@ -187,32 +248,105 @@ public class BESSSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     Model returns EquipmentLibrary
+	 *     EquipmentLibrary returns EquipmentLibrary
+	 *
+	 * Constraint:
+	 *     (name=ID types+=EquipmentType*)
+	 * </pre>
+	 */
+	protected void sequence_EquipmentLibrary(ISerializationContext context, EquipmentLibrary semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     EquipmentType returns HVACType
+	 *     HVACType returns HVACType
+	 *
+	 * Constraint:
+	 *     (name=ID manufacturer=EString model=EString coolingCapacityKW=EDouble coolingType=CoolingType)
+	 * </pre>
+	 */
+	protected void sequence_HVACType(ISerializationContext context, HVACType semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__NAME) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__NAME));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__MANUFACTURER) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__MANUFACTURER));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__MODEL) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__MODEL));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.HVAC_TYPE__COOLING_CAPACITY_KW) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.HVAC_TYPE__COOLING_CAPACITY_KW));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.HVAC_TYPE__COOLING_TYPE) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.HVAC_TYPE__COOLING_TYPE));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getHVACTypeAccess().getNameIDTerminalRuleCall_1_0(), semanticObject.getName());
+		feeder.accept(grammarAccess.getHVACTypeAccess().getManufacturerEStringParserRuleCall_4_0(), semanticObject.getManufacturer());
+		feeder.accept(grammarAccess.getHVACTypeAccess().getModelEStringParserRuleCall_6_0(), semanticObject.getModel());
+		feeder.accept(grammarAccess.getHVACTypeAccess().getCoolingCapacityKWEDoubleParserRuleCall_8_0(), semanticObject.getCoolingCapacityKW());
+		feeder.accept(grammarAccess.getHVACTypeAccess().getCoolingTypeCoolingTypeEnumRuleCall_10_0(), semanticObject.getCoolingType());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     Equipment returns HVAC
 	 *     HVAC returns HVAC
 	 *
 	 * Constraint:
-	 *     (id=ID manufacturer=EString model=EString coolingCapacityKW=EDouble coolingType=CoolingType)
+	 *     (id=ID (type=[HVACType|EString] | (manufacturer=EString model=EString coolingCapacityKW=EDouble coolingType=CoolingType)))
 	 * </pre>
 	 */
 	protected void sequence_HVAC(ISerializationContext context, HVAC semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     EquipmentType returns InverterType
+	 *     InverterType returns InverterType
+	 *
+	 * Constraint:
+	 *     (
+	 *         name=ID 
+	 *         manufacturer=EString 
+	 *         model=EString 
+	 *         ratedPowerKW=EDouble 
+	 *         minDCVoltage=EDouble 
+	 *         maxDCVoltage=EDouble
+	 *     )
+	 * </pre>
+	 */
+	protected void sequence_InverterType(ISerializationContext context, InverterType semanticObject) {
 		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT__ID) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT__ID));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT__MANUFACTURER) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT__MANUFACTURER));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT__MODEL) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT__MODEL));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.HVAC__COOLING_CAPACITY_KW) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.HVAC__COOLING_CAPACITY_KW));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.HVAC__COOLING_TYPE) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.HVAC__COOLING_TYPE));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__NAME) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__NAME));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__MANUFACTURER) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__MANUFACTURER));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__MODEL) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT_TYPE__MODEL));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.INVERTER_TYPE__RATED_POWER_KW) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.INVERTER_TYPE__RATED_POWER_KW));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.INVERTER_TYPE__MIN_DC_VOLTAGE) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.INVERTER_TYPE__MIN_DC_VOLTAGE));
+			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.INVERTER_TYPE__MAX_DC_VOLTAGE) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.INVERTER_TYPE__MAX_DC_VOLTAGE));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getHVACAccess().getIdIDTerminalRuleCall_1_0(), semanticObject.getId());
-		feeder.accept(grammarAccess.getHVACAccess().getManufacturerEStringParserRuleCall_4_0(), semanticObject.getManufacturer());
-		feeder.accept(grammarAccess.getHVACAccess().getModelEStringParserRuleCall_6_0(), semanticObject.getModel());
-		feeder.accept(grammarAccess.getHVACAccess().getCoolingCapacityKWEDoubleParserRuleCall_8_0(), semanticObject.getCoolingCapacityKW());
-		feeder.accept(grammarAccess.getHVACAccess().getCoolingTypeCoolingTypeEnumRuleCall_10_0(), semanticObject.getCoolingType());
+		feeder.accept(grammarAccess.getInverterTypeAccess().getNameIDTerminalRuleCall_1_0(), semanticObject.getName());
+		feeder.accept(grammarAccess.getInverterTypeAccess().getManufacturerEStringParserRuleCall_4_0(), semanticObject.getManufacturer());
+		feeder.accept(grammarAccess.getInverterTypeAccess().getModelEStringParserRuleCall_6_0(), semanticObject.getModel());
+		feeder.accept(grammarAccess.getInverterTypeAccess().getRatedPowerKWEDoubleParserRuleCall_8_0(), semanticObject.getRatedPowerKW());
+		feeder.accept(grammarAccess.getInverterTypeAccess().getMinDCVoltageEDoubleParserRuleCall_10_0(), semanticObject.getMinDCVoltage());
+		feeder.accept(grammarAccess.getInverterTypeAccess().getMaxDCVoltageEDoubleParserRuleCall_12_0(), semanticObject.getMaxDCVoltage());
 		feeder.finish();
 	}
 	
@@ -224,39 +358,11 @@ public class BESSSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     Inverter returns Inverter
 	 *
 	 * Constraint:
-	 *     (
-	 *         id=ID 
-	 *         manufacturer=EString 
-	 *         model=EString 
-	 *         ratedPowerKW=EDouble 
-	 *         minDCVoltage=EDouble 
-	 *         maxDCVoltage=EDouble
-	 *     )
+	 *     (id=ID (type=[InverterType|EString] | (manufacturer=EString model=EString ratedPowerKW=EDouble minDCVoltage=EDouble maxDCVoltage=EDouble)))
 	 * </pre>
 	 */
 	protected void sequence_Inverter(ISerializationContext context, Inverter semanticObject) {
-		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT__ID) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT__ID));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT__MANUFACTURER) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT__MANUFACTURER));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.EQUIPMENT__MODEL) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.EQUIPMENT__MODEL));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.INVERTER__RATED_POWER_KW) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.INVERTER__RATED_POWER_KW));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.INVERTER__MIN_DC_VOLTAGE) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.INVERTER__MIN_DC_VOLTAGE));
-			if (transientValues.isValueTransient(semanticObject, BESSPackage.Literals.INVERTER__MAX_DC_VOLTAGE) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, BESSPackage.Literals.INVERTER__MAX_DC_VOLTAGE));
-		}
-		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getInverterAccess().getIdIDTerminalRuleCall_1_0(), semanticObject.getId());
-		feeder.accept(grammarAccess.getInverterAccess().getManufacturerEStringParserRuleCall_4_0(), semanticObject.getManufacturer());
-		feeder.accept(grammarAccess.getInverterAccess().getModelEStringParserRuleCall_6_0(), semanticObject.getModel());
-		feeder.accept(grammarAccess.getInverterAccess().getRatedPowerKWEDoubleParserRuleCall_8_0(), semanticObject.getRatedPowerKW());
-		feeder.accept(grammarAccess.getInverterAccess().getMinDCVoltageEDoubleParserRuleCall_10_0(), semanticObject.getMinDCVoltage());
-		feeder.accept(grammarAccess.getInverterAccess().getMaxDCVoltageEDoubleParserRuleCall_12_0(), semanticObject.getMaxDCVoltage());
-		feeder.finish();
+		genericSequencer.createSequence(context, semanticObject);
 	}
 	
 	

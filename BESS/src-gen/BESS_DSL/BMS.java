@@ -12,6 +12,7 @@ package BESS_DSL;
  * </p>
  * <ul>
  *   <li>{@link BESS_DSL.BMS#getProtocol <em>Protocol</em>}</li>
+ *   <li>{@link BESS_DSL.BMS#getType <em>Type</em>}</li>
  * </ul>
  *
  * @see BESS_DSL.BESSPackage#getBMS()
@@ -26,7 +27,7 @@ public interface BMS extends Equipment {
 	 * @return the value of the '<em>Protocol</em>' attribute.
 	 * @see #setProtocol(String)
 	 * @see BESS_DSL.BESSPackage#getBMS_Protocol()
-	 * @model required="true"
+	 * @model
 	 * @generated
 	 */
 	String getProtocol();
@@ -40,5 +41,27 @@ public interface BMS extends Equipment {
 	 * @generated
 	 */
 	void setProtocol(String value);
+
+	/**
+	 * Returns the value of the '<em><b>Type</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Type</em>' reference.
+	 * @see #setType(BMSType)
+	 * @see BESS_DSL.BESSPackage#getBMS_Type()
+	 * @model
+	 * @generated
+	 */
+	BMSType getType();
+
+	/**
+	 * Sets the value of the '{@link BESS_DSL.BMS#getType <em>Type</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Type</em>' reference.
+	 * @see #getType()
+	 * @generated
+	 */
+	void setType(BMSType value);
 
 } // BMS

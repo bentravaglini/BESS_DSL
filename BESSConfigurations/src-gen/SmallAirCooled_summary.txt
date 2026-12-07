@@ -21,26 +21,31 @@ ID: S_BMS1
 Type: BMS
 Manufacturer: Example Manufacturer
 Model: BMS-C100
+Library Specification: LIB_BMS_CAN
 
 ID: S_Rack1
 Type: BatteryRack
 Manufacturer: Example Manufacturer
 Model: BR-LFP-215
+Library Specification: LIB_RACK_LFP_1000V
 
 ID: S_Rack2
 Type: BatteryRack
 Manufacturer: Example Manufacturer
 Model: BR-LFP-215
+Library Specification: LIB_RACK_LFP_1000V
 
 ID: S_INV1
 Type: Inverter
 Manufacturer: Example Manufacturer
 Model: PCS-250
+Library Specification: LIB_INV_250KW
 
 ID: S_HVAC1
 Type: HVAC
 Manufacturer: Example Manufacturer
 Model: AC-20
+Library Specification: LIB_HVAC_AIR_20KW
 
 
 Connections

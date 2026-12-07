@@ -76,6 +76,51 @@ public interface BESSFactory extends EFactory {
 	Connection createConnection();
 
 	/**
+	 * Returns a new object of class '<em>Battery Rack Type</em>'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return a new object of class '<em>Battery Rack Type</em>'.
+	 * @generated
+	 */
+	BatteryRackType createBatteryRackType();
+
+	/**
+	 * Returns a new object of class '<em>BMS Type</em>'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return a new object of class '<em>BMS Type</em>'.
+	 * @generated
+	 */
+	BMSType createBMSType();
+
+	/**
+	 * Returns a new object of class '<em>Inverter Type</em>'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return a new object of class '<em>Inverter Type</em>'.
+	 * @generated
+	 */
+	InverterType createInverterType();
+
+	/**
+	 * Returns a new object of class '<em>HVAC Type</em>'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return a new object of class '<em>HVAC Type</em>'.
+	 * @generated
+	 */
+	HVACType createHVACType();
+
+	/**
+	 * Returns a new object of class '<em>Equipment Library</em>'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return a new object of class '<em>Equipment Library</em>'.
+	 * @generated
+	 */
+	EquipmentLibrary createEquipmentLibrary();
+
+	/**
 	 * Returns the package supported by this factory.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

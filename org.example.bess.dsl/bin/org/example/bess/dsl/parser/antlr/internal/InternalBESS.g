@@ -44,7 +44,7 @@ import org.example.bess.dsl.services.BESSGrammarAccess;
 
     @Override
     protected String getFirstRuleName() {
-    	return "BESSContainer";
+    	return "Model";
    	}
 
    	@Override
@@ -60,6 +60,42 @@ import org.example.bess.dsl.services.BESSGrammarAccess;
         appendSkippedTokens();
     }
 }
+
+// Entry rule entryRuleModel
+entryRuleModel returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getModelRule()); }
+	iv_ruleModel=ruleModel
+	{ $current=$iv_ruleModel.current; }
+	EOF;
+
+// Rule Model
+ruleModel returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		{
+			newCompositeNode(grammarAccess.getModelAccess().getBESSContainerParserRuleCall_0());
+		}
+		this_BESSContainer_0=ruleBESSContainer
+		{
+			$current = $this_BESSContainer_0.current;
+			afterParserOrEnumRuleCall();
+		}
+		    |
+		{
+			newCompositeNode(grammarAccess.getModelAccess().getEquipmentLibraryParserRuleCall_1());
+		}
+		this_EquipmentLibrary_1=ruleEquipmentLibrary
+		{
+			$current = $this_EquipmentLibrary_1.current;
+			afterParserOrEnumRuleCall();
+		}
+	)
+;
 
 // Entry rule entryRuleBESSContainer
 entryRuleBESSContainer returns [EObject current=null]:
@@ -158,6 +194,745 @@ ruleBESSContainer returns [EObject current=null]
 	)
 ;
 
+// Entry rule entryRuleEquipmentLibrary
+entryRuleEquipmentLibrary returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getEquipmentLibraryRule()); }
+	iv_ruleEquipmentLibrary=ruleEquipmentLibrary
+	{ $current=$iv_ruleEquipmentLibrary.current; }
+	EOF;
+
+// Rule EquipmentLibrary
+ruleEquipmentLibrary returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		(
+			{
+				$current = forceCreateModelElement(
+					grammarAccess.getEquipmentLibraryAccess().getEquipmentLibraryAction_0(),
+					$current);
+			}
+		)
+		otherlv_1='library'
+		{
+			newLeafNode(otherlv_1, grammarAccess.getEquipmentLibraryAccess().getLibraryKeyword_1());
+		}
+		(
+			(
+				lv_name_2_0=RULE_ID
+				{
+					newLeafNode(lv_name_2_0, grammarAccess.getEquipmentLibraryAccess().getNameIDTerminalRuleCall_2_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getEquipmentLibraryRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"name",
+						lv_name_2_0,
+						"org.eclipse.xtext.common.Terminals.ID");
+				}
+			)
+		)
+		otherlv_3='{'
+		{
+			newLeafNode(otherlv_3, grammarAccess.getEquipmentLibraryAccess().getLeftCurlyBracketKeyword_3());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getEquipmentLibraryAccess().getTypesEquipmentTypeParserRuleCall_4_0());
+				}
+				lv_types_4_0=ruleEquipmentType
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getEquipmentLibraryRule());
+					}
+					add(
+						$current,
+						"types",
+						lv_types_4_0,
+						"org.example.bess.dsl.BESS.EquipmentType");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)*
+		otherlv_5='}'
+		{
+			newLeafNode(otherlv_5, grammarAccess.getEquipmentLibraryAccess().getRightCurlyBracketKeyword_5());
+		}
+	)
+;
+
+// Entry rule entryRuleEquipmentType
+entryRuleEquipmentType returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getEquipmentTypeRule()); }
+	iv_ruleEquipmentType=ruleEquipmentType
+	{ $current=$iv_ruleEquipmentType.current; }
+	EOF;
+
+// Rule EquipmentType
+ruleEquipmentType returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		{
+			newCompositeNode(grammarAccess.getEquipmentTypeAccess().getBatteryRackTypeParserRuleCall_0());
+		}
+		this_BatteryRackType_0=ruleBatteryRackType
+		{
+			$current = $this_BatteryRackType_0.current;
+			afterParserOrEnumRuleCall();
+		}
+		    |
+		{
+			newCompositeNode(grammarAccess.getEquipmentTypeAccess().getBMSTypeParserRuleCall_1());
+		}
+		this_BMSType_1=ruleBMSType
+		{
+			$current = $this_BMSType_1.current;
+			afterParserOrEnumRuleCall();
+		}
+		    |
+		{
+			newCompositeNode(grammarAccess.getEquipmentTypeAccess().getInverterTypeParserRuleCall_2());
+		}
+		this_InverterType_2=ruleInverterType
+		{
+			$current = $this_InverterType_2.current;
+			afterParserOrEnumRuleCall();
+		}
+		    |
+		{
+			newCompositeNode(grammarAccess.getEquipmentTypeAccess().getHVACTypeParserRuleCall_3());
+		}
+		this_HVACType_3=ruleHVACType
+		{
+			$current = $this_HVACType_3.current;
+			afterParserOrEnumRuleCall();
+		}
+	)
+;
+
+// Entry rule entryRuleBatteryRackType
+entryRuleBatteryRackType returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getBatteryRackTypeRule()); }
+	iv_ruleBatteryRackType=ruleBatteryRackType
+	{ $current=$iv_ruleBatteryRackType.current; }
+	EOF;
+
+// Rule BatteryRackType
+ruleBatteryRackType returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		otherlv_0='batteryRackType'
+		{
+			newLeafNode(otherlv_0, grammarAccess.getBatteryRackTypeAccess().getBatteryRackTypeKeyword_0());
+		}
+		(
+			(
+				lv_name_1_0=RULE_ID
+				{
+					newLeafNode(lv_name_1_0, grammarAccess.getBatteryRackTypeAccess().getNameIDTerminalRuleCall_1_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getBatteryRackTypeRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"name",
+						lv_name_1_0,
+						"org.eclipse.xtext.common.Terminals.ID");
+				}
+			)
+		)
+		otherlv_2='{'
+		{
+			newLeafNode(otherlv_2, grammarAccess.getBatteryRackTypeAccess().getLeftCurlyBracketKeyword_2());
+		}
+		otherlv_3='manufacturer'
+		{
+			newLeafNode(otherlv_3, grammarAccess.getBatteryRackTypeAccess().getManufacturerKeyword_3());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getBatteryRackTypeAccess().getManufacturerEStringParserRuleCall_4_0());
+				}
+				lv_manufacturer_4_0=ruleEString
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getBatteryRackTypeRule());
+					}
+					set(
+						$current,
+						"manufacturer",
+						lv_manufacturer_4_0,
+						"org.example.bess.dsl.BESS.EString");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_5='model'
+		{
+			newLeafNode(otherlv_5, grammarAccess.getBatteryRackTypeAccess().getModelKeyword_5());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getBatteryRackTypeAccess().getModelEStringParserRuleCall_6_0());
+				}
+				lv_model_6_0=ruleEString
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getBatteryRackTypeRule());
+					}
+					set(
+						$current,
+						"model",
+						lv_model_6_0,
+						"org.example.bess.dsl.BESS.EString");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_7='capacityKWh'
+		{
+			newLeafNode(otherlv_7, grammarAccess.getBatteryRackTypeAccess().getCapacityKWhKeyword_7());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getBatteryRackTypeAccess().getCapacityKWhEDoubleParserRuleCall_8_0());
+				}
+				lv_capacityKWh_8_0=ruleEDouble
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getBatteryRackTypeRule());
+					}
+					set(
+						$current,
+						"capacityKWh",
+						lv_capacityKWh_8_0,
+						"org.example.bess.dsl.BESS.EDouble");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_9='minVoltage'
+		{
+			newLeafNode(otherlv_9, grammarAccess.getBatteryRackTypeAccess().getMinVoltageKeyword_9());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getBatteryRackTypeAccess().getMinVoltageEDoubleParserRuleCall_10_0());
+				}
+				lv_minVoltage_10_0=ruleEDouble
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getBatteryRackTypeRule());
+					}
+					set(
+						$current,
+						"minVoltage",
+						lv_minVoltage_10_0,
+						"org.example.bess.dsl.BESS.EDouble");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_11='chemistry'
+		{
+			newLeafNode(otherlv_11, grammarAccess.getBatteryRackTypeAccess().getChemistryKeyword_11());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getBatteryRackTypeAccess().getChemistryBatteryChemistryEnumRuleCall_12_0());
+				}
+				lv_chemistry_12_0=ruleBatteryChemistry
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getBatteryRackTypeRule());
+					}
+					set(
+						$current,
+						"chemistry",
+						lv_chemistry_12_0,
+						"org.example.bess.dsl.BESS.BatteryChemistry");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_13='maxVoltage'
+		{
+			newLeafNode(otherlv_13, grammarAccess.getBatteryRackTypeAccess().getMaxVoltageKeyword_13());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getBatteryRackTypeAccess().getMaxVoltageEDoubleParserRuleCall_14_0());
+				}
+				lv_maxVoltage_14_0=ruleEDouble
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getBatteryRackTypeRule());
+					}
+					set(
+						$current,
+						"maxVoltage",
+						lv_maxVoltage_14_0,
+						"org.example.bess.dsl.BESS.EDouble");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_15='}'
+		{
+			newLeafNode(otherlv_15, grammarAccess.getBatteryRackTypeAccess().getRightCurlyBracketKeyword_15());
+		}
+	)
+;
+
+// Entry rule entryRuleBMSType
+entryRuleBMSType returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getBMSTypeRule()); }
+	iv_ruleBMSType=ruleBMSType
+	{ $current=$iv_ruleBMSType.current; }
+	EOF;
+
+// Rule BMSType
+ruleBMSType returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		otherlv_0='bmsType'
+		{
+			newLeafNode(otherlv_0, grammarAccess.getBMSTypeAccess().getBmsTypeKeyword_0());
+		}
+		(
+			(
+				lv_name_1_0=RULE_ID
+				{
+					newLeafNode(lv_name_1_0, grammarAccess.getBMSTypeAccess().getNameIDTerminalRuleCall_1_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getBMSTypeRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"name",
+						lv_name_1_0,
+						"org.eclipse.xtext.common.Terminals.ID");
+				}
+			)
+		)
+		otherlv_2='{'
+		{
+			newLeafNode(otherlv_2, grammarAccess.getBMSTypeAccess().getLeftCurlyBracketKeyword_2());
+		}
+		otherlv_3='manufacturer'
+		{
+			newLeafNode(otherlv_3, grammarAccess.getBMSTypeAccess().getManufacturerKeyword_3());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getBMSTypeAccess().getManufacturerEStringParserRuleCall_4_0());
+				}
+				lv_manufacturer_4_0=ruleEString
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getBMSTypeRule());
+					}
+					set(
+						$current,
+						"manufacturer",
+						lv_manufacturer_4_0,
+						"org.example.bess.dsl.BESS.EString");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_5='model'
+		{
+			newLeafNode(otherlv_5, grammarAccess.getBMSTypeAccess().getModelKeyword_5());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getBMSTypeAccess().getModelEStringParserRuleCall_6_0());
+				}
+				lv_model_6_0=ruleEString
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getBMSTypeRule());
+					}
+					set(
+						$current,
+						"model",
+						lv_model_6_0,
+						"org.example.bess.dsl.BESS.EString");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_7='protocol'
+		{
+			newLeafNode(otherlv_7, grammarAccess.getBMSTypeAccess().getProtocolKeyword_7());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getBMSTypeAccess().getProtocolEStringParserRuleCall_8_0());
+				}
+				lv_protocol_8_0=ruleEString
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getBMSTypeRule());
+					}
+					set(
+						$current,
+						"protocol",
+						lv_protocol_8_0,
+						"org.example.bess.dsl.BESS.EString");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_9='}'
+		{
+			newLeafNode(otherlv_9, grammarAccess.getBMSTypeAccess().getRightCurlyBracketKeyword_9());
+		}
+	)
+;
+
+// Entry rule entryRuleInverterType
+entryRuleInverterType returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getInverterTypeRule()); }
+	iv_ruleInverterType=ruleInverterType
+	{ $current=$iv_ruleInverterType.current; }
+	EOF;
+
+// Rule InverterType
+ruleInverterType returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		otherlv_0='inverterType'
+		{
+			newLeafNode(otherlv_0, grammarAccess.getInverterTypeAccess().getInverterTypeKeyword_0());
+		}
+		(
+			(
+				lv_name_1_0=RULE_ID
+				{
+					newLeafNode(lv_name_1_0, grammarAccess.getInverterTypeAccess().getNameIDTerminalRuleCall_1_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getInverterTypeRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"name",
+						lv_name_1_0,
+						"org.eclipse.xtext.common.Terminals.ID");
+				}
+			)
+		)
+		otherlv_2='{'
+		{
+			newLeafNode(otherlv_2, grammarAccess.getInverterTypeAccess().getLeftCurlyBracketKeyword_2());
+		}
+		otherlv_3='manufacturer'
+		{
+			newLeafNode(otherlv_3, grammarAccess.getInverterTypeAccess().getManufacturerKeyword_3());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getInverterTypeAccess().getManufacturerEStringParserRuleCall_4_0());
+				}
+				lv_manufacturer_4_0=ruleEString
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getInverterTypeRule());
+					}
+					set(
+						$current,
+						"manufacturer",
+						lv_manufacturer_4_0,
+						"org.example.bess.dsl.BESS.EString");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_5='model'
+		{
+			newLeafNode(otherlv_5, grammarAccess.getInverterTypeAccess().getModelKeyword_5());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getInverterTypeAccess().getModelEStringParserRuleCall_6_0());
+				}
+				lv_model_6_0=ruleEString
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getInverterTypeRule());
+					}
+					set(
+						$current,
+						"model",
+						lv_model_6_0,
+						"org.example.bess.dsl.BESS.EString");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_7='ratedPowerKW'
+		{
+			newLeafNode(otherlv_7, grammarAccess.getInverterTypeAccess().getRatedPowerKWKeyword_7());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getInverterTypeAccess().getRatedPowerKWEDoubleParserRuleCall_8_0());
+				}
+				lv_ratedPowerKW_8_0=ruleEDouble
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getInverterTypeRule());
+					}
+					set(
+						$current,
+						"ratedPowerKW",
+						lv_ratedPowerKW_8_0,
+						"org.example.bess.dsl.BESS.EDouble");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_9='minDCVoltage'
+		{
+			newLeafNode(otherlv_9, grammarAccess.getInverterTypeAccess().getMinDCVoltageKeyword_9());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getInverterTypeAccess().getMinDCVoltageEDoubleParserRuleCall_10_0());
+				}
+				lv_minDCVoltage_10_0=ruleEDouble
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getInverterTypeRule());
+					}
+					set(
+						$current,
+						"minDCVoltage",
+						lv_minDCVoltage_10_0,
+						"org.example.bess.dsl.BESS.EDouble");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_11='maxDCVoltage'
+		{
+			newLeafNode(otherlv_11, grammarAccess.getInverterTypeAccess().getMaxDCVoltageKeyword_11());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getInverterTypeAccess().getMaxDCVoltageEDoubleParserRuleCall_12_0());
+				}
+				lv_maxDCVoltage_12_0=ruleEDouble
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getInverterTypeRule());
+					}
+					set(
+						$current,
+						"maxDCVoltage",
+						lv_maxDCVoltage_12_0,
+						"org.example.bess.dsl.BESS.EDouble");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_13='}'
+		{
+			newLeafNode(otherlv_13, grammarAccess.getInverterTypeAccess().getRightCurlyBracketKeyword_13());
+		}
+	)
+;
+
+// Entry rule entryRuleHVACType
+entryRuleHVACType returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getHVACTypeRule()); }
+	iv_ruleHVACType=ruleHVACType
+	{ $current=$iv_ruleHVACType.current; }
+	EOF;
+
+// Rule HVACType
+ruleHVACType returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		otherlv_0='hvacType'
+		{
+			newLeafNode(otherlv_0, grammarAccess.getHVACTypeAccess().getHvacTypeKeyword_0());
+		}
+		(
+			(
+				lv_name_1_0=RULE_ID
+				{
+					newLeafNode(lv_name_1_0, grammarAccess.getHVACTypeAccess().getNameIDTerminalRuleCall_1_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getHVACTypeRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"name",
+						lv_name_1_0,
+						"org.eclipse.xtext.common.Terminals.ID");
+				}
+			)
+		)
+		otherlv_2='{'
+		{
+			newLeafNode(otherlv_2, grammarAccess.getHVACTypeAccess().getLeftCurlyBracketKeyword_2());
+		}
+		otherlv_3='manufacturer'
+		{
+			newLeafNode(otherlv_3, grammarAccess.getHVACTypeAccess().getManufacturerKeyword_3());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getHVACTypeAccess().getManufacturerEStringParserRuleCall_4_0());
+				}
+				lv_manufacturer_4_0=ruleEString
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getHVACTypeRule());
+					}
+					set(
+						$current,
+						"manufacturer",
+						lv_manufacturer_4_0,
+						"org.example.bess.dsl.BESS.EString");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_5='model'
+		{
+			newLeafNode(otherlv_5, grammarAccess.getHVACTypeAccess().getModelKeyword_5());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getHVACTypeAccess().getModelEStringParserRuleCall_6_0());
+				}
+				lv_model_6_0=ruleEString
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getHVACTypeRule());
+					}
+					set(
+						$current,
+						"model",
+						lv_model_6_0,
+						"org.example.bess.dsl.BESS.EString");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_7='coolingCapacityKW'
+		{
+			newLeafNode(otherlv_7, grammarAccess.getHVACTypeAccess().getCoolingCapacityKWKeyword_7());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getHVACTypeAccess().getCoolingCapacityKWEDoubleParserRuleCall_8_0());
+				}
+				lv_coolingCapacityKW_8_0=ruleEDouble
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getHVACTypeRule());
+					}
+					set(
+						$current,
+						"coolingCapacityKW",
+						lv_coolingCapacityKW_8_0,
+						"org.example.bess.dsl.BESS.EDouble");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_9='coolingType'
+		{
+			newLeafNode(otherlv_9, grammarAccess.getHVACTypeAccess().getCoolingTypeKeyword_9());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getHVACTypeAccess().getCoolingTypeCoolingTypeEnumRuleCall_10_0());
+				}
+				lv_coolingType_10_0=ruleCoolingType
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getHVACTypeRule());
+					}
+					set(
+						$current,
+						"coolingType",
+						lv_coolingType_10_0,
+						"org.example.bess.dsl.BESS.CoolingType");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_11='}'
+		{
+			newLeafNode(otherlv_11, grammarAccess.getHVACTypeAccess().getRightCurlyBracketKeyword_11());
+		}
+	)
+;
+
 // Entry rule entryRuleEquipment
 entryRuleEquipment returns [EObject current=null]:
 	{ newCompositeNode(grammarAccess.getEquipmentRule()); }
@@ -212,15 +987,15 @@ ruleEquipment returns [EObject current=null]
 	)
 ;
 
-// Entry rule entryRuleEString
-entryRuleEString returns [String current=null]:
-	{ newCompositeNode(grammarAccess.getEStringRule()); }
-	iv_ruleEString=ruleEString
-	{ $current=$iv_ruleEString.current.getText(); }
+// Entry rule entryRuleBatteryRack
+entryRuleBatteryRack returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getBatteryRackRule()); }
+	iv_ruleBatteryRack=ruleBatteryRack
+	{ $current=$iv_ruleBatteryRack.current; }
 	EOF;
 
-// Rule EString
-ruleEString returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()]
+// Rule BatteryRack
+ruleBatteryRack returns [EObject current=null]
 @init {
 	enterRule();
 }
@@ -228,21 +1003,745 @@ ruleEString returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()
 	leaveRule();
 }:
 	(
-		this_STRING_0=RULE_STRING
+		otherlv_0='batteryRack'
 		{
-			$current.merge(this_STRING_0);
+			newLeafNode(otherlv_0, grammarAccess.getBatteryRackAccess().getBatteryRackKeyword_0());
 		}
+		(
+			(
+				lv_id_1_0=RULE_ID
+				{
+					newLeafNode(lv_id_1_0, grammarAccess.getBatteryRackAccess().getIdIDTerminalRuleCall_1_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getBatteryRackRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"id",
+						lv_id_1_0,
+						"org.eclipse.xtext.common.Terminals.ID");
+				}
+			)
+		)
+		(
+			(
+				otherlv_2='type'
+				{
+					newLeafNode(otherlv_2, grammarAccess.getBatteryRackAccess().getTypeKeyword_2_0_0());
+				}
+				(
+					(
+						{
+							if ($current==null) {
+								$current = createModelElement(grammarAccess.getBatteryRackRule());
+							}
+						}
+						{
+							newCompositeNode(grammarAccess.getBatteryRackAccess().getTypeBatteryRackTypeCrossReference_2_0_1_0());
+						}
+						ruleEString
+						{
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_4='bms'
+				{
+					newLeafNode(otherlv_4, grammarAccess.getBatteryRackAccess().getBmsKeyword_2_0_2());
+				}
+				(
+					(
+						{
+							if ($current==null) {
+								$current = createModelElement(grammarAccess.getBatteryRackRule());
+							}
+						}
+						{
+							newCompositeNode(grammarAccess.getBatteryRackAccess().getBmsBMSCrossReference_2_0_3_0());
+						}
+						ruleEString
+						{
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+			)
+			    |
+			(
+				otherlv_6='{'
+				{
+					newLeafNode(otherlv_6, grammarAccess.getBatteryRackAccess().getLeftCurlyBracketKeyword_2_1_0());
+				}
+				otherlv_7='manufacturer'
+				{
+					newLeafNode(otherlv_7, grammarAccess.getBatteryRackAccess().getManufacturerKeyword_2_1_1());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getBatteryRackAccess().getManufacturerEStringParserRuleCall_2_1_2_0());
+						}
+						lv_manufacturer_8_0=ruleEString
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getBatteryRackRule());
+							}
+							set(
+								$current,
+								"manufacturer",
+								lv_manufacturer_8_0,
+								"org.example.bess.dsl.BESS.EString");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_9='model'
+				{
+					newLeafNode(otherlv_9, grammarAccess.getBatteryRackAccess().getModelKeyword_2_1_3());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getBatteryRackAccess().getModelEStringParserRuleCall_2_1_4_0());
+						}
+						lv_model_10_0=ruleEString
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getBatteryRackRule());
+							}
+							set(
+								$current,
+								"model",
+								lv_model_10_0,
+								"org.example.bess.dsl.BESS.EString");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_11='capacityKWh'
+				{
+					newLeafNode(otherlv_11, grammarAccess.getBatteryRackAccess().getCapacityKWhKeyword_2_1_5());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getBatteryRackAccess().getCapacityKWhEDoubleParserRuleCall_2_1_6_0());
+						}
+						lv_capacityKWh_12_0=ruleEDouble
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getBatteryRackRule());
+							}
+							set(
+								$current,
+								"capacityKWh",
+								lv_capacityKWh_12_0,
+								"org.example.bess.dsl.BESS.EDouble");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_13='minVoltage'
+				{
+					newLeafNode(otherlv_13, grammarAccess.getBatteryRackAccess().getMinVoltageKeyword_2_1_7());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getBatteryRackAccess().getMinVoltageEDoubleParserRuleCall_2_1_8_0());
+						}
+						lv_minVoltage_14_0=ruleEDouble
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getBatteryRackRule());
+							}
+							set(
+								$current,
+								"minVoltage",
+								lv_minVoltage_14_0,
+								"org.example.bess.dsl.BESS.EDouble");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_15='chemistry'
+				{
+					newLeafNode(otherlv_15, grammarAccess.getBatteryRackAccess().getChemistryKeyword_2_1_9());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getBatteryRackAccess().getChemistryBatteryChemistryEnumRuleCall_2_1_10_0());
+						}
+						lv_chemistry_16_0=ruleBatteryChemistry
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getBatteryRackRule());
+							}
+							set(
+								$current,
+								"chemistry",
+								lv_chemistry_16_0,
+								"org.example.bess.dsl.BESS.BatteryChemistry");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_17='maxVoltage'
+				{
+					newLeafNode(otherlv_17, grammarAccess.getBatteryRackAccess().getMaxVoltageKeyword_2_1_11());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getBatteryRackAccess().getMaxVoltageEDoubleParserRuleCall_2_1_12_0());
+						}
+						lv_maxVoltage_18_0=ruleEDouble
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getBatteryRackRule());
+							}
+							set(
+								$current,
+								"maxVoltage",
+								lv_maxVoltage_18_0,
+								"org.example.bess.dsl.BESS.EDouble");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_19='bms'
+				{
+					newLeafNode(otherlv_19, grammarAccess.getBatteryRackAccess().getBmsKeyword_2_1_13());
+				}
+				(
+					(
+						{
+							if ($current==null) {
+								$current = createModelElement(grammarAccess.getBatteryRackRule());
+							}
+						}
+						{
+							newCompositeNode(grammarAccess.getBatteryRackAccess().getBmsBMSCrossReference_2_1_14_0());
+						}
+						ruleEString
+						{
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_21='}'
+				{
+					newLeafNode(otherlv_21, grammarAccess.getBatteryRackAccess().getRightCurlyBracketKeyword_2_1_15());
+				}
+			)
+		)
+	)
+;
+
+// Entry rule entryRuleBMS
+entryRuleBMS returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getBMSRule()); }
+	iv_ruleBMS=ruleBMS
+	{ $current=$iv_ruleBMS.current; }
+	EOF;
+
+// Rule BMS
+ruleBMS returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		otherlv_0='bms'
 		{
-			newLeafNode(this_STRING_0, grammarAccess.getEStringAccess().getSTRINGTerminalRuleCall_0());
+			newLeafNode(otherlv_0, grammarAccess.getBMSAccess().getBmsKeyword_0());
 		}
-		    |
-		this_ID_1=RULE_ID
+		(
+			(
+				lv_id_1_0=RULE_ID
+				{
+					newLeafNode(lv_id_1_0, grammarAccess.getBMSAccess().getIdIDTerminalRuleCall_1_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getBMSRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"id",
+						lv_id_1_0,
+						"org.eclipse.xtext.common.Terminals.ID");
+				}
+			)
+		)
+		(
+			(
+				otherlv_2='type'
+				{
+					newLeafNode(otherlv_2, grammarAccess.getBMSAccess().getTypeKeyword_2_0_0());
+				}
+				(
+					(
+						{
+							if ($current==null) {
+								$current = createModelElement(grammarAccess.getBMSRule());
+							}
+						}
+						{
+							newCompositeNode(grammarAccess.getBMSAccess().getTypeBMSTypeCrossReference_2_0_1_0());
+						}
+						ruleEString
+						{
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+			)
+			    |
+			(
+				otherlv_4='{'
+				{
+					newLeafNode(otherlv_4, grammarAccess.getBMSAccess().getLeftCurlyBracketKeyword_2_1_0());
+				}
+				otherlv_5='manufacturer'
+				{
+					newLeafNode(otherlv_5, grammarAccess.getBMSAccess().getManufacturerKeyword_2_1_1());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getBMSAccess().getManufacturerEStringParserRuleCall_2_1_2_0());
+						}
+						lv_manufacturer_6_0=ruleEString
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getBMSRule());
+							}
+							set(
+								$current,
+								"manufacturer",
+								lv_manufacturer_6_0,
+								"org.example.bess.dsl.BESS.EString");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_7='model'
+				{
+					newLeafNode(otherlv_7, grammarAccess.getBMSAccess().getModelKeyword_2_1_3());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getBMSAccess().getModelEStringParserRuleCall_2_1_4_0());
+						}
+						lv_model_8_0=ruleEString
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getBMSRule());
+							}
+							set(
+								$current,
+								"model",
+								lv_model_8_0,
+								"org.example.bess.dsl.BESS.EString");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_9='protocol'
+				{
+					newLeafNode(otherlv_9, grammarAccess.getBMSAccess().getProtocolKeyword_2_1_5());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getBMSAccess().getProtocolEStringParserRuleCall_2_1_6_0());
+						}
+						lv_protocol_10_0=ruleEString
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getBMSRule());
+							}
+							set(
+								$current,
+								"protocol",
+								lv_protocol_10_0,
+								"org.example.bess.dsl.BESS.EString");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_11='}'
+				{
+					newLeafNode(otherlv_11, grammarAccess.getBMSAccess().getRightCurlyBracketKeyword_2_1_7());
+				}
+			)
+		)
+	)
+;
+
+// Entry rule entryRuleInverter
+entryRuleInverter returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getInverterRule()); }
+	iv_ruleInverter=ruleInverter
+	{ $current=$iv_ruleInverter.current; }
+	EOF;
+
+// Rule Inverter
+ruleInverter returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		otherlv_0='inverter'
 		{
-			$current.merge(this_ID_1);
+			newLeafNode(otherlv_0, grammarAccess.getInverterAccess().getInverterKeyword_0());
 		}
+		(
+			(
+				lv_id_1_0=RULE_ID
+				{
+					newLeafNode(lv_id_1_0, grammarAccess.getInverterAccess().getIdIDTerminalRuleCall_1_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getInverterRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"id",
+						lv_id_1_0,
+						"org.eclipse.xtext.common.Terminals.ID");
+				}
+			)
+		)
+		(
+			(
+				otherlv_2='type'
+				{
+					newLeafNode(otherlv_2, grammarAccess.getInverterAccess().getTypeKeyword_2_0_0());
+				}
+				(
+					(
+						{
+							if ($current==null) {
+								$current = createModelElement(grammarAccess.getInverterRule());
+							}
+						}
+						{
+							newCompositeNode(grammarAccess.getInverterAccess().getTypeInverterTypeCrossReference_2_0_1_0());
+						}
+						ruleEString
+						{
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+			)
+			    |
+			(
+				otherlv_4='{'
+				{
+					newLeafNode(otherlv_4, grammarAccess.getInverterAccess().getLeftCurlyBracketKeyword_2_1_0());
+				}
+				otherlv_5='manufacturer'
+				{
+					newLeafNode(otherlv_5, grammarAccess.getInverterAccess().getManufacturerKeyword_2_1_1());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getInverterAccess().getManufacturerEStringParserRuleCall_2_1_2_0());
+						}
+						lv_manufacturer_6_0=ruleEString
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getInverterRule());
+							}
+							set(
+								$current,
+								"manufacturer",
+								lv_manufacturer_6_0,
+								"org.example.bess.dsl.BESS.EString");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_7='model'
+				{
+					newLeafNode(otherlv_7, grammarAccess.getInverterAccess().getModelKeyword_2_1_3());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getInverterAccess().getModelEStringParserRuleCall_2_1_4_0());
+						}
+						lv_model_8_0=ruleEString
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getInverterRule());
+							}
+							set(
+								$current,
+								"model",
+								lv_model_8_0,
+								"org.example.bess.dsl.BESS.EString");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_9='ratedPowerKW'
+				{
+					newLeafNode(otherlv_9, grammarAccess.getInverterAccess().getRatedPowerKWKeyword_2_1_5());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getInverterAccess().getRatedPowerKWEDoubleParserRuleCall_2_1_6_0());
+						}
+						lv_ratedPowerKW_10_0=ruleEDouble
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getInverterRule());
+							}
+							set(
+								$current,
+								"ratedPowerKW",
+								lv_ratedPowerKW_10_0,
+								"org.example.bess.dsl.BESS.EDouble");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_11='minDCVoltage'
+				{
+					newLeafNode(otherlv_11, grammarAccess.getInverterAccess().getMinDCVoltageKeyword_2_1_7());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getInverterAccess().getMinDCVoltageEDoubleParserRuleCall_2_1_8_0());
+						}
+						lv_minDCVoltage_12_0=ruleEDouble
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getInverterRule());
+							}
+							set(
+								$current,
+								"minDCVoltage",
+								lv_minDCVoltage_12_0,
+								"org.example.bess.dsl.BESS.EDouble");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_13='maxDCVoltage'
+				{
+					newLeafNode(otherlv_13, grammarAccess.getInverterAccess().getMaxDCVoltageKeyword_2_1_9());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getInverterAccess().getMaxDCVoltageEDoubleParserRuleCall_2_1_10_0());
+						}
+						lv_maxDCVoltage_14_0=ruleEDouble
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getInverterRule());
+							}
+							set(
+								$current,
+								"maxDCVoltage",
+								lv_maxDCVoltage_14_0,
+								"org.example.bess.dsl.BESS.EDouble");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_15='}'
+				{
+					newLeafNode(otherlv_15, grammarAccess.getInverterAccess().getRightCurlyBracketKeyword_2_1_11());
+				}
+			)
+		)
+	)
+;
+
+// Entry rule entryRuleHVAC
+entryRuleHVAC returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getHVACRule()); }
+	iv_ruleHVAC=ruleHVAC
+	{ $current=$iv_ruleHVAC.current; }
+	EOF;
+
+// Rule HVAC
+ruleHVAC returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		otherlv_0='hvac'
 		{
-			newLeafNode(this_ID_1, grammarAccess.getEStringAccess().getIDTerminalRuleCall_1());
+			newLeafNode(otherlv_0, grammarAccess.getHVACAccess().getHvacKeyword_0());
 		}
+		(
+			(
+				lv_id_1_0=RULE_ID
+				{
+					newLeafNode(lv_id_1_0, grammarAccess.getHVACAccess().getIdIDTerminalRuleCall_1_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getHVACRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"id",
+						lv_id_1_0,
+						"org.eclipse.xtext.common.Terminals.ID");
+				}
+			)
+		)
+		(
+			(
+				otherlv_2='type'
+				{
+					newLeafNode(otherlv_2, grammarAccess.getHVACAccess().getTypeKeyword_2_0_0());
+				}
+				(
+					(
+						{
+							if ($current==null) {
+								$current = createModelElement(grammarAccess.getHVACRule());
+							}
+						}
+						{
+							newCompositeNode(grammarAccess.getHVACAccess().getTypeHVACTypeCrossReference_2_0_1_0());
+						}
+						ruleEString
+						{
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+			)
+			    |
+			(
+				otherlv_4='{'
+				{
+					newLeafNode(otherlv_4, grammarAccess.getHVACAccess().getLeftCurlyBracketKeyword_2_1_0());
+				}
+				otherlv_5='manufacturer'
+				{
+					newLeafNode(otherlv_5, grammarAccess.getHVACAccess().getManufacturerKeyword_2_1_1());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getHVACAccess().getManufacturerEStringParserRuleCall_2_1_2_0());
+						}
+						lv_manufacturer_6_0=ruleEString
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getHVACRule());
+							}
+							set(
+								$current,
+								"manufacturer",
+								lv_manufacturer_6_0,
+								"org.example.bess.dsl.BESS.EString");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_7='model'
+				{
+					newLeafNode(otherlv_7, grammarAccess.getHVACAccess().getModelKeyword_2_1_3());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getHVACAccess().getModelEStringParserRuleCall_2_1_4_0());
+						}
+						lv_model_8_0=ruleEString
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getHVACRule());
+							}
+							set(
+								$current,
+								"model",
+								lv_model_8_0,
+								"org.example.bess.dsl.BESS.EString");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_9='coolingCapacityKW'
+				{
+					newLeafNode(otherlv_9, grammarAccess.getHVACAccess().getCoolingCapacityKWKeyword_2_1_5());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getHVACAccess().getCoolingCapacityKWEDoubleParserRuleCall_2_1_6_0());
+						}
+						lv_coolingCapacityKW_10_0=ruleEDouble
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getHVACRule());
+							}
+							set(
+								$current,
+								"coolingCapacityKW",
+								lv_coolingCapacityKW_10_0,
+								"org.example.bess.dsl.BESS.EDouble");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_11='coolingType'
+				{
+					newLeafNode(otherlv_11, grammarAccess.getHVACAccess().getCoolingTypeKeyword_2_1_7());
+				}
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getHVACAccess().getCoolingTypeCoolingTypeEnumRuleCall_2_1_8_0());
+						}
+						lv_coolingType_12_0=ruleCoolingType
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getHVACRule());
+							}
+							set(
+								$current,
+								"coolingType",
+								lv_coolingType_12_0,
+								"org.example.bess.dsl.BESS.CoolingType");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				otherlv_13='}'
+				{
+					newLeafNode(otherlv_13, grammarAccess.getHVACAccess().getRightCurlyBracketKeyword_2_1_9());
+				}
+			)
+		)
 	)
 ;
 
@@ -358,15 +1857,15 @@ ruleConnection returns [EObject current=null]
 	)
 ;
 
-// Entry rule entryRuleBatteryRack
-entryRuleBatteryRack returns [EObject current=null]:
-	{ newCompositeNode(grammarAccess.getBatteryRackRule()); }
-	iv_ruleBatteryRack=ruleBatteryRack
-	{ $current=$iv_ruleBatteryRack.current; }
+// Entry rule entryRuleEString
+entryRuleEString returns [String current=null]:
+	{ newCompositeNode(grammarAccess.getEStringRule()); }
+	iv_ruleEString=ruleEString
+	{ $current=$iv_ruleEString.current.getText(); }
 	EOF;
 
-// Rule BatteryRack
-ruleBatteryRack returns [EObject current=null]
+// Rule EString
+ruleEString returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()]
 @init {
 	enterRule();
 }
@@ -374,616 +1873,20 @@ ruleBatteryRack returns [EObject current=null]
 	leaveRule();
 }:
 	(
-		otherlv_0='batteryRack'
+		this_STRING_0=RULE_STRING
 		{
-			newLeafNode(otherlv_0, grammarAccess.getBatteryRackAccess().getBatteryRackKeyword_0());
+			$current.merge(this_STRING_0);
 		}
-		(
-			(
-				lv_id_1_0=RULE_ID
-				{
-					newLeafNode(lv_id_1_0, grammarAccess.getBatteryRackAccess().getIdIDTerminalRuleCall_1_0());
-				}
-				{
-					if ($current==null) {
-						$current = createModelElement(grammarAccess.getBatteryRackRule());
-					}
-					setWithLastConsumed(
-						$current,
-						"id",
-						lv_id_1_0,
-						"org.eclipse.xtext.common.Terminals.ID");
-				}
-			)
-		)
-		otherlv_2='{'
 		{
-			newLeafNode(otherlv_2, grammarAccess.getBatteryRackAccess().getLeftCurlyBracketKeyword_2());
+			newLeafNode(this_STRING_0, grammarAccess.getEStringAccess().getSTRINGTerminalRuleCall_0());
 		}
-		otherlv_3='manufacturer'
+		    |
+		this_ID_1=RULE_ID
 		{
-			newLeafNode(otherlv_3, grammarAccess.getBatteryRackAccess().getManufacturerKeyword_3());
+			$current.merge(this_ID_1);
 		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getBatteryRackAccess().getManufacturerEStringParserRuleCall_4_0());
-				}
-				lv_manufacturer_4_0=ruleEString
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getBatteryRackRule());
-					}
-					set(
-						$current,
-						"manufacturer",
-						lv_manufacturer_4_0,
-						"org.example.bess.dsl.BESS.EString");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_5='model'
 		{
-			newLeafNode(otherlv_5, grammarAccess.getBatteryRackAccess().getModelKeyword_5());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getBatteryRackAccess().getModelEStringParserRuleCall_6_0());
-				}
-				lv_model_6_0=ruleEString
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getBatteryRackRule());
-					}
-					set(
-						$current,
-						"model",
-						lv_model_6_0,
-						"org.example.bess.dsl.BESS.EString");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_7='capacityKWh'
-		{
-			newLeafNode(otherlv_7, grammarAccess.getBatteryRackAccess().getCapacityKWhKeyword_7());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getBatteryRackAccess().getCapacityKWhEDoubleParserRuleCall_8_0());
-				}
-				lv_capacityKWh_8_0=ruleEDouble
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getBatteryRackRule());
-					}
-					set(
-						$current,
-						"capacityKWh",
-						lv_capacityKWh_8_0,
-						"org.example.bess.dsl.BESS.EDouble");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_9='minVoltage'
-		{
-			newLeafNode(otherlv_9, grammarAccess.getBatteryRackAccess().getMinVoltageKeyword_9());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getBatteryRackAccess().getMinVoltageEDoubleParserRuleCall_10_0());
-				}
-				lv_minVoltage_10_0=ruleEDouble
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getBatteryRackRule());
-					}
-					set(
-						$current,
-						"minVoltage",
-						lv_minVoltage_10_0,
-						"org.example.bess.dsl.BESS.EDouble");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_11='chemistry'
-		{
-			newLeafNode(otherlv_11, grammarAccess.getBatteryRackAccess().getChemistryKeyword_11());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getBatteryRackAccess().getChemistryBatteryChemistryEnumRuleCall_12_0());
-				}
-				lv_chemistry_12_0=ruleBatteryChemistry
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getBatteryRackRule());
-					}
-					set(
-						$current,
-						"chemistry",
-						lv_chemistry_12_0,
-						"org.example.bess.dsl.BESS.BatteryChemistry");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_13='maxVoltage'
-		{
-			newLeafNode(otherlv_13, grammarAccess.getBatteryRackAccess().getMaxVoltageKeyword_13());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getBatteryRackAccess().getMaxVoltageEDoubleParserRuleCall_14_0());
-				}
-				lv_maxVoltage_14_0=ruleEDouble
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getBatteryRackRule());
-					}
-					set(
-						$current,
-						"maxVoltage",
-						lv_maxVoltage_14_0,
-						"org.example.bess.dsl.BESS.EDouble");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_15='bms'
-		{
-			newLeafNode(otherlv_15, grammarAccess.getBatteryRackAccess().getBmsKeyword_15());
-		}
-		(
-			(
-				{
-					if ($current==null) {
-						$current = createModelElement(grammarAccess.getBatteryRackRule());
-					}
-				}
-				{
-					newCompositeNode(grammarAccess.getBatteryRackAccess().getBmsBMSCrossReference_16_0());
-				}
-				ruleEString
-				{
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_17='}'
-		{
-			newLeafNode(otherlv_17, grammarAccess.getBatteryRackAccess().getRightCurlyBracketKeyword_17());
-		}
-	)
-;
-
-// Entry rule entryRuleBMS
-entryRuleBMS returns [EObject current=null]:
-	{ newCompositeNode(grammarAccess.getBMSRule()); }
-	iv_ruleBMS=ruleBMS
-	{ $current=$iv_ruleBMS.current; }
-	EOF;
-
-// Rule BMS
-ruleBMS returns [EObject current=null]
-@init {
-	enterRule();
-}
-@after {
-	leaveRule();
-}:
-	(
-		otherlv_0='bms'
-		{
-			newLeafNode(otherlv_0, grammarAccess.getBMSAccess().getBmsKeyword_0());
-		}
-		(
-			(
-				lv_id_1_0=RULE_ID
-				{
-					newLeafNode(lv_id_1_0, grammarAccess.getBMSAccess().getIdIDTerminalRuleCall_1_0());
-				}
-				{
-					if ($current==null) {
-						$current = createModelElement(grammarAccess.getBMSRule());
-					}
-					setWithLastConsumed(
-						$current,
-						"id",
-						lv_id_1_0,
-						"org.eclipse.xtext.common.Terminals.ID");
-				}
-			)
-		)
-		otherlv_2='{'
-		{
-			newLeafNode(otherlv_2, grammarAccess.getBMSAccess().getLeftCurlyBracketKeyword_2());
-		}
-		otherlv_3='manufacturer'
-		{
-			newLeafNode(otherlv_3, grammarAccess.getBMSAccess().getManufacturerKeyword_3());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getBMSAccess().getManufacturerEStringParserRuleCall_4_0());
-				}
-				lv_manufacturer_4_0=ruleEString
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getBMSRule());
-					}
-					set(
-						$current,
-						"manufacturer",
-						lv_manufacturer_4_0,
-						"org.example.bess.dsl.BESS.EString");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_5='model'
-		{
-			newLeafNode(otherlv_5, grammarAccess.getBMSAccess().getModelKeyword_5());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getBMSAccess().getModelEStringParserRuleCall_6_0());
-				}
-				lv_model_6_0=ruleEString
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getBMSRule());
-					}
-					set(
-						$current,
-						"model",
-						lv_model_6_0,
-						"org.example.bess.dsl.BESS.EString");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_7='protocol'
-		{
-			newLeafNode(otherlv_7, grammarAccess.getBMSAccess().getProtocolKeyword_7());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getBMSAccess().getProtocolEStringParserRuleCall_8_0());
-				}
-				lv_protocol_8_0=ruleEString
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getBMSRule());
-					}
-					set(
-						$current,
-						"protocol",
-						lv_protocol_8_0,
-						"org.example.bess.dsl.BESS.EString");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_9='}'
-		{
-			newLeafNode(otherlv_9, grammarAccess.getBMSAccess().getRightCurlyBracketKeyword_9());
-		}
-	)
-;
-
-// Entry rule entryRuleInverter
-entryRuleInverter returns [EObject current=null]:
-	{ newCompositeNode(grammarAccess.getInverterRule()); }
-	iv_ruleInverter=ruleInverter
-	{ $current=$iv_ruleInverter.current; }
-	EOF;
-
-// Rule Inverter
-ruleInverter returns [EObject current=null]
-@init {
-	enterRule();
-}
-@after {
-	leaveRule();
-}:
-	(
-		otherlv_0='inverter'
-		{
-			newLeafNode(otherlv_0, grammarAccess.getInverterAccess().getInverterKeyword_0());
-		}
-		(
-			(
-				lv_id_1_0=RULE_ID
-				{
-					newLeafNode(lv_id_1_0, grammarAccess.getInverterAccess().getIdIDTerminalRuleCall_1_0());
-				}
-				{
-					if ($current==null) {
-						$current = createModelElement(grammarAccess.getInverterRule());
-					}
-					setWithLastConsumed(
-						$current,
-						"id",
-						lv_id_1_0,
-						"org.eclipse.xtext.common.Terminals.ID");
-				}
-			)
-		)
-		otherlv_2='{'
-		{
-			newLeafNode(otherlv_2, grammarAccess.getInverterAccess().getLeftCurlyBracketKeyword_2());
-		}
-		otherlv_3='manufacturer'
-		{
-			newLeafNode(otherlv_3, grammarAccess.getInverterAccess().getManufacturerKeyword_3());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getInverterAccess().getManufacturerEStringParserRuleCall_4_0());
-				}
-				lv_manufacturer_4_0=ruleEString
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getInverterRule());
-					}
-					set(
-						$current,
-						"manufacturer",
-						lv_manufacturer_4_0,
-						"org.example.bess.dsl.BESS.EString");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_5='model'
-		{
-			newLeafNode(otherlv_5, grammarAccess.getInverterAccess().getModelKeyword_5());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getInverterAccess().getModelEStringParserRuleCall_6_0());
-				}
-				lv_model_6_0=ruleEString
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getInverterRule());
-					}
-					set(
-						$current,
-						"model",
-						lv_model_6_0,
-						"org.example.bess.dsl.BESS.EString");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_7='ratedPowerKW'
-		{
-			newLeafNode(otherlv_7, grammarAccess.getInverterAccess().getRatedPowerKWKeyword_7());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getInverterAccess().getRatedPowerKWEDoubleParserRuleCall_8_0());
-				}
-				lv_ratedPowerKW_8_0=ruleEDouble
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getInverterRule());
-					}
-					set(
-						$current,
-						"ratedPowerKW",
-						lv_ratedPowerKW_8_0,
-						"org.example.bess.dsl.BESS.EDouble");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_9='minDCVoltage'
-		{
-			newLeafNode(otherlv_9, grammarAccess.getInverterAccess().getMinDCVoltageKeyword_9());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getInverterAccess().getMinDCVoltageEDoubleParserRuleCall_10_0());
-				}
-				lv_minDCVoltage_10_0=ruleEDouble
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getInverterRule());
-					}
-					set(
-						$current,
-						"minDCVoltage",
-						lv_minDCVoltage_10_0,
-						"org.example.bess.dsl.BESS.EDouble");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_11='maxDCVoltage'
-		{
-			newLeafNode(otherlv_11, grammarAccess.getInverterAccess().getMaxDCVoltageKeyword_11());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getInverterAccess().getMaxDCVoltageEDoubleParserRuleCall_12_0());
-				}
-				lv_maxDCVoltage_12_0=ruleEDouble
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getInverterRule());
-					}
-					set(
-						$current,
-						"maxDCVoltage",
-						lv_maxDCVoltage_12_0,
-						"org.example.bess.dsl.BESS.EDouble");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_13='}'
-		{
-			newLeafNode(otherlv_13, grammarAccess.getInverterAccess().getRightCurlyBracketKeyword_13());
-		}
-	)
-;
-
-// Entry rule entryRuleHVAC
-entryRuleHVAC returns [EObject current=null]:
-	{ newCompositeNode(grammarAccess.getHVACRule()); }
-	iv_ruleHVAC=ruleHVAC
-	{ $current=$iv_ruleHVAC.current; }
-	EOF;
-
-// Rule HVAC
-ruleHVAC returns [EObject current=null]
-@init {
-	enterRule();
-}
-@after {
-	leaveRule();
-}:
-	(
-		otherlv_0='hvac'
-		{
-			newLeafNode(otherlv_0, grammarAccess.getHVACAccess().getHvacKeyword_0());
-		}
-		(
-			(
-				lv_id_1_0=RULE_ID
-				{
-					newLeafNode(lv_id_1_0, grammarAccess.getHVACAccess().getIdIDTerminalRuleCall_1_0());
-				}
-				{
-					if ($current==null) {
-						$current = createModelElement(grammarAccess.getHVACRule());
-					}
-					setWithLastConsumed(
-						$current,
-						"id",
-						lv_id_1_0,
-						"org.eclipse.xtext.common.Terminals.ID");
-				}
-			)
-		)
-		otherlv_2='{'
-		{
-			newLeafNode(otherlv_2, grammarAccess.getHVACAccess().getLeftCurlyBracketKeyword_2());
-		}
-		otherlv_3='manufacturer'
-		{
-			newLeafNode(otherlv_3, grammarAccess.getHVACAccess().getManufacturerKeyword_3());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getHVACAccess().getManufacturerEStringParserRuleCall_4_0());
-				}
-				lv_manufacturer_4_0=ruleEString
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getHVACRule());
-					}
-					set(
-						$current,
-						"manufacturer",
-						lv_manufacturer_4_0,
-						"org.example.bess.dsl.BESS.EString");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_5='model'
-		{
-			newLeafNode(otherlv_5, grammarAccess.getHVACAccess().getModelKeyword_5());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getHVACAccess().getModelEStringParserRuleCall_6_0());
-				}
-				lv_model_6_0=ruleEString
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getHVACRule());
-					}
-					set(
-						$current,
-						"model",
-						lv_model_6_0,
-						"org.example.bess.dsl.BESS.EString");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_7='coolingCapacityKW'
-		{
-			newLeafNode(otherlv_7, grammarAccess.getHVACAccess().getCoolingCapacityKWKeyword_7());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getHVACAccess().getCoolingCapacityKWEDoubleParserRuleCall_8_0());
-				}
-				lv_coolingCapacityKW_8_0=ruleEDouble
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getHVACRule());
-					}
-					set(
-						$current,
-						"coolingCapacityKW",
-						lv_coolingCapacityKW_8_0,
-						"org.example.bess.dsl.BESS.EDouble");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_9='coolingType'
-		{
-			newLeafNode(otherlv_9, grammarAccess.getHVACAccess().getCoolingTypeKeyword_9());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getHVACAccess().getCoolingTypeCoolingTypeEnumRuleCall_10_0());
-				}
-				lv_coolingType_10_0=ruleCoolingType
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getHVACRule());
-					}
-					set(
-						$current,
-						"coolingType",
-						lv_coolingType_10_0,
-						"org.example.bess.dsl.BESS.CoolingType");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_11='}'
-		{
-			newLeafNode(otherlv_11, grammarAccess.getHVACAccess().getRightCurlyBracketKeyword_11());
+			newLeafNode(this_ID_1, grammarAccess.getEStringAccess().getIDTerminalRuleCall_1());
 		}
 	)
 ;

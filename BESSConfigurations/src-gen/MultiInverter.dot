@@ -1,4 +1,5 @@
 digraph BESS {
+
     graph [
         label="MultiInverter",
         labelloc="t",
@@ -23,87 +24,125 @@ digraph BESS {
         penwidth=2
     ];
 
+
     "M_BMS1" [
         label="M_BMS1\nBMS\nCAN",
         fillcolor="#E9D5FF"
     ];
+
+
     "M_BMS2" [
         label="M_BMS2\nBMS\nCAN",
         fillcolor="#E9D5FF"
     ];
+
+
     "M_Rack1" [
         label="M_Rack1\nBattery Rack\n250.0 kWh\nNMC\n650.0 - 950.0 V",
         fillcolor="#BBF7D0"
     ];
+
+
     "M_Rack2" [
         label="M_Rack2\nBattery Rack\n250.0 kWh\nNMC\n650.0 - 950.0 V",
         fillcolor="#BBF7D0"
     ];
+
+
     "M_Rack3" [
         label="M_Rack3\nBattery Rack\n250.0 kWh\nNMC\n650.0 - 950.0 V",
         fillcolor="#BBF7D0"
     ];
+
+
     "M_Rack4" [
         label="M_Rack4\nBattery Rack\n250.0 kWh\nNMC\n650.0 - 950.0 V",
         fillcolor="#BBF7D0"
     ];
+
+
     "M_INV1" [
         label="M_INV1\nInverter\nExample Manufacturer PCS-250\n250.0 kW",
         fillcolor="#BFDBFE"
     ];
+
+
     "M_INV2" [
         label="M_INV2\nInverter\nExample Manufacturer PCS-250\n250.0 kW",
         fillcolor="#BFDBFE"
     ];
+
+
     "M_HVAC1" [
         label="M_HVAC1\nHVAC\n20.0 kW\nAIR",
         fillcolor="#CFFAFE"
     ];
+
+
     "M_HVAC2" [
         label="M_HVAC2\nHVAC\n20.0 kW\nAIR",
         fillcolor="#CFFAFE"
     ];
+
+
 
     "M_Rack1" -> "M_INV1" [
         label="DC",
         color="#DC2626",
         dir=none
     ];
+
+
     "M_Rack2" -> "M_INV1" [
         label="DC",
         color="#DC2626",
         dir=none
     ];
+
+
     "M_Rack3" -> "M_INV2" [
         label="DC",
         color="#DC2626",
         dir=none
     ];
+
+
     "M_Rack4" -> "M_INV2" [
         label="DC",
         color="#DC2626",
         dir=none
     ];
+
+
     "M_BMS1" -> "M_INV1" [
         label="COMMUNICATION",
         color="#9333EA",
         dir=none
     ];
+
+
     "M_BMS2" -> "M_INV2" [
         label="COMMUNICATION",
         color="#9333EA",
         dir=none
     ];
+
+
     "M_INV1" -> "M_HVAC1" [
         label="CONTROL",
         color="#EA580C",
         dir=none
     ];
+
+
     "M_INV2" -> "M_HVAC2" [
         label="CONTROL",
         color="#EA580C",
         dir=none
     ];
+
+
+
 
     "M_Rack1" -> "M_BMS1" [
         label="BMS",
@@ -111,22 +150,36 @@ digraph BESS {
         color="gray",
         dir=none
     ];
+
+
+
+
     "M_Rack2" -> "M_BMS1" [
         label="BMS",
         style=dashed,
         color="gray",
         dir=none
     ];
+
+
+
+
     "M_Rack3" -> "M_BMS2" [
         label="BMS",
         style=dashed,
         color="gray",
         dir=none
     ];
+
+
+
+
     "M_Rack4" -> "M_BMS2" [
         label="BMS",
         style=dashed,
         color="gray",
         dir=none
     ];
+
+
 }
